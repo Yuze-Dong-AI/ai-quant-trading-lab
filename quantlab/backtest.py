@@ -78,7 +78,8 @@ def run(d, score, top_n=None, rebalance=None, cost_bps=None, sector_cap=None, vo
 
     sector_cap: max share of names per sector (needs d["sector"]).
     vol_target: scale exposure down (never up, so no leverage) when the portfolio's
-    trailing volatility exceeds this annual level; the rest sits in cash at 0%.
+    trailing volatility exceeds this annual level; the rest sits in cash, earning
+    d["rf"] (the T-bill rate) when available.
     Uses only past returns, so it never peeks at the future."""
     top_n = top_n or config.TOP_N
     rebalance = rebalance or config.REBALANCE
@@ -96,9 +97,12 @@ def run(d, score, top_n=None, rebalance=None, cost_bps=None, sector_cap=None, vo
         w = w.mul(scale, axis=0)                     # decided at today's close from past returns
     held = w.shift(1).fillna(0.0)                    # trade at close, earn from next day
     gross = (held * rets).sum(axis=1)
+    rf = d.get("rf")
+    if rf is not None:                               # uninvested cash earns the 13-week T-bill rate
+        gross = gross + (1 - held.sum(axis=1)).clip(lower=0) * rf.reindex(gross.index).fillna(0.0)
     turnover = w.diff().abs().sum(axis=1).fillna(0.0)
     net = gross - turnover.shift(1).fillna(0.0) * cost_bps / 1e4
-    start = held.sum(axis=1).gt(0).idxmax()          # first day with positions
+    start = held.sum(axis=1).gt(0).idxmax()          # first day with positions 
     return net.loc[start:], turnover.loc[start:]
 
 
