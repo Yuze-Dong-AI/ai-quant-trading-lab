@@ -93,13 +93,13 @@
   {
    "name": "low_beta",
    "family": "Risk",
-   "doc": "Low 1-year beta to the S&P 500 (Frazzini & Pedersen 2014, betting against beta).",
-   "ic_t_in": 0.03,
-   "ic_t_out": -0.83,
-   "years_pos": 0.44,
+   "doc": "Low beta to the S&P 500, estimated as in Frazzini & Pedersen (2014, betting against beta):",
+   "ic_t_in": 0.22,
+   "ic_t_out": -0.33,
+   "years_pos": 0.57,
    "passed": false,
-   "sharpe_in": 0.9,
-   "sharpe_out": 0.43
+   "sharpe_in": 1.05,
+   "sharpe_out": 0.4
   },
   {
    "name": "idio_volatility",
