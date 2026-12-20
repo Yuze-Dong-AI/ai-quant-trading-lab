@@ -44,3 +44,8 @@ RISK_TOP_N = 30            # more holdings = less single-stock risk
 SECTOR_CAP = 0.25          # no sector above 25% of the portfolio
 VOL_TARGET = 0.15          # cut exposure when the portfolio's recent volatility is above 15%/yr
 VOL_WINDOW = 63            # look-back for that volatility, in trading days (about 3 months)
+
+# Which risk controls to keep is decided on 2015-2018 only (before SPLIT), with this rule set in advance:
+# a control is kept if it lowers volatility or the worst drop AND costs at most this much Sharpe
+# versus the plain model. Results from SPLIT on are never used to choose.
+CONTROL_MAX_SHARPE_LOSS = 0.05
