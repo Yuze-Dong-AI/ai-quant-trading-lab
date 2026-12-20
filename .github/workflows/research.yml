@@ -25,10 +25,15 @@ jobs:
       - name: Install
         run: pip install -r requirements.txt
 
-      - name: Run signal tests on real data
+      - name: Test each signal on real data
         run: |
           mkdir -p results
           python -u run_signals.py 2>&1 | tee results/run_log.txt
+          exit ${PIPESTATUS[0]}
+
+      - name: Combine signals, walk-forward
+        run: |
+          python -u run_combiner.py 2>&1 | tee results/combiner_log.txt
           exit ${PIPESTATUS[0]}
 
       - name: Save results to the repo
