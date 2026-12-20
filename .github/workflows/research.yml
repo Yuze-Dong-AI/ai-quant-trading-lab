@@ -14,6 +14,8 @@ jobs:
   research:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # optional: identifies you to SEC EDGAR
     steps:
       - uses: actions/checkout@v4
 
