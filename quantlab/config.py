@@ -19,6 +19,7 @@ FIXED_UNIVERSE = [
 BENCHMARK = "SPY"          # S&P 500 ETF
 START = "2010-01-01"
 CACHE_DIR = "data_cache"   # downloaded data is saved here
+USE_FUNDAMENTALS = True    # add value and quality signals from free SEC EDGAR data
 
 # Research split: signals are judged ONLY on the in-sample period.
 # The out-of-sample period is reported but never used to choose anything.
@@ -34,5 +35,6 @@ MIN_POSITIVE_YEARS = 0.6
 
 # Portfolio rules
 TOP_N = 20                 # hold the 20 highest-scoring stocks
+HOLD_BUFFER = 50           # keep a holding while it still ranks in the top 50 (cuts turnover)
 REBALANCE = "W-FRI"        # rebalance every Friday close
 COST_BPS = 10              # 0.10% cost per unit of turnover (commission + slippage)
