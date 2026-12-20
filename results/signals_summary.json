@@ -1,0 +1,171 @@
+{
+ "min_t": 2.0,
+ "split": "2019-01-01",
+ "signals": [
+  {
+   "name": "momentum_12_1",
+   "family": "Momentum",
+   "doc": "12-month return, skipping the most recent month.",
+   "ic_t_in": 1.0,
+   "ic_t_out": 1.26,
+   "years_pos": 0.88,
+   "passed": false,
+   "sharpe_in": 0.54,
+   "sharpe_out": 0.67
+  },
+  {
+   "name": "momentum_6_1",
+   "family": "Momentum",
+   "doc": "6-month return, skipping the most recent month.",
+   "ic_t_in": 0.93,
+   "ic_t_out": 0.14,
+   "years_pos": 0.67,
+   "passed": false,
+   "sharpe_in": 0.79,
+   "sharpe_out": 0.57
+  },
+  {
+   "name": "momentum_3_1",
+   "family": "Momentum",
+   "doc": "3-month return, skipping the most recent month.",
+   "ic_t_in": 0.5,
+   "ic_t_out": -0.59,
+   "years_pos": 0.56,
+   "passed": false,
+   "sharpe_in": 0.71,
+   "sharpe_out": 0.61
+  },
+  {
+   "name": "momentum_risk_adj",
+   "family": "Momentum",
+   "doc": "12-1 momentum divided by volatility: steadier winners score higher.",
+   "ic_t_in": 1.0,
+   "ic_t_out": 1.48,
+   "years_pos": 0.88,
+   "passed": false,
+   "sharpe_in": 0.68,
+   "sharpe_out": 0.73
+  },
+  {
+   "name": "seasonality",
+   "family": "Momentum",
+   "doc": "Same calendar month's average return over the past 10 years (Heston & Sadka 2008).",
+   "ic_t_in": -1.58,
+   "ic_t_out": -0.88,
+   "years_pos": 0.17,
+   "passed": false,
+   "sharpe_in": 0.41,
+   "sharpe_out": 0.44
+  },
+  {
+   "name": "reversal_1w",
+   "family": "Reversal",
+   "doc": "Last week's losers tend to bounce.",
+   "ic_t_in": 1.45,
+   "ic_t_out": 1.72,
+   "years_pos": 0.78,
+   "passed": false,
+   "sharpe_in": 0.38,
+   "sharpe_out": 0.59
+  },
+  {
+   "name": "reversal_1m",
+   "family": "Reversal",
+   "doc": "Last month's losers tend to bounce (Jegadeesh 1990).",
+   "ic_t_in": 1.52,
+   "ic_t_out": 0.98,
+   "years_pos": 0.89,
+   "passed": false,
+   "sharpe_in": 0.45,
+   "sharpe_out": 0.69
+  },
+  {
+   "name": "low_volatility",
+   "family": "Risk",
+   "doc": "Low 3-month volatility (Ang et al. 2006; Baker et al. 2011).",
+   "ic_t_in": 0.48,
+   "ic_t_out": -0.45,
+   "years_pos": 0.56,
+   "passed": false,
+   "sharpe_in": 1.17,
+   "sharpe_out": 0.79
+  },
+  {
+   "name": "low_beta",
+   "family": "Risk",
+   "doc": "Low 1-year beta to the S&P 500 (Frazzini & Pedersen 2014, betting against beta).",
+   "ic_t_in": 0.03,
+   "ic_t_out": -0.83,
+   "years_pos": 0.44,
+   "passed": false,
+   "sharpe_in": 0.9,
+   "sharpe_out": 0.43
+  },
+  {
+   "name": "idio_volatility",
+   "family": "Risk",
+   "doc": "Low idiosyncratic volatility: stock risk not explained by the market (Ang et al. 2006).",
+   "ic_t_in": 0.79,
+   "ic_t_out": 0.09,
+   "years_pos": 0.56,
+   "passed": false,
+   "sharpe_in": 1.02,
+   "sharpe_out": 0.74
+  },
+  {
+   "name": "lottery_max",
+   "family": "Risk",
+   "doc": "Avoid 'lottery' stocks: low maximum daily return in the past month (Bali et al. 2011).",
+   "ic_t_in": 0.36,
+   "ic_t_out": -0.65,
+   "years_pos": 0.56,
+   "passed": false,
+   "sharpe_in": 0.94,
+   "sharpe_out": 0.46
+  },
+  {
+   "name": "low_skew",
+   "family": "Risk",
+   "doc": "Avoid positively skewed returns over 6 months (investors overpay for lottery-like payoffs).",
+   "ic_t_in": -0.38,
+   "ic_t_out": -0.32,
+   "years_pos": 0.22,
+   "passed": false,
+   "sharpe_in": 0.77,
+   "sharpe_out": 0.59
+  },
+  {
+   "name": "near_52w_high",
+   "family": "Trend",
+   "doc": "Price close to its 52-week high (George & Hwang 2004).",
+   "ic_t_in": 0.25,
+   "ic_t_out": -0.35,
+   "years_pos": 0.67,
+   "passed": false,
+   "sharpe_in": 0.53,
+   "sharpe_out": 0.17
+  },
+  {
+   "name": "trend_50_200",
+   "family": "Trend",
+   "doc": "50-day vs 200-day moving average.",
+   "ic_t_in": 0.48,
+   "ic_t_out": 0.24,
+   "years_pos": 0.67,
+   "passed": false,
+   "sharpe_in": 0.73,
+   "sharpe_out": 0.7
+  },
+  {
+   "name": "illiquidity",
+   "family": "Liquidity",
+   "doc": "Amihud (2002) illiquidity: price impact per dollar traded. Less liquid stocks",
+   "ic_t_in": -0.11,
+   "ic_t_out": -1.12,
+   "years_pos": 0.56,
+   "passed": false,
+   "sharpe_in": 0.85,
+   "sharpe_out": 0.52
+  }
+ ]
+}
