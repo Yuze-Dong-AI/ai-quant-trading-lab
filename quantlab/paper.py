@@ -18,7 +18,7 @@ DIR = "paper"
 HISTORY = os.path.join(DIR, "portfolio_history.csv")
 
 
-def record(asof, ranking, top_n=None, buffer=None, sector=None, cap=None):
+def record(asof, ranking, top_n=None, buffer=None, sector=None, cap=None, spy_weight=0.0):
     """Append the portfolio chosen at `asof` (a ranked list of tickers, best first).
     Same selection rules as the backtest (holding buffer, optional sector cap)."""
     top_n = top_n or config.TOP_N
@@ -31,9 +31,13 @@ def record(asof, ranking, top_n=None, buffer=None, sector=None, cap=None):
         print(f"Paper portfolio for {asof.date()} already recorded; not changed.")
         return hist
     held = list(hist.loc[hist["date"] == hist["date"].max(), "ticker"]) if len(hist) else []
+    held = [t for t in held if t != config.BENCHMARK]
     new = backtest.select(list(ranking), held, top_n, buffer, sector, cap)
     keep = [t for t in new if t in held]
-    rows = pd.DataFrame({"date": asof, "ticker": new, "weight": 1.0 / len(new)})
+    rows = pd.DataFrame({"date": asof, "ticker": new, "weight": (1.0 - spy_weight) / len(new)})
+    if spy_weight > 0:                               # momentum-crash guard is on
+        rows = pd.concat([rows, pd.DataFrame({"date": [asof], "ticker": [config.BENCHMARK],
+                                              "weight": [spy_weight]})], ignore_index=True)
     hist = pd.concat([hist, rows], ignore_index=True)
     hist.to_csv(HISTORY, index=False, date_format="%Y-%m-%d")
     print(f"Recorded paper portfolio for the week after {asof.date()}: "
