@@ -38,3 +38,9 @@ TOP_N = 20                 # hold the 20 highest-scoring stocks
 HOLD_BUFFER = 50           # keep a holding while it still ranks in the top 50 (cuts turnover)
 REBALANCE = "W-FRI"        # rebalance every Friday close
 COST_BPS = 10              # 0.10% cost per unit of turnover (commission + slippage)
+
+# Risk-controlled version (long only, no leverage), compared side by side with the plain model
+RISK_TOP_N = 30            # more holdings = less single-stock risk
+SECTOR_CAP = 0.25          # no sector above 25% of the portfolio
+VOL_TARGET = 0.15          # cut exposure when the portfolio's recent volatility is above 15%/yr
+VOL_WINDOW = 63            # look-back for that volatility, in trading days (about 3 months)
