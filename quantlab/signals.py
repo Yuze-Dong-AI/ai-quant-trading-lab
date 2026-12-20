@@ -82,12 +82,16 @@ def low_volatility(d):
 
 
 def low_beta(d):
-    """Low 1-year beta to the S&P 500 (Frazzini & Pedersen 2014, betting against beta)."""
-    r = _ret(d)
-    m = d["close"][config.BENCHMARK].pct_change(fill_method=None)
-    cov = r.rolling(252, min_periods=200).cov(m)
-    var = m.rolling(252, min_periods=200).var()
-    return -cov.div(var, axis=0)
+    """Low beta to the S&P 500, estimated as in Frazzini & Pedersen (2014, betting against beta):
+    volatilities from 1 year of daily log returns, correlation from 5 years of overlapping
+    3-day log returns (handles stocks that trade out of sync), shrunk toward 1 with weight 0.6."""
+    lr = np.log(_px(d)).diff()
+    m = np.log(d["close"][config.BENCHMARK]).diff()
+    sd_i = lr.rolling(252, min_periods=120).std()
+    sd_m = m.rolling(252, min_periods=120).std()
+    corr = lr.rolling(3).sum().rolling(1260, min_periods=750).corr(m.rolling(3).sum())
+    beta = corr * sd_i.div(sd_m, axis=0)
+    return -(0.6 * beta + 0.4)
 
 
 def idio_volatility(d):
