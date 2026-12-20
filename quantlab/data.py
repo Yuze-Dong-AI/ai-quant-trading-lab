@@ -80,6 +80,23 @@ def _download(tickers, start):
     return f["close"], f["price"], f["volume"]
 
 
+def _tbill(index, refresh=False):
+    """Daily return on cash: Yahoo's ^IRX (13-week US Treasury bill yield, in percent), free."""
+    path = os.path.join(config.CACHE_DIR, f"tbill_{config.START}.csv")
+    if os.path.exists(path) and not refresh:
+        y = pd.read_csv(path, index_col=0, parse_dates=True).iloc[:, 0]
+    else:
+        import yfinance as yf
+        y = yf.download("^IRX", start=config.START, auto_adjust=False, progress=False)["Close"]
+        if isinstance(y, pd.DataFrame):
+            y = y.iloc[:, 0]
+        y = y.dropna()
+        if y.empty:
+            raise ValueError("no data")
+        y.to_frame("irx").to_csv(path)
+    return (y.reindex(index).ffill().fillna(0.0) / 100 / 252).rename("rf")
+
+
 def load(refresh=False):
     os.makedirs(config.CACHE_DIR, exist_ok=True)
     mode = config.UNIVERSE_MODE
@@ -127,6 +144,11 @@ def load(refresh=False):
         print(f"Sectors: {sum(t in d['sector'] for t in stocks)} of {len(stocks)} stocks matched")
     except Exception as e:  # sector cap is optional
         print(f"Sector data unavailable ({e}); sector cap is skipped.")
+    try:
+        d["rf"] = _tbill(close.index, refresh)
+        print(f"Cash earns the 13-week T-bill rate (latest {d['rf'].iloc[-1] * 252:.2%}/yr)")
+    except Exception as e:  # without it, cash earns 0%
+        print(f"T-bill rate unavailable ({e}); cash earns 0%.")
     if config.USE_FUNDAMENTALS:
         try:
             from . import fundamentals
@@ -181,5 +203,6 @@ def demo(n_stocks=60, years=12, seed=7):
             "equity": assets * rng.uniform(0.2, 0.6, n_stocks),
             "net_income": assets * pd.DataFrame(rng.normal(0.05, 0.03, (n, n_stocks)), index=idx, columns=stocks).rolling(250, min_periods=1).mean(),
             "asset_growth": assets / assets.shift(252) - 1}
+    rf = pd.Series(0.02 / 252, index=idx, name="rf")
     sector = {t: ["Tech", "Health", "Finance", "Energy", "Consumer", "Industrial"][i % 6] for i, t in enumerate(stocks)}
-    return {"close": close, "price": price, "volume": volume, "member": member, "fund": fund, "sector": sector}
+    return {"close": close, "price": price, "volume": volume, "member": member, "fund": fund, "sector": sector, "rf": rf}
