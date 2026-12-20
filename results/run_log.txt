@@ -1,266 +1,731 @@
 Downloading 711 tickers from Yahoo Finance (free, one time)...
+$AET-201811: possibly delisted; no timezone found
+$WCG: possibly delisted; no timezone found
+$GMCR-201603: possibly delisted; no timezone found
+$MMI-201205: possibly delisted; no timezone found
+$SIVB: possibly delisted; no timezone found
+$LLL: possibly delisted; no timezone found
+$K: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$MRO: possibly delisted; no timezone found
+$AYE-201102: possibly delisted; no timezone found
+$EMC-201609: possibly delisted; no timezone found
+$GR-201207: possibly delisted; no timezone found
+$BJS-201004: possibly delisted; no timezone found
+$PLD-201106: possibly delisted; no timezone found
+$CA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$DTV-201507: possibly delisted; no timezone found
+$HOT-201609: possibly delisted; no timezone found
+$XEC: possibly delisted; no timezone found
+$CCE: possibly delisted; no timezone found
+$BIG: possibly delisted; no timezone found
+$TIF: possibly delisted; no timezone found
+$PCP-201601: possibly delisted; no timezone found
+$FRX-201406: possibly delisted; no timezone found
+$LLTC-201703: possibly delisted; no timezone found
+$MNK: possibly delisted; no timezone found
+$ODP: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$HNZ-201306: possibly delisted; no timezone found
+$AVP: possibly delisted; no timezone found
+$DELL-201310: possibly delisted; no timezone found
+$PLL-201508: possibly delisted; no timezone found
+$BMC-201309: possibly delisted; no timezone found
+$STR-201609: possibly delisted; no timezone found
+$DF: possibly delisted; no timezone found
+$MON-201806: possibly delisted; no timezone found
+$LO-201506: possibly delisted; no timezone found
+$MOLX-201312: possibly delisted; no timezone found
+$BEAM-201404: possibly delisted; no timezone found
+$MDP: possibly delisted; no timezone found
+$CVH-201305: possibly delisted; no timezone found
+$GENZ-201104: possibly delisted; no timezone found
+$IGT-201504: possibly delisted; no timezone found
+$AABA: possibly delisted; no timezone found
+$SRCL: possibly delisted; no timezone found
+$MHS-201203: possibly delisted; no timezone found
+$XTO-201006: possibly delisted; no timezone found
+$MWW-201610: possibly delisted; no timezone found
+$JWN: possibly delisted; no timezone found
+$DISH: possibly delisted; no timezone found
+$PBG-201002: possibly delisted; no timezone found
+$RAI-201707: possibly delisted; no timezone found
+$SVU: possibly delisted; no timezone found
+$LXK-201611: possibly delisted; no timezone found
+$PXD: possibly delisted; no timezone found
+$SWN: possibly delisted; no timezone found
+$ATVI: possibly delisted; no timezone found
+$PETM-201503: possibly delisted; no timezone found
+$KORS: possibly delisted; no timezone found
+$TIE-201301: possibly delisted; no timezone found
+$PGN-201207: possibly delisted; no timezone found
+$FTR: possibly delisted; no timezone found
+$CAM-201604: possibly delisted; no timezone found
+$ESRX-201812: possibly delisted; no timezone found
+$BK: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$LM: possibly delisted; no timezone found
+$MJN-201706: possibly delisted; no timezone found
+$HAR-201703: possibly delisted; no timezone found
+$RX-201002: possibly delisted; no timezone found
+$AKS: possibly delisted; no timezone found
+$FL: possibly delisted; no timezone found
+$HBI: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$BMS: possibly delisted; no timezone found
+$DFS: possibly delisted; no timezone found
+$WYND: possibly delisted; no timezone found
+$KSU: possibly delisted; no timezone found
+$FTI-201701: possibly delisted; no timezone found
+$ENDP: possibly delisted; no timezone found
+$CXO: possibly delisted; no timezone found
+$HOLX: possibly delisted; no timezone found
+$SCG: possibly delisted; no timezone found
+$CMCSK-201512: possibly delisted; no timezone found
+$COV-201501: possibly delisted; no timezone found
+$PDCO: possibly delisted; no timezone found
+$TSS: possibly delisted; no timezone found
+$GAS-201112: possibly delisted; no timezone found
+$LSI-201405: possibly delisted; no timezone found
+$MWV-201507: possibly delisted; no timezone found
+$HSH-201408: possibly delisted; no timezone found
+$KRFT-201507: possibly delisted; no timezone found
+$CPWR-201412: possibly delisted; no timezone found
+$IPG: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$XL: possibly delisted; no timezone found
+$BDK-201003: possibly delisted; no timezone found
+$VAR: possibly delisted; no timezone found
+$FDO-201507: possibly delisted; no timezone found
+$ABMD: possibly delisted; no timezone found
+$XL-201809: possibly delisted; no timezone found
+$ADT-201604: possibly delisted; no timezone found
+$HSP-201509: possibly delisted; no timezone found
+$RRD: possibly delisted; no timezone found
+$X: possibly delisted; no timezone found
+$NBL: possibly delisted; no timezone found
+$ALTR-201512: possibly delisted; no timezone found
+$TEG-201506: possibly delisted; no timezone found
+$MFE-201102: possibly delisted; no timezone found
+$ANDV: possibly delisted; no timezone found
+$GAS-201606: possibly delisted; no timezone found
+$CA-201811: possibly delisted; no timezone found
+$ESRX: possibly delisted; no timezone found
+$STJ-201701: possibly delisted; no timezone found
+$GGP-201808: possibly delisted; no timezone found
+$JNS-201705: possibly delisted; no timezone found
+$ACS-201002: possibly delisted; no timezone found
+$JCP: possibly delisted; no timezone found
+$QLGC-201608: possibly delisted; no timezone found
+$DISCK: possibly delisted; no timezone found
+$AGN: possibly delisted; no timezone found
+$EVHC: possibly delisted; no timezone found
+$DNB: possibly delisted; no timezone found
+$ARG-201605: possibly delisted; no timezone found
+$CBE-201211: possibly delisted; no timezone found
+$TWX-201806: possibly delisted; no timezone found
+$BCR-201712: possibly delisted; no timezone found
+$SNI-201803: possibly delisted; no timezone found
+$DNR: possibly delisted; no timezone found
+$KG-201102: possibly delisted; no timezone found
+$COL: possibly delisted; no timezone found
+$LVLT-201710: possibly delisted; no timezone found
+$JAVA-201001: possibly delisted; no timezone found
+$SUN-201210: possibly delisted; no timezone found
+$WIN: possibly delisted; no timezone found
+$MXIM: possibly delisted; no timezone found
+$CPGX-201606: possibly delisted; no timezone found
+$SCG-201812: possibly delisted; no timezone found
+$COL-201811: possibly delisted; no timezone found
+$FRC: possibly delisted; no timezone found
+$JNPR: possibly delisted; no timezone found
+$MEE-201106: possibly delisted; no timezone found
+$XLNX: possibly delisted; no timezone found
 $EKDKQ-201309: possibly delisted; no timezone found
-[                       0%                       ][                       0%                       ]  2 of 711 completed$WBA: possibly delisted; no timezone found
-[                       0%                       ]  3 of 711 completed$IGT-201504: possibly delisted; no timezone found
-[                       1%                       ]  4 of 711 completed[                       1%                       ]  5 of 711 completed[                       1%                       ]  6 of 711 completed[                       1%                       ]  7 of 711 completed[                       1%                       ]  8 of 711 completed[                       1%                       ]  9 of 711 completed$SWN: possibly delisted; no timezone found
-[                       1%                       ]  10 of 711 completed$LVLT-201710: possibly delisted; no timezone found
-[*                      2%                       ]  11 of 711 completed$NOVL-201104: possibly delisted; no timezone found
-[*                      2%                       ]  12 of 711 completed$CA-201811: possibly delisted; no timezone found
-[*                      2%                       ]  13 of 711 completed[*                      2%                       ]  14 of 711 completed$LLTC-201703: possibly delisted; no timezone found
-[*                      2%                       ]  15 of 711 completed[*                      2%                       ]  16 of 711 completed[*                      2%                       ]  17 of 711 completed$ESRX: possibly delisted; no timezone found
-[*                      3%                       ]  18 of 711 completed[*                      3%                       ]  19 of 711 completed[*                      3%                       ]  20 of 711 completed[*                      3%                       ]  21 of 711 completed[*                      3%                       ]  22 of 711 completed[*                      3%                       ]  23 of 711 completed[*                      3%                       ]  24 of 711 completed[**                     4%                       ]  25 of 711 completed$FLT: possibly delisted; no timezone found
-[**                     4%                       ]  26 of 711 completed[**                     4%                       ]  27 of 711 completed[**                     4%                       ]  28 of 711 completed$MWV-201507: possibly delisted; no timezone found
-[**                     4%                       ]  29 of 711 completed[**                     4%                       ]  30 of 711 completed$FTI-201701: possibly delisted; no timezone found
-[**                     4%                       ]  31 of 711 completed[**                     5%                       ]  32 of 711 completed[**                     5%                       ]  33 of 711 completed[**                     5%                       ]  34 of 711 completed[**                     5%                       ]  35 of 711 completed[**                     5%                       ]  36 of 711 completed[**                     5%                       ]  37 of 711 completed$FTR: possibly delisted; no timezone found
-[**                     5%                       ]  38 of 711 completed[**                     5%                       ]  39 of 711 completed[***                    6%                       ]  40 of 711 completed[***                    6%                       ]  41 of 711 completed$TIE-201301: possibly delisted; no timezone found
-[***                    6%                       ]  42 of 711 completed$SPLS-201709: possibly delisted; no timezone found
-[***                    6%                       ]  43 of 711 completed[***                    6%                       ]  44 of 711 completed$SIAL-201511: possibly delisted; no timezone found
-[***                    6%                       ]  45 of 711 completed[***                    6%                       ]  46 of 711 completed$BRCM-201601: possibly delisted; no timezone found
-[***                    7%                       ]  47 of 711 completed[***                    7%                       ]  48 of 711 completed[***                    7%                       ]  49 of 711 completed[***                    7%                       ]  50 of 711 completed[***                    7%                       ]  51 of 711 completed[***                    7%                       ]  52 of 711 completed$MOLX-201312: possibly delisted; no timezone found
-[***                    7%                       ]  53 of 711 completed$GENZ-201104: possibly delisted; no timezone found
-[****                   8%                       ]  54 of 711 completed$MMI-201205: possibly delisted; no timezone found
-[****                   8%                       ]  55 of 711 completed[****                   8%                       ]  56 of 711 completed$ADS: possibly delisted; no timezone found
-[****                   8%                       ]  57 of 711 completed[****                   8%                       ]  58 of 711 completed$WCG: possibly delisted; no timezone found
-[****                   8%                       ]  59 of 711 completed[****                   8%                       ]  60 of 711 completed$CMCSK-201512: possibly delisted; no timezone found
-[****                   9%                       ]  61 of 711 completed$TWTR: possibly delisted; no timezone found
-[****                   9%                       ]  62 of 711 completed[****                   9%                       ]  63 of 711 completed[****                   9%                       ]  64 of 711 completed$HCBK-201510: possibly delisted; no timezone found
-[****                   9%                       ]  65 of 711 completed$CPGX-201606: possibly delisted; no timezone found
-[****                   9%                       ]  66 of 711 completed[****                   9%                       ]  67 of 711 completed[*****                 10%                       ]  68 of 711 completed$TIF: possibly delisted; no timezone found
-[*****                 10%                       ]  69 of 711 completed[*****                 10%                       ]  70 of 711 completed[*****                 10%                       ]  71 of 711 completed$MRO: possibly delisted; no timezone found
-[*****                 10%                       ]  72 of 711 completed[*****                 10%                       ]  73 of 711 completed[*****                 10%                       ]  74 of 711 completed$MIL-201007: possibly delisted; no timezone found
-[*****                 11%                       ]  75 of 711 completed[*****                 11%                       ]  76 of 711 completed[*****                 11%                       ]  77 of 711 completed[*****                 11%                       ]  78 of 711 completed[*****                 11%                       ]  79 of 711 completed[*****                 11%                       ]  80 of 711 completed[*****                 11%                       ]  81 of 711 completed[******                12%                       ]  82 of 711 completed$ANDV-201809: possibly delisted; no timezone found
-[******                12%                       ]  83 of 711 completed$PTV-201011: possibly delisted; no timezone found
-[******                12%                       ]  84 of 711 completed$BJS-201004: possibly delisted; no timezone found
-[******                12%                       ]  85 of 711 completed[******                12%                       ]  86 of 711 completed$BHGE: possibly delisted; no timezone found
-[******                12%                       ]  87 of 711 completed[******                12%                       ]  88 of 711 completed[******                13%                       ]  89 of 711 completed[******                13%                       ]  90 of 711 completed$HRS: possibly delisted; no timezone found
-[******                13%                       ]  91 of 711 completed$ARNC: possibly delisted; no timezone found
-[******                13%                       ]  91 of 711 completed[******                13%                       ]  93 of 711 completed$PETM-201503: possibly delisted; no timezone found
-[******                13%                       ]  94 of 711 completed$BK: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
-[******                13%                       ]  95 of 711 completed[*******               14%                       ]  96 of 711 completed[*******               14%                       ]  97 of 711 completed$TGNA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
-[*******               14%                       ]  98 of 711 completed[*******               14%                       ]  99 of 711 completed[*******               14%                       ]  100 of 711 completed[*******               14%                       ]  101 of 711 completed$PCL-201602: possibly delisted; no timezone found
-[*******               14%                       ]  102 of 711 completed[*******               14%                       ]  103 of 711 completed[*******               15%                       ]  104 of 711 completed[*******               15%                       ]  105 of 711 completed$ETFC: possibly delisted; no timezone found
-[*******               15%                       ]  106 of 711 completed[*******               15%                       ]  107 of 711 completed$PBCT: possibly delisted; no timezone found
-[*******               15%                       ]  108 of 711 completed$HAR-201703: possibly delisted; no timezone found
-[*******               15%                       ]  109 of 711 completed[*******               15%                       ]  110 of 711 completed$MXIM: possibly delisted; no timezone found
-[********              16%                       ]  111 of 711 completed$UTX: possibly delisted; no timezone found
-[********              16%                       ]  112 of 711 completed[********              16%                       ]  113 of 711 completed[********              16%                       ]  114 of 711 completed$JWN: possibly delisted; no timezone found
-[********              16%                       ]  115 of 711 completed[********              16%                       ]  116 of 711 completed[********              16%                       ]  117 of 711 completed[********              17%                       ]  118 of 711 completed[********              17%                       ]  119 of 711 completed$EMC-201609: possibly delisted; no timezone found
-[********              17%                       ]  120 of 711 completed$PBG-201002: possibly delisted; no timezone found
-[********              17%                       ]  121 of 711 completed[********              17%                       ]  122 of 711 completed[********              17%                       ]  123 of 711 completed[********              17%                       ]  124 of 711 completed$PKI: possibly delisted; no timezone found
-[*********             18%                       ]  125 of 711 completed[*********             18%                       ]  126 of 711 completed[*********             18%                       ]  127 of 711 completed[*********             18%                       ]  128 of 711 completed[*********             18%                       ]  129 of 711 completed[*********             18%                       ]  130 of 711 completed[*********             18%                       ]  131 of 711 completed[*********             19%                       ]  132 of 711 completed$BMS: possibly delisted; no timezone found
-[*********             19%                       ]  133 of 711 completed[*********             19%                       ]  134 of 711 completed[*********             19%                       ]  135 of 711 completed[*********             19%                       ]  136 of 711 completed[*********             19%                       ]  137 of 711 completed$AKS: possibly delisted; no timezone found
-[*********             19%                       ]  138 of 711 completed[**********            20%                       ]  139 of 711 completed[**********            20%                       ]  140 of 711 completed[**********            20%                       ]  141 of 711 completed$MFE-201102: possibly delisted; no timezone found
-[**********            20%                       ]  142 of 711 completed$TWC-201605: possibly delisted; no timezone found
-[**********            20%                       ]  143 of 711 completed[**********            20%                       ]  144 of 711 completed[**********            20%                       ]  145 of 711 completed[**********            21%                       ]  146 of 711 completed[**********            21%                       ]  147 of 711 completed$ABC: possibly delisted; no timezone found
-[**********            21%                       ]  148 of 711 completed$HSH-201408: possibly delisted; no timezone found
-[**********            21%                       ]  149 of 711 completed$BDK-201003: possibly delisted; no timezone found
-[**********            21%                       ]  150 of 711 completed$DF: possibly delisted; no timezone found
-[**********            21%                       ]  151 of 711 completed[**********            21%                       ]  152 of 711 completed[***********           22%                       ]  153 of 711 completed$SUN-201210: possibly delisted; no timezone found
-[***********           22%                       ]  154 of 711 completed$BNI-201002: possibly delisted; no timezone found
-[***********           22%                       ]  155 of 711 completed[***********           22%                       ]  156 of 711 completed$BLL: possibly delisted; no timezone found
-[***********           22%                       ]  157 of 711 completed[***********           22%                       ]  158 of 711 completed[***********           22%                       ]  159 of 711 completed[***********           23%                       ]  160 of 711 completed$JCI-201609: possibly delisted; no timezone found
-[***********           23%                       ]  161 of 711 completed$AGN: possibly delisted; no timezone found
-[***********           23%                       ]  162 of 711 completed[***********           23%                       ]  163 of 711 completed[***********           23%                       ]  164 of 711 completed$BMC-201309: possibly delisted; no timezone found
-[***********           23%                       ]  165 of 711 completed$RAI-201707: possibly delisted; no timezone found
-[***********           23%                       ]  166 of 711 completed[***********           23%                       ]  167 of 711 completed[************          24%                       ]  168 of 711 completed[************          24%                       ]  169 of 711 completed[************          24%                       ]  170 of 711 completed[************          24%                       ]  171 of 711 completed$ARG-201605: possibly delisted; no timezone found
-[************          24%                       ]  172 of 711 completed[************          24%                       ]  173 of 711 completed[************          24%                       ]  174 of 711 completed[************          25%                       ]  175 of 711 completed[************          25%                       ]  176 of 711 completed[************          25%                       ]  177 of 711 completed$BIG: possibly delisted; no timezone found
-[************          25%                       ]  178 of 711 completed$MHS-201203: possibly delisted; no timezone found
-[************          25%                       ]  179 of 711 completed$NBL: possibly delisted; no timezone found
-[************          25%                       ]  180 of 711 completed$LXK-201611: possibly delisted; no timezone found
-[************          25%                       ]  181 of 711 completed[************          26%                       ]  182 of 711 completed[************          26%                       ]  183 of 711 completed[************          26%                       ]  184 of 711 completed[************          26%                       ]  185 of 711 completed[************          26%                       ]  186 of 711 completed[************          26%                       ]  187 of 711 completed[************          26%                       ]  188 of 711 completed$KRFT-201507: possibly delisted; no timezone found
-[*************         27%                       ]  189 of 711 completed[*************         27%                       ]  190 of 711 completed$XEC: possibly delisted; no timezone found
-[*************         27%                       ]  191 of 711 completed[*************         27%                       ]  192 of 711 completed[*************         27%                       ]  193 of 711 completed[*************         27%                       ]  194 of 711 completed[*************         27%                       ]  195 of 711 completed$COV-201501: possibly delisted; no timezone found
-[*************         28%                       ]  196 of 711 completed$FDO-201507: possibly delisted; no timezone found
-[*************         28%                       ]  197 of 711 completed[*************         28%                       ]  198 of 711 completed[*************         28%                       ]  199 of 711 completed$GGP: possibly delisted; no timezone found
-[*************         28%                       ]  200 of 711 completed[*************         28%                       ]  201 of 711 completed$CSRA-201804: possibly delisted; no timezone found
-[*************         28%                       ]  202 of 711 completed[**************        29%                       ]  203 of 711 completed[**************        29%                       ]  204 of 711 completed$DNR: possibly delisted; no timezone found
-[**************        29%                       ]  205 of 711 completed[**************        29%                       ]  206 of 711 completed$MDP: possibly delisted; no timezone found
-[**************        29%                       ]  207 of 711 completed$RRD: possibly delisted; no timezone found
-[**************        29%                       ]  208 of 711 completed$CBE-201211: possibly delisted; no timezone found
-[**************        29%                       ]  209 of 711 completed[**************        30%                       ]  210 of 711 completed[**************        30%                       ]  210 of 711 completed[**************        30%                       ]  212 of 711 completed$JNPR: possibly delisted; no timezone found
-[**************        30%                       ]  213 of 711 completed$XTO-201006: possibly delisted; no timezone found
-[**************        30%                       ]  214 of 711 completed[**************        30%                       ]  215 of 711 completed[**************        30%                       ]  216 of 711 completed$TLAB-201312: possibly delisted; no timezone found
-[***************       31%                       ]  217 of 711 completed$HBI: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
-[***************       31%                       ]  218 of 711 completed[***************       31%                       ]  219 of 711 completed[***************       31%                       ]  220 of 711 completed[***************       31%                       ]  221 of 711 completed$ATGE: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
-[***************       31%                       ]  222 of 711 completed[***************       31%                       ]  223 of 711 completed[***************       32%                       ]  224 of 711 completed[***************       32%                       ]  225 of 711 completed[***************       32%                       ]  226 of 711 completed[***************       32%                       ]  227 of 711 completed[***************       32%                       ]  228 of 711 completed[***************       32%                       ]  229 of 711 completed$ABMD: possibly delisted; no timezone found
-[***************       32%                       ]  230 of 711 completed[***************       32%                       ]  231 of 711 completed$AYE-201102: possibly delisted; no timezone found
-[****************      33%                       ]  232 of 711 completed$ESV: possibly delisted; no timezone found
-[****************      33%                       ]  233 of 711 completed[****************      33%                       ]  234 of 711 completed[****************      33%                       ]  235 of 711 completed[****************      33%                       ]  236 of 711 completed[****************      33%                       ]  237 of 711 completed[****************      33%                       ]  238 of 711 completed[****************      34%                       ]  239 of 711 completed[****************      34%                       ]  240 of 711 completed[****************      34%                       ]  241 of 711 completed$JAVA-201001: possibly delisted; no timezone found
-[****************      34%                       ]  242 of 711 completed$DOW-201708: possibly delisted; no timezone found
-[****************      34%                       ]  243 of 711 completed[****************      34%                       ]  244 of 711 completed[****************      34%                       ]  245 of 711 completed[*****************     35%                       ]  246 of 711 completed[*****************     35%                       ]  247 of 711 completed[*****************     35%                       ]  248 of 711 completed[*****************     35%                       ]  249 of 711 completed$FL: possibly delisted; no timezone found
-[*****************     35%                       ]  250 of 711 completed$ANRZQ-201607: possibly delisted; no timezone found
-[*****************     35%                       ]  251 of 711 completed[*****************     35%                       ]  252 of 711 completed[*****************     36%                       ]  253 of 711 completed[*****************     36%                       ]  254 of 711 completed[*****************     36%                       ]  255 of 711 completed[*****************     36%                       ]  256 of 711 completed[*****************     36%                       ]  257 of 711 completed$TE-201606: possibly delisted; no timezone found
-[*****************     36%                       ]  258 of 711 completed[*****************     36%                       ]  259 of 711 completed[******************    37%                       ]  260 of 711 completed$WYND: possibly delisted; no timezone found
-[******************    37%                       ]  261 of 711 completed$BTUUQ-201704: possibly delisted; no timezone found
-[******************    37%                       ]  262 of 711 completed[******************    37%                       ]  263 of 711 completed[******************    37%                       ]  264 of 711 completed$AET: possibly delisted; no timezone found
-[******************    37%                       ]  265 of 711 completed[******************    37%                       ]  266 of 711 completed[******************    38%                       ]  267 of 711 completed$CERN: possibly delisted; no timezone found
-[******************    38%                       ]  268 of 711 completed[******************    38%                       ]  269 of 711 completed$Q-201103: possibly delisted; no timezone found
-[******************    38%                       ]  270 of 711 completed$CXO: possibly delisted; no timezone found
-[******************    38%                       ]  271 of 711 completed[******************    38%                       ]  272 of 711 completed$HNZ-201306: possibly delisted; no timezone found
-[******************    38%                       ]  273 of 711 completed[*******************   39%                       ]  274 of 711 completed[*******************   39%                       ]  275 of 711 completed[*******************   39%                       ]  276 of 711 completed[*******************   39%                       ]  277 of 711 completed[*******************   39%                       ]  278 of 711 completed$SRCL: possibly delisted; no timezone found
-[*******************   39%                       ]  279 of 711 completed$HFC: possibly delisted; no timezone found
-[*******************   39%                       ]  280 of 711 completed[*******************   40%                       ]  281 of 711 completed[*******************   40%                       ]  282 of 711 completed[*******************   40%                       ]  283 of 711 completed[*******************   40%                       ]  284 of 711 completed$HCP: possibly delisted; no timezone found
-[*******************   40%                       ]  285 of 711 completed[*******************   40%                       ]  286 of 711 completed[*******************   40%                       ]  287 of 711 completed[********************  41%                       ]  288 of 711 completed[********************  41%                       ]  289 of 711 completed[********************  41%                       ]  290 of 711 completed$KORS: possibly delisted; no timezone found
-[********************  41%                       ]  291 of 711 completed$XLNX: possibly delisted; no timezone found
-[********************  41%                       ]  292 of 711 completed[********************  41%                       ]  293 of 711 completed[********************  41%                       ]  294 of 711 completed[********************  41%                       ]  295 of 711 completed$BCR-201712: possibly delisted; no timezone found
-[********************  42%                       ]  296 of 711 completed$SNI-201803: possibly delisted; no timezone found
-[********************  42%                       ]  297 of 711 completed$IPG: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
-[********************  42%                       ]  298 of 711 completed[********************  42%                       ]  299 of 711 completed[********************  42%                       ]  300 of 711 completed[********************  42%                       ]  301 of 711 completed$GR-201207: possibly delisted; no timezone found
-[********************  42%                       ]  302 of 711 completed$SNDK-201605: possibly delisted; no timezone found
-[********************* 43%                       ]  303 of 711 completed[********************* 43%                       ]  304 of 711 completed[********************* 43%                       ]  305 of 711 completed[********************* 43%                       ]  306 of 711 completed$K: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
-[********************* 43%                       ]  307 of 711 completed[********************* 43%                       ]  308 of 711 completed$CVC-201606: possibly delisted; no timezone found
-[********************* 43%                       ]  309 of 711 completed$POM-201603: possibly delisted; no timezone found
-[********************* 44%                       ]  310 of 711 completed$CCE: possibly delisted; no timezone found
-[********************* 44%                       ]  311 of 711 completed$EVHC-201810: possibly delisted; no timezone found
-[********************* 44%                       ]  312 of 711 completed[********************* 44%                       ]  313 of 711 completed[********************* 44%                       ]  314 of 711 completed[********************* 44%                       ]  315 of 711 completed[********************* 44%                       ]  316 of 711 completed[**********************45%                       ]  317 of 711 completed[**********************45%                       ]  318 of 711 completed[**********************45%                       ]  319 of 711 completed[**********************45%                       ]  320 of 711 completed[**********************45%                       ]  321 of 711 completed[**********************45%                       ]  322 of 711 completed[**********************45%                       ]  323 of 711 completed[**********************46%                       ]  324 of 711 completed[**********************46%                       ]  325 of 711 completed[**********************46%                       ]  326 of 711 completed[**********************46%                       ]  327 of 711 completed[**********************46%                       ]  328 of 711 completed[**********************46%                       ]  329 of 711 completed[**********************46%                       ]  330 of 711 completed[**********************47%                       ]  331 of 711 completed[**********************47%                       ]  332 of 711 completed[**********************47%                       ]  333 of 711 completed[**********************47%                       ]  334 of 711 completed[**********************47%                       ]  335 of 711 completed[**********************47%                       ]  336 of 711 completed[**********************47%                       ]  337 of 711 completed[**********************48%                       ]  338 of 711 completed[**********************48%                       ]  339 of 711 completed$DNB: possibly delisted; no timezone found
-[**********************48%                       ]  340 of 711 completed[**********************48%                       ]  341 of 711 completed[**********************48%                       ]  342 of 711 completed[**********************48%                       ]  343 of 711 completed$CEG-201203: possibly delisted; no timezone found
-[**********************48%                       ]  344 of 711 completed[**********************49%                       ]  345 of 711 completed$BXLT-201606: possibly delisted; no timezone found
-[**********************49%                       ]  346 of 711 completed$ODP: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
-[**********************49%                       ]  347 of 711 completed[**********************49%                       ]  348 of 711 completed[**********************49%                       ]  349 of 711 completed[**********************49%                       ]  350 of 711 completed[**********************49%                       ]  351 of 711 completed[**********************50%                       ]  352 of 711 completed[**********************50%                       ]  353 of 711 completed[**********************50%                       ]  354 of 711 completed$EP-201205: possibly delisted; no timezone found
-[**********************50%                       ]  355 of 711 completed[**********************50%                       ]  356 of 711 completed[**********************50%                       ]  357 of 711 completed$GGP-201808: possibly delisted; no timezone found
-[**********************50%                       ]  358 of 711 completed[**********************50%                       ]  359 of 711 completed$MJN-201706: possibly delisted; no timezone found
-[**********************51%                       ]  360 of 711 completed[**********************51%                       ]  361 of 711 completed$WIN: possibly delisted; no timezone found
-[**********************51%                       ]  362 of 711 completed$CTL: possibly delisted; no timezone found
-[**********************51%                       ]  363 of 711 completed$ATVI: possibly delisted; no timezone found
-[**********************51%                       ]  364 of 711 completed$TMK: possibly delisted; no timezone found
-[**********************51%                       ]  365 of 711 completed$PLL-201508: possibly delisted; no timezone found
-[**********************51%                       ]  366 of 711 completed$PX-201810: possibly delisted; no timezone found
-[**********************52%                       ]  367 of 711 completed$DFS: possibly delisted; no timezone found
-[**********************52%                       ]  368 of 711 completed[**********************52%                       ]  369 of 711 completed$SCG: possibly delisted; no timezone found
-[**********************52%                       ]  370 of 711 completed$PXD: possibly delisted; no timezone found
-[**********************52%                       ]  371 of 711 completed$AVP: possibly delisted; no timezone found
-[**********************52%                       ]  372 of 711 completed$BEAM-201404: possibly delisted; no timezone found
-[**********************52%                       ]  373 of 711 completed[**********************53%                       ]  374 of 711 completed[**********************53%                       ]  375 of 711 completed[**********************53%                       ]  376 of 711 completed$HES: possibly delisted; no timezone found
-[**********************53%                       ]  377 of 711 completed[**********************53%                       ]  378 of 711 completed[**********************53%                       ]  379 of 711 completed[**********************53%                       ]  380 of 711 completed$DISCK: possibly delisted; no timezone found
-[**********************54%*                      ]  381 of 711 completed[**********************54%*                      ]  382 of 711 completed[**********************54%*                      ]  383 of 711 completed$CB-201601: possibly delisted; no timezone found
-[**********************54%*                      ]  384 of 711 completed[**********************54%*                      ]  385 of 711 completed[**********************54%*                      ]  386 of 711 completed[**********************54%*                      ]  387 of 711 completed[**********************55%*                      ]  388 of 711 completed[**********************55%*                      ]  389 of 711 completed[**********************55%*                      ]  390 of 711 completed[**********************55%*                      ]  391 of 711 completed[**********************55%*                      ]  392 of 711 completed[**********************55%*                      ]  393 of 711 completed$DWDP: possibly delisted; no timezone found
-[**********************55%*                      ]  394 of 711 completed$CBS: possibly delisted; no timezone found
-[**********************56%**                     ]  395 of 711 completed$HOLX: possibly delisted; no timezone found
-[**********************56%**                     ]  396 of 711 completed[**********************56%**                     ]  397 of 711 completed[**********************56%**                     ]  398 of 711 completed[**********************56%**                     ]  399 of 711 completed[**********************56%**                     ]  400 of 711 completed[**********************56%**                     ]  401 of 711 completed[**********************57%**                     ]  402 of 711 completed$NSM-201109: possibly delisted; no timezone found
-[**********************57%**                     ]  403 of 711 completed[**********************57%**                     ]  404 of 711 completed[**********************57%**                     ]  405 of 711 completed$COL: possibly delisted; no timezone found
-[**********************57%**                     ]  406 of 711 completed[**********************57%**                     ]  407 of 711 completed$GAS-201112: possibly delisted; no timezone found
-[**********************57%**                     ]  408 of 711 completed[**********************58%***                    ]  409 of 711 completed[**********************58%***                    ]  410 of 711 completed[**********************58%***                    ]  411 of 711 completed[**********************58%***                    ]  412 of 711 completed$ANTM: possibly delisted; no timezone found
-[**********************58%***                    ]  413 of 711 completed[**********************58%***                    ]  414 of 711 completed[**********************58%***                    ]  415 of 711 completed$DELL-201310: possibly delisted; no timezone found
-[**********************59%***                    ]  416 of 711 completed$ACS-201002: possibly delisted; no timezone found
-[**********************59%***                    ]  417 of 711 completed[**********************59%***                    ]  418 of 711 completed[**********************59%***                    ]  419 of 711 completed$FRC: possibly delisted; no timezone found
-[**********************59%***                    ]  420 of 711 completed[**********************59%***                    ]  421 of 711 completed[**********************59%***                    ]  422 of 711 completed$WPX: possibly delisted; no timezone found
-[**********************59%***                    ]  423 of 711 completed[**********************60%****                   ]  424 of 711 completed[**********************60%****                   ]  425 of 711 completed[**********************60%****                   ]  426 of 711 completed[**********************60%****                   ]  427 of 711 completed[**********************60%****                   ]  428 of 711 completed[**********************60%****                   ]  429 of 711 completed$LM: possibly delisted; no timezone found
-[**********************60%****                   ]  430 of 711 completed[**********************61%****                   ]  431 of 711 completed[**********************61%****                   ]  432 of 711 completed$PX: possibly delisted; no timezone found
-[**********************61%****                   ]  433 of 711 completed[**********************61%****                   ]  434 of 711 completed$TSS: possibly delisted; no timezone found
-[**********************61%****                   ]  435 of 711 completed[**********************61%****                   ]  436 of 711 completed[**********************61%****                   ]  437 of 711 completed$RHT: possibly delisted; no timezone found
-[**********************62%*****                  ]  438 of 711 completed[**********************62%*****                  ]  439 of 711 completed$MON-201806: possibly delisted; no timezone found
-[**********************62%*****                  ]  440 of 711 completed[**********************62%*****                  ]  441 of 711 completed[**********************62%*****                  ]  442 of 711 completed[**********************62%*****                  ]  443 of 711 completed[**********************62%*****                  ]  444 of 711 completed[**********************63%*****                  ]  445 of 711 completed[**********************63%*****                  ]  446 of 711 completed$TEG-201506: possibly delisted; no timezone found
-[**********************63%*****                  ]  447 of 711 completed[**********************63%*****                  ]  448 of 711 completed[**********************63%*****                  ]  449 of 711 completed$VIAB: possibly delisted; no timezone found
-[**********************63%*****                  ]  450 of 711 completed$RSHCQ-201510: possibly delisted; no timezone found
-[**********************63%*****                  ]  451 of 711 completed[**********************64%******                 ]  452 of 711 completed[**********************64%******                 ]  453 of 711 completed$TWX-201806: possibly delisted; no timezone found
-[**********************64%******                 ]  454 of 711 completed[**********************64%******                 ]  455 of 711 completed$GMCR-201603: possibly delisted; no timezone found
-[**********************64%******                 ]  456 of 711 completed[**********************64%******                 ]  457 of 711 completed[**********************64%******                 ]  458 of 711 completed$RTN: possibly delisted; no timezone found
-[**********************65%******                 ]  459 of 711 completed[**********************65%******                 ]  460 of 711 completed$PLD-201106: possibly delisted; no timezone found
-[**********************65%******                 ]  461 of 711 completed[**********************65%******                 ]  462 of 711 completed[**********************65%******                 ]  463 of 711 completed$FBHS: possibly delisted; no timezone found
-[**********************65%******                 ]  464 of 711 completed$SIVB: possibly delisted; no timezone found
-[**********************65%******                 ]  465 of 711 completed[**********************66%*******                ]  466 of 711 completed$PDCO: possibly delisted; no timezone found
-[**********************66%*******                ]  467 of 711 completed[**********************66%*******                ]  468 of 711 completed[**********************66%*******                ]  469 of 711 completed[**********************66%*******                ]  470 of 711 completed[**********************66%*******                ]  471 of 711 completed[**********************66%*******                ]  472 of 711 completed$DTV-201507: possibly delisted; no timezone found
-[**********************67%*******                ]  473 of 711 completed$JOY-201704: possibly delisted; no timezone found
-[**********************67%*******                ]  474 of 711 completed[**********************67%*******                ]  475 of 711 completed[**********************67%*******                ]  476 of 711 completed[**********************67%*******                ]  477 of 711 completed$ADT-201604: possibly delisted; no timezone found
-[**********************67%*******                ]  478 of 711 completed[**********************67%*******                ]  479 of 711 completed[**********************68%********               ]  480 of 711 completed[**********************68%********               ]  481 of 711 completed[**********************68%********               ]  482 of 711 completed[**********************68%********               ]  483 of 711 completed$RE: possibly delisted; no timezone found
-[**********************68%********               ]  484 of 711 completed$LIFE-201402: possibly delisted; no timezone found
-[**********************68%********               ]  485 of 711 completed[**********************68%********               ]  486 of 711 completed[**********************68%********               ]  487 of 711 completed[**********************69%********               ]  488 of 711 completed[**********************69%********               ]  489 of 711 completed[**********************69%********               ]  490 of 711 completed$APOL-201702: possibly delisted; no timezone found
-[**********************69%********               ]  491 of 711 completed[**********************69%********               ]  492 of 711 completed[**********************69%********               ]  493 of 711 completed[**********************69%********               ]  494 of 711 completed$MYL: possibly delisted; no timezone found
-[**********************70%*********              ]  495 of 711 completed$KSU: possibly delisted; no timezone found
-[**********************70%*********              ]  496 of 711 completed[**********************70%*********              ]  497 of 711 completed$HOT-201609: possibly delisted; no timezone found
-[**********************70%*********              ]  498 of 711 completed$ENDP: possibly delisted; no timezone found
-[**********************70%*********              ]  499 of 711 completed$KG-201102: possibly delisted; no timezone found
-[**********************70%*********              ]  500 of 711 completed[**********************70%*********              ]  501 of 711 completed$JEC: possibly delisted; no timezone found
-[**********************71%*********              ]  502 of 711 completed[**********************71%*********              ]  503 of 711 completed[**********************71%*********              ]  504 of 711 completed[**********************71%*********              ]  505 of 711 completed[**********************71%*********              ]  506 of 711 completed[**********************71%*********              ]  507 of 711 completed$CHK: possibly delisted; no timezone found
-[**********************71%*********              ]  508 of 711 completed$RDC: possibly delisted; no timezone found
-[**********************72%**********             ]  509 of 711 completed[**********************72%**********             ]  510 of 711 completed[**********************72%**********             ]  511 of 711 completed[**********************72%**********             ]  512 of 711 completed$ALTR-201512: possibly delisted; no timezone found
-[**********************72%**********             ]  513 of 711 completed[**********************72%**********             ]  514 of 711 completed[**********************72%**********             ]  515 of 711 completed$DD-201708: possibly delisted; no timezone found
-[**********************73%**********             ]  516 of 711 completed$EVHC: possibly delisted; no timezone found
-[**********************73%**********             ]  517 of 711 completed[**********************73%**********             ]  518 of 711 completed[**********************73%**********             ]  519 of 711 completed$MEE-201106: possibly delisted; no timezone found
-[**********************73%**********             ]  520 of 711 completed[**********************73%**********             ]  521 of 711 completed[**********************73%**********             ]  522 of 711 completed$LO-201506: possibly delisted; no timezone found
-[**********************74%***********            ]  523 of 711 completed[**********************74%***********            ]  524 of 711 completed$DRE: possibly delisted; no timezone found
-[**********************74%***********            ]  525 of 711 completed[**********************74%***********            ]  526 of 711 completed[**********************74%***********            ]  527 of 711 completed$JNS-201705: possibly delisted; no timezone found
-[**********************74%***********            ]  528 of 711 completed[**********************74%***********            ]  529 of 711 completed$AET-201811: possibly delisted; no timezone found
-[**********************75%***********            ]  530 of 711 completed[**********************75%***********            ]  531 of 711 completed$MNK: possibly delisted; no timezone found
-[**********************75%***********            ]  532 of 711 completed$DISH: possibly delisted; no timezone found
-[**********************75%***********            ]  533 of 711 completed$FLIR: possibly delisted; no timezone found
-[**********************75%***********            ]  534 of 711 completed[**********************75%***********            ]  535 of 711 completed$HSP-201509: possibly delisted; no timezone found
-[**********************75%***********            ]  536 of 711 completed[**********************76%***********            ]  537 of 711 completed$XL: possibly delisted; no timezone found
-[**********************76%***********            ]  538 of 711 completed[**********************76%***********            ]  539 of 711 completed[**********************76%***********            ]  540 of 711 completed[**********************76%***********            ]  541 of 711 completed[**********************76%***********            ]  542 of 711 completed[**********************76%***********            ]  543 of 711 completed[**********************77%************           ]  544 of 711 completed$CMA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
-[**********************77%************           ]  545 of 711 completed$CFN-201503: possibly delisted; no timezone found
-[**********************77%************           ]  546 of 711 completed[**********************77%************           ]  547 of 711 completed[**********************77%************           ]  548 of 711 completed$SE-201702: possibly delisted; no timezone found
-[**********************77%************           ]  549 of 711 completed[**********************77%************           ]  550 of 711 completed$SYMC: possibly delisted; no timezone found
-[**********************77%************           ]  551 of 711 completed[**********************78%************           ]  552 of 711 completed$PCP-201601: possibly delisted; no timezone found
-[**********************78%************           ]  553 of 711 completed[**********************78%************           ]  554 of 711 completed[**********************78%************           ]  555 of 711 completed[**********************78%************           ]  556 of 711 completed$GAS-201606: possibly delisted; no timezone found
-[**********************78%************           ]  557 of 711 completed[**********************78%************           ]  558 of 711 completed[**********************79%*************          ]  559 of 711 completed[**********************79%*************          ]  560 of 711 completed[**********************79%*************          ]  561 of 711 completed$MI-201107: possibly delisted; no timezone found
-[**********************79%*************          ]  562 of 711 completed$MWW-201610: possibly delisted; no timezone found
-[**********************79%*************          ]  563 of 711 completed[**********************79%*************          ]  564 of 711 completed$GPS: possibly delisted; no timezone found
-[**********************79%*************          ]  565 of 711 completed$WLTW: possibly delisted; no timezone found
-[**********************80%*************          ]  566 of 711 completed$FRX-201406: possibly delisted; no timezone found
-[**********************80%*************          ]  567 of 711 completed[**********************80%*************          ]  568 of 711 completed[**********************80%*************          ]  569 of 711 completed[**********************80%*************          ]  570 of 711 completed[**********************80%*************          ]  571 of 711 completed$SWY-201501: possibly delisted; no timezone found
-[**********************80%*************          ]  571 of 711 completed[**********************81%**************         ]  573 of 711 completed[**********************81%**************         ]  574 of 711 completed[**********************81%**************         ]  575 of 711 completed[**********************81%**************         ]  576 of 711 completed$NVLS-201206: possibly delisted; no timezone found
-[**********************81%**************         ]  577 of 711 completed[**********************81%**************         ]  578 of 711 completed[**********************81%**************         ]  579 of 711 completed[**********************82%**************         ]  580 of 711 completed$CPWR-201412: possibly delisted; no timezone found
-[**********************82%**************         ]  581 of 711 completed[**********************82%**************         ]  582 of 711 completed[**********************82%**************         ]  583 of 711 completed[**********************82%**************         ]  584 of 711 completed$STJ-201701: possibly delisted; no timezone found
-[**********************82%**************         ]  585 of 711 completed$DO: possibly delisted; no timezone found
-[**********************82%**************         ]  586 of 711 completed$CEPH-201110: possibly delisted; no timezone found
-[**********************83%***************        ]  587 of 711 completed[**********************83%***************        ]  588 of 711 completed[**********************83%***************        ]  589 of 711 completed[**********************83%***************        ]  590 of 711 completed[**********************83%***************        ]  591 of 711 completed$SVU: possibly delisted; no timezone found
-[**********************83%***************        ]  592 of 711 completed[**********************83%***************        ]  593 of 711 completed$MMC: possibly delisted; no timezone found
-[**********************84%***************        ]  594 of 711 completed[**********************84%***************        ]  595 of 711 completed[**********************84%***************        ]  596 of 711 completed[**********************84%***************        ]  597 of 711 completed[**********************84%***************        ]  598 of 711 completed$ANDV: possibly delisted; no timezone found
-[**********************84%***************        ]  599 of 711 completed[**********************84%***************        ]  600 of 711 completed[**********************85%****************       ]  601 of 711 completed[**********************85%****************       ]  602 of 711 completed$PGN-201207: possibly delisted; no timezone found
-[**********************85%****************       ]  603 of 711 completed[**********************85%****************       ]  604 of 711 completed[**********************85%****************       ]  605 of 711 completed[**********************85%****************       ]  606 of 711 completed[**********************85%****************       ]  607 of 711 completed[**********************86%****************       ]  608 of 711 completed[**********************86%****************       ]  609 of 711 completed[**********************86%****************       ]  610 of 711 completed$LLL: possibly delisted; no timezone found
-[**********************86%****************       ]  611 of 711 completed[**********************86%****************       ]  612 of 711 completed$AGN-201503: possibly delisted; no timezone found
-[**********************86%****************       ]  613 of 711 completed$QEP: possibly delisted; no timezone found
-[**********************86%****************       ]  614 of 711 completed[**********************86%****************       ]  615 of 711 completed[**********************87%*****************      ]  616 of 711 completed[**********************87%*****************      ]  617 of 711 completed[**********************87%*****************      ]  618 of 711 completed[**********************87%*****************      ]  619 of 711 completed$COG: possibly delisted; no timezone found
-[**********************87%*****************      ]  620 of 711 completed$CTXS: possibly delisted; no timezone found
-[**********************87%*****************      ]  621 of 711 completed$WFM-201708: possibly delisted; no timezone found
-[**********************87%*****************      ]  622 of 711 completed[**********************88%*****************      ]  623 of 711 completed[**********************88%*****************      ]  624 of 711 completed[**********************88%*****************      ]  625 of 711 completed[**********************88%*****************      ]  626 of 711 completed[**********************88%*****************      ]  627 of 711 completed$COL-201811: possibly delisted; no timezone found
-[**********************88%*****************      ]  628 of 711 completed[**********************88%*****************      ]  629 of 711 completed[**********************89%******************     ]  630 of 711 completed[**********************89%******************     ]  631 of 711 completed[**********************89%******************     ]  632 of 711 completed$CELG: possibly delisted; no timezone found
-[**********************89%******************     ]  633 of 711 completed[**********************89%******************     ]  634 of 711 completed[**********************89%******************     ]  635 of 711 completed$NYX-201311: possibly delisted; no timezone found
-[**********************89%******************     ]  636 of 711 completed[**********************90%******************     ]  637 of 711 completed[**********************90%******************     ]  638 of 711 completed$NLSN: possibly delisted; no timezone found
-[**********************90%******************     ]  639 of 711 completed[**********************90%******************     ]  640 of 711 completed[**********************90%******************     ]  641 of 711 completed[**********************90%******************     ]  642 of 711 completed[**********************90%******************     ]  643 of 711 completed[**********************91%*******************    ]  644 of 711 completed[**********************91%*******************    ]  645 of 711 completed$AABA: possibly delisted; no timezone found
-[**********************91%*******************    ]  646 of 711 completed$LSI-201405: possibly delisted; no timezone found
-[**********************91%*******************    ]  647 of 711 completed$RX-201002: possibly delisted; no timezone found
-[**********************91%*******************    ]  648 of 711 completed[**********************91%*******************    ]  649 of 711 completed[**********************91%*******************    ]  650 of 711 completed$ALXN: possibly delisted; no timezone found
-[**********************92%*******************    ]  651 of 711 completed$SEE: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
-[**********************92%*******************    ]  652 of 711 completed[**********************92%*******************    ]  653 of 711 completed[**********************92%*******************    ]  654 of 711 completed[**********************92%*******************    ]  655 of 711 completed[**********************92%*******************    ]  656 of 711 completed[**********************92%*******************    ]  657 of 711 completed[**********************93%********************   ]  658 of 711 completed[**********************93%********************   ]  659 of 711 completed$XL-201809: possibly delisted; no timezone found
-[**********************93%********************   ]  660 of 711 completed$SCG-201812: possibly delisted; no timezone found
-[**********************93%********************   ]  661 of 711 completed[**********************93%********************   ]  661 of 711 completed[**********************93%********************   ]  663 of 711 completed[**********************93%********************   ]  664 of 711 completed[**********************94%********************   ]  665 of 711 completed[**********************94%********************   ]  666 of 711 completed$VAR: possibly delisted; no timezone found
-[**********************94%********************   ]  667 of 711 completed$X: possibly delisted; no timezone found
-[**********************94%********************   ]  668 of 711 completed[**********************94%********************   ]  669 of 711 completed[**********************94%********************   ]  670 of 711 completed[**********************94%********************   ]  671 of 711 completed[**********************95%*********************  ]  672 of 711 completed[**********************95%*********************  ]  673 of 711 completed$CAM-201604: possibly delisted; no timezone found
-[**********************95%*********************  ]  674 of 711 completed[**********************95%*********************  ]  675 of 711 completed[**********************95%*********************  ]  676 of 711 completed[**********************95%*********************  ]  677 of 711 completed[**********************95%*********************  ]  678 of 711 completed[**********************95%*********************  ]  679 of 711 completed$ESRX-201812: possibly delisted; no timezone found
-[**********************96%*********************  ]  680 of 711 completed$WRK: possibly delisted; no timezone found
-[**********************96%*********************  ]  681 of 711 completed[**********************96%*********************  ]  682 of 711 completed[**********************96%*********************  ]  683 of 711 completed$DISCA: possibly delisted; no timezone found
-[**********************96%*********************  ]  684 of 711 completed$QLGC-201608: possibly delisted; no timezone found
-[**********************96%*********************  ]  685 of 711 completed[**********************96%*********************  ]  686 of 711 completed$CA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
-[**********************97%********************** ]  687 of 711 completed[**********************97%********************** ]  688 of 711 completed[**********************97%********************** ]  689 of 711 completed[**********************97%********************** ]  690 of 711 completed[**********************97%********************** ]  691 of 711 completed[**********************97%********************** ]  692 of 711 completed$JCP: possibly delisted; no timezone found
-[**********************97%********************** ]  693 of 711 completed[**********************98%********************** ]  694 of 711 completed[**********************98%********************** ]  695 of 711 completed[**********************98%********************** ]  696 of 711 completed$STR-201609: possibly delisted; no timezone found
-[**********************98%********************** ]  697 of 711 completed[**********************98%********************** ]  698 of 711 completed[**********************98%********************** ]  699 of 711 completed[**********************98%********************** ]  700 of 711 completed$SUNEQ-201712: possibly delisted; no timezone found
-[**********************99%***********************]  701 of 711 completed[**********************99%***********************]  702 of 711 completed[**********************99%***********************]  703 of 711 completed[**********************99%***********************]  704 of 711 completed$CVH-201305: possibly delisted; no timezone found
-[**********************99%***********************]  705 of 711 completed$SII-201008: possibly delisted; no timezone found
-[**********************99%***********************]  706 of 711 completed[**********************99%***********************]  707 of 711 completed[*********************100%***********************]  708 of 711 completed[*********************100%***********************]  709 of 711 completed[*********************100%***********************]  710 of 711 completed[*********************100%***********************]  711 of 711 completed
+$DD-201708: possibly delisted; no timezone found
+$CB-201601: possibly delisted; no timezone found
+$TLAB-201312: possibly delisted; no timezone found
+$BNI-201002: possibly delisted; no timezone found
+$BXLT-201606: possibly delisted; no timezone found
+$SUNEQ-201712: possibly delisted; no timezone found
+$DO: possibly delisted; no timezone found
+$ALXN: possibly delisted; no timezone found
+$ETFC: possibly delisted; no timezone found
+$CELG: possibly delisted; no timezone found
+$MI-201107: possibly delisted; no timezone found
+$NVLS-201206: possibly delisted; no timezone found
+$CHK: possibly delisted; no timezone found
+$DRE: possibly delisted; no timezone found
+$MIL-201007: possibly delisted; no timezone found
+$TE-201606: possibly delisted; no timezone found
+$CSRA-201804: possibly delisted; no timezone found
+$TGNA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$VIAB: possibly delisted; no timezone found
+$TWTR: possibly delisted; no timezone found
+$LIFE-201402: possibly delisted; no timezone found
+$Q-201103: possibly delisted; no timezone found
+$APOL-201702: possibly delisted; no timezone found
+$SPLS-201709: possibly delisted; no timezone found
+$SII-201008: possibly delisted; no timezone found
+$CEG-201203: possibly delisted; no timezone found
+$HFC: possibly delisted; no timezone found
+$CBS: possibly delisted; no timezone found
+$RSHCQ-201510: possibly delisted; no timezone found
+$HES: possibly delisted; no timezone found
+$RTN: possibly delisted; no timezone found
+$SIAL-201511: possibly delisted; no timezone found
+$EVHC-201810: possibly delisted; no timezone found
+$CERN: possibly delisted; no timezone found
+$PTV-201011: possibly delisted; no timezone found
+$PX: possibly delisted; no timezone found
+$CEPH-201110: possibly delisted; no timezone found
+$WRK: possibly delisted; no timezone found
+$CVC-201606: possibly delisted; no timezone found
+$NOVL-201104: possibly delisted; no timezone found
+$WBA: possibly delisted; no timezone found
+$PBCT: possibly delisted; no timezone found
+$RHT: possibly delisted; no timezone found
+$ANDV-201809: possibly delisted; no timezone found
+$BTUUQ-201704: possibly delisted; no timezone found
+$SNDK-201605: possibly delisted; no timezone found
+$NYX-201311: possibly delisted; no timezone found
+$HCBK-201510: possibly delisted; no timezone found
+$QEP: possibly delisted; no timezone found
+$WPX: possibly delisted; no timezone found
+$FLIR: possibly delisted; no timezone found
+$SEE: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$PCL-201602: possibly delisted; no timezone found
+$TWC-201605: possibly delisted; no timezone found
+$CMA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$NLSN: possibly delisted; no timezone found
+$ATGE: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$AET: possibly delisted; no timezone found
+$CTXS: possibly delisted; no timezone found
+$MMC: possibly delisted; no timezone found
+$WFM-201708: possibly delisted; no timezone found
+$SWY-201501: possibly delisted; no timezone found
+$RDC: possibly delisted; no timezone found
+$SE-201702: possibly delisted; no timezone found
+$POM-201603: possibly delisted; no timezone found
+$EP-201205: possibly delisted; no timezone found
+$GGP: possibly delisted; no timezone found
+$JOY-201704: possibly delisted; no timezone found
+$BLL: possibly delisted; no timezone found
+$BRCM-201601: possibly delisted; no timezone found
+$PX-201810: possibly delisted; no timezone found
+$DOW-201708: possibly delisted; no timezone found
+$ESV: possibly delisted; no timezone found
+$CTRA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$JCI-201609: possibly delisted; no timezone found
+$AGN-201503: possibly delisted; no timezone found
+$MYL: possibly delisted; no timezone found
+$NSM-201109: possibly delisted; no timezone found
+$ANRZQ-201607: possibly delisted; no timezone found
+$CFN-201503: possibly delisted; no timezone found
 
-238 Failed downloads:
-['EKDKQ-201309', 'WBA', 'IGT-201504', 'SWN', 'LVLT-201710', 'NOVL-201104', 'CA-201811', 'LLTC-201703', 'ESRX', 'FLT', 'MWV-201507', 'FTI-201701', 'FTR', 'TIE-201301', 'SPLS-201709', 'SIAL-201511', 'BRCM-201601', 'MOLX-201312', 'GENZ-201104', 'MMI-201205', 'ADS', 'WCG', 'CMCSK-201512', 'TWTR', 'HCBK-201510', 'CPGX-201606', 'TIF', 'MRO', 'MIL-201007', 'ANDV-201809', 'PTV-201011', 'BJS-201004', 'BHGE', 'HRS', 'ARNC', 'PETM-201503', 'PCL-201602', 'ETFC', 'PBCT', 'HAR-201703', 'MXIM', 'UTX', 'JWN', 'EMC-201609', 'PBG-201002', 'PKI', 'BMS', 'AKS', 'MFE-201102', 'TWC-201605', 'ABC', 'HSH-201408', 'BDK-201003', 'DF', 'SUN-201210', 'BNI-201002', 'BLL', 'JCI-201609', 'AGN', 'BMC-201309', 'RAI-201707', 'ARG-201605', 'BIG', 'MHS-201203', 'NBL', 'LXK-201611', 'KRFT-201507', 'XEC', 'COV-201501', 'FDO-201507', 'GGP', 'CSRA-201804', 'DNR', 'MDP', 'RRD', 'CBE-201211', 'JNPR', 'XTO-201006', 'TLAB-201312', 'ABMD', 'AYE-201102', 'ESV', 'JAVA-201001', 'DOW-201708', 'FL', 'ANRZQ-201607', 'TE-201606', 'WYND', 'BTUUQ-201704', 'AET', 'CERN', 'Q-201103', 'CXO', 'HNZ-201306', 'SRCL', 'HFC', 'HCP', 'KORS', 'XLNX', 'BCR-201712', 'SNI-201803', 'GR-201207', 'SNDK-201605', 'CVC-201606', 'POM-201603', 'CCE', 'EVHC-201810', 'DNB', 'CEG-201203', 'BXLT-201606', 'EP-201205', 'GGP-201808', 'MJN-201706', 'WIN', 'CTL', 'ATVI', 'TMK', 'PLL-201508', 'PX-201810', 'DFS', 'SCG', 'PXD', 'AVP', 'BEAM-201404', 'HES', 'DISCK', 'CB-201601', 'DWDP', 'CBS', 'HOLX', 'NSM-201109', 'COL', 'GAS-201112', 'ANTM', 'DELL-201310', 'ACS-201002', 'FRC', 'WPX', 'LM', 'PX', 'TSS', 'RHT', 'MON-201806', 'TEG-201506', 'VIAB', 'RSHCQ-201510', 'TWX-201806', 'GMCR-201603', 'RTN', 'PLD-201106', 'FBHS', 'SIVB', 'PDCO', 'DTV-201507', 'JOY-201704', 'ADT-201604', 'RE', 'LIFE-201402', 'APOL-201702', 'MYL', 'KSU', 'HOT-201609', 'ENDP', 'KG-201102', 'JEC', 'CHK', 'RDC', 'ALTR-201512', 'DD-201708', 'EVHC', 'MEE-201106', 'LO-201506', 'DRE', 'JNS-201705', 'AET-201811', 'MNK', 'DISH', 'FLIR', 'HSP-201509', 'XL', 'CFN-201503', 'SE-201702', 'SYMC', 'PCP-201601', 'GAS-201606', 'MI-201107', 'MWW-201610', 'GPS', 'WLTW', 'FRX-201406', 'SWY-201501', 'NVLS-201206', 'CPWR-201412', 'STJ-201701', 'DO', 'CEPH-201110', 'SVU', 'MMC', 'ANDV', 'PGN-201207', 'LLL', 'AGN-201503', 'QEP', 'COG', 'CTXS', 'WFM-201708', 'COL-201811', 'CELG', 'NYX-201311', 'NLSN', 'AABA', 'LSI-201405', 'RX-201002', 'ALXN', 'XL-201809', 'SCG-201812', 'VAR', 'X', 'CAM-201604', 'ESRX-201812', 'WRK', 'DISCA', 'QLGC-201608', 'JCP', 'STR-201609', 'SUNEQ-201712', 'CVH-201305', 'SII-201008']: possibly delisted; no timezone found
-['BK', 'TGNA', 'HBI', 'ATGE', 'IPG', 'K', 'ODP', 'CMA', 'SEE', 'CA']: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
-No Yahoo data for 238 tickers (mostly delisted or renamed). Some survivorship bias remains from these.
-472 tickers (about 401 eligible per day), 2010-01-04 to 2026-12-18
+218 Failed downloads:
+['AET-201811', 'WCG', 'GMCR-201603', 'MMI-201205', 'SIVB', 'LLL', 'MRO', 'AYE-201102', 'EMC-201609', 'GR-201207', 'BJS-201004', 'PLD-201106', 'DTV-201507', 'HOT-201609', 'XEC', 'CCE', 'BIG', 'TIF', 'PCP-201601', 'FRX-201406', 'LLTC-201703', 'MNK', 'HNZ-201306', 'AVP', 'DELL-201310', 'PLL-201508', 'BMC-201309', 'STR-201609', 'DF', 'MON-201806', 'LO-201506', 'MOLX-201312', 'BEAM-201404', 'MDP', 'CVH-201305', 'GENZ-201104', 'IGT-201504', 'AABA', 'SRCL', 'MHS-201203', 'XTO-201006', 'MWW-201610', 'JWN', 'DISH', 'PBG-201002', 'RAI-201707', 'SVU', 'LXK-201611', 'PXD', 'SWN', 'ATVI', 'PETM-201503', 'KORS', 'TIE-201301', 'PGN-201207', 'FTR', 'CAM-201604', 'ESRX-201812', 'LM', 'MJN-201706', 'HAR-201703', 'RX-201002', 'AKS', 'FL', 'BMS', 'DFS', 'WYND', 'KSU', 'FTI-201701', 'ENDP', 'CXO', 'HOLX', 'SCG', 'CMCSK-201512', 'COV-201501', 'PDCO', 'TSS', 'GAS-201112', 'LSI-201405', 'MWV-201507', 'HSH-201408', 'KRFT-201507', 'CPWR-201412', 'XL', 'BDK-201003', 'VAR', 'FDO-201507', 'ABMD', 'XL-201809', 'ADT-201604', 'HSP-201509', 'RRD', 'X', 'NBL', 'ALTR-201512', 'TEG-201506', 'MFE-201102', 'ANDV', 'GAS-201606', 'CA-201811', 'ESRX', 'STJ-201701', 'GGP-201808', 'JNS-201705', 'ACS-201002', 'JCP', 'QLGC-201608', 'DISCK', 'AGN', 'EVHC', 'DNB', 'ARG-201605', 'CBE-201211', 'TWX-201806', 'BCR-201712', 'SNI-201803', 'DNR', 'KG-201102', 'COL', 'LVLT-201710', 'JAVA-201001', 'SUN-201210', 'WIN', 'MXIM', 'CPGX-201606', 'SCG-201812', 'COL-201811', 'FRC', 'JNPR', 'MEE-201106', 'XLNX', 'EKDKQ-201309', 'DD-201708', 'CB-201601', 'TLAB-201312', 'BNI-201002', 'BXLT-201606', 'SUNEQ-201712', 'DO', 'ALXN', 'ETFC', 'CELG', 'MI-201107', 'NVLS-201206', 'CHK', 'DRE', 'MIL-201007', 'TE-201606', 'CSRA-201804', 'VIAB', 'TWTR', 'LIFE-201402', 'Q-201103', 'APOL-201702', 'SPLS-201709', 'SII-201008', 'CEG-201203', 'HFC', 'CBS', 'RSHCQ-201510', 'HES', 'RTN', 'SIAL-201511', 'EVHC-201810', 'CERN', 'PTV-201011', 'PX', 'CEPH-201110', 'WRK', 'CVC-201606', 'NOVL-201104', 'WBA', 'PBCT', 'RHT', 'ANDV-201809', 'BTUUQ-201704', 'SNDK-201605', 'NYX-201311', 'HCBK-201510', 'QEP', 'WPX', 'FLIR', 'PCL-201602', 'TWC-201605', 'NLSN', 'AET', 'CTXS', 'MMC', 'WFM-201708', 'SWY-201501', 'RDC', 'SE-201702', 'POM-201603', 'EP-201205', 'GGP', 'JOY-201704', 'BLL', 'BRCM-201601', 'PX-201810', 'DOW-201708', 'ESV', 'JCI-201609', 'AGN-201503', 'MYL', 'NSM-201109', 'ANRZQ-201607', 'CFN-201503']: possibly delisted; no timezone found
+['K', 'CA', 'ODP', 'BK', 'HBI', 'IPG', 'TGNA', 'SEE', 'CMA', 'ATGE', 'CTRA']: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+Retrying 218 tickers (attempt 1)...
+$CCE: possibly delisted; no timezone found
+$BDK-201003: possibly delisted; no timezone found
+$AET-201811: possibly delisted; no timezone found
+$AVP: possibly delisted; no timezone found
+$BIG: possibly delisted; no timezone found
+$ATVI: possibly delisted; no timezone found
+$BLL: possibly delisted; no timezone found
+$BMC-201309: possibly delisted; no timezone found
+$BRCM-201601: possibly delisted; no timezone found
+$ABMD: possibly delisted; no timezone found
+$AABA: possibly delisted; no timezone found
+$ANDV: possibly delisted; no timezone found
+$CBS: possibly delisted; no timezone found
+$CA-201811: possibly delisted; no timezone found
+$ATGE: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$ADT-201604: possibly delisted; no timezone found
+$AET: possibly delisted; no timezone found
+$CB-201601: possibly delisted; no timezone found
+$BEAM-201404: possibly delisted; no timezone found
+$BNI-201002: possibly delisted; no timezone found
+$BXLT-201606: possibly delisted; no timezone found
+$AKS: possibly delisted; no timezone found
+$ACS-201002: possibly delisted; no timezone found
+$ANDV-201809: possibly delisted; no timezone found
+$AGN-201503: possibly delisted; no timezone found
+$BTUUQ-201704: possibly delisted; no timezone found
+$AYE-201102: possibly delisted; no timezone found
+$ALTR-201512: possibly delisted; no timezone found
+$ALXN: possibly delisted; no timezone found
+$ANRZQ-201607: possibly delisted; no timezone found
+$BMS: possibly delisted; no timezone found
+$APOL-201702: possibly delisted; no timezone found
+$AGN: possibly delisted; no timezone found
+$BJS-201004: possibly delisted; no timezone found
+$CA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$BK: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$CAM-201604: possibly delisted; no timezone found
+$ARG-201605: possibly delisted; no timezone found
+$CBE-201211: possibly delisted; no timezone found
+$BCR-201712: possibly delisted; no timezone found
+
+40 Failed downloads:
+['CCE', 'BDK-201003', 'AET-201811', 'AVP', 'BIG', 'ATVI', 'BLL', 'BMC-201309', 'BRCM-201601', 'ABMD', 'AABA', 'ANDV', 'CBS', 'CA-201811', 'ADT-201604', 'AET', 'CB-201601', 'BEAM-201404', 'BNI-201002', 'BXLT-201606', 'AKS', 'ACS-201002', 'ANDV-201809', 'AGN-201503', 'BTUUQ-201704', 'AYE-201102', 'ALTR-201512', 'ALXN', 'ANRZQ-201607', 'BMS', 'APOL-201702', 'AGN', 'BJS-201004', 'CAM-201604', 'ARG-201605', 'CBE-201211', 'BCR-201712']: possibly delisted; no timezone found
+['ATGE', 'CA', 'BK']: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$CMA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$DELL-201310: possibly delisted; no timezone found
+$CEPH-201110: possibly delisted; no timezone found
+$CXO: possibly delisted; no timezone found
+$EKDKQ-201309: possibly delisted; no timezone found
+$CHK: possibly delisted; no timezone found
+$DNR: possibly delisted; no timezone found
+$DRE: possibly delisted; no timezone found
+$CSRA-201804: possibly delisted; no timezone found
+$ESRX: possibly delisted; no timezone found
+$DF: possibly delisted; no timezone found
+$CVC-201606: possibly delisted; no timezone found
+$ESV: possibly delisted; no timezone found
+$DD-201708: possibly delisted; no timezone found
+$DOW-201708: possibly delisted; no timezone found
+$COL: possibly delisted; no timezone found
+$CTRA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$CERN: possibly delisted; no timezone found
+$CTXS: possibly delisted; no timezone found
+$CMCSK-201512: possibly delisted; no timezone found
+$DISCK: possibly delisted; no timezone found
+$COV-201501: possibly delisted; no timezone found
+$ETFC: possibly delisted; no timezone found
+$DO: possibly delisted; no timezone found
+$CPGX-201606: possibly delisted; no timezone found
+$EMC-201609: possibly delisted; no timezone found
+$CELG: possibly delisted; no timezone found
+$EVHC: possibly delisted; no timezone found
+$CEG-201203: possibly delisted; no timezone found
+$CVH-201305: possibly delisted; no timezone found
+$COL-201811: possibly delisted; no timezone found
+$DFS: possibly delisted; no timezone found
+$CFN-201503: possibly delisted; no timezone found
+$DNB: possibly delisted; no timezone found
+$DISH: possibly delisted; no timezone found
+$ESRX-201812: possibly delisted; no timezone found
+$EP-201205: possibly delisted; no timezone found
+$CPWR-201412: possibly delisted; no timezone found
+$ENDP: possibly delisted; no timezone found
+$DTV-201507: possibly delisted; no timezone found
+
+40 Failed downloads:
+['CMA', 'CTRA']: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+['DELL-201310', 'CEPH-201110', 'CXO', 'EKDKQ-201309', 'CHK', 'DNR', 'DRE', 'CSRA-201804', 'ESRX', 'DF', 'CVC-201606', 'ESV', 'DD-201708', 'DOW-201708', 'COL', 'CERN', 'CTXS', 'CMCSK-201512', 'DISCK', 'COV-201501', 'ETFC', 'DO', 'CPGX-201606', 'EMC-201609', 'CELG', 'EVHC', 'CEG-201203', 'CVH-201305', 'COL-201811', 'DFS', 'CFN-201503', 'DNB', 'DISH', 'ESRX-201812', 'EP-201205', 'CPWR-201412', 'ENDP', 'DTV-201507']: possibly delisted; no timezone found
+$HNZ-201306: possibly delisted; no timezone found
+$JNPR: possibly delisted; no timezone found
+$GGP: possibly delisted; no timezone found
+$JOY-201704: possibly delisted; no timezone found
+$KG-201102: possibly delisted; no timezone found
+$FDO-201507: possibly delisted; no timezone found
+$GMCR-201603: possibly delisted; no timezone found
+$GAS-201606: possibly delisted; no timezone found
+$HES: possibly delisted; no timezone found
+$KORS: possibly delisted; no timezone found
+$HOLX: possibly delisted; no timezone found
+$HAR-201703: possibly delisted; no timezone found
+$K: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$EVHC-201810: possibly delisted; no timezone found
+$GGP-201808: possibly delisted; no timezone found
+$HSP-201509: possibly delisted; no timezone found
+$JAVA-201001: possibly delisted; no timezone found
+$HBI: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$FL: possibly delisted; no timezone found
+$LIFE-201402: possibly delisted; no timezone found
+$JNS-201705: possibly delisted; no timezone found
+$FRX-201406: possibly delisted; no timezone found
+$JCP: possibly delisted; no timezone found
+$HCBK-201510: possibly delisted; no timezone found
+$JCI-201609: possibly delisted; no timezone found
+$FTR: possibly delisted; no timezone found
+$GR-201207: possibly delisted; no timezone found
+$JWN: possibly delisted; no timezone found
+$FRC: possibly delisted; no timezone found
+$GAS-201112: possibly delisted; no timezone found
+$GENZ-201104: possibly delisted; no timezone found
+$HSH-201408: possibly delisted; no timezone found
+$IGT-201504: possibly delisted; no timezone found
+$FLIR: possibly delisted; no timezone found
+$HFC: possibly delisted; no timezone found
+$KRFT-201507: possibly delisted; no timezone found
+$IPG: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$KSU: possibly delisted; no timezone found
+$HOT-201609: possibly delisted; no timezone found
+$FTI-201701: possibly delisted; no timezone found
+
+40 Failed downloads:
+['HNZ-201306', 'JNPR', 'GGP', 'JOY-201704', 'KG-201102', 'FDO-201507', 'GMCR-201603', 'GAS-201606', 'HES', 'KORS', 'HOLX', 'HAR-201703', 'EVHC-201810', 'GGP-201808', 'HSP-201509', 'JAVA-201001', 'FL', 'LIFE-201402', 'JNS-201705', 'FRX-201406', 'JCP', 'HCBK-201510', 'JCI-201609', 'FTR', 'GR-201207', 'JWN', 'FRC', 'GAS-201112', 'GENZ-201104', 'HSH-201408', 'IGT-201504', 'FLIR', 'HFC', 'KRFT-201507', 'KSU', 'HOT-201609', 'FTI-201701']: possibly delisted; no timezone found
+['K', 'HBI', 'IPG']: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$PLL-201508: possibly delisted; no timezone found
+$MEE-201106: possibly delisted; no timezone found
+$MFE-201102: possibly delisted; no timezone found
+$PCL-201602: possibly delisted; no timezone found
+$LM: possibly delisted; no timezone found
+$NLSN: possibly delisted; no timezone found
+$MIL-201007: possibly delisted; no timezone found
+$MJN-201706: possibly delisted; no timezone found
+$MMI-201205: possibly delisted; no timezone found
+$NOVL-201104: possibly delisted; no timezone found
+$PETM-201503: possibly delisted; no timezone found
+$MON-201806: possibly delisted; no timezone found
+$LVLT-201710: possibly delisted; no timezone found
+$LO-201506: possibly delisted; no timezone found
+$MOLX-201312: possibly delisted; no timezone found
+$LLL: possibly delisted; no timezone found
+$PBCT: possibly delisted; no timezone found
+$MRO: possibly delisted; no timezone found
+$MDP: possibly delisted; no timezone found
+$MHS-201203: possibly delisted; no timezone found
+$PGN-201207: possibly delisted; no timezone found
+$MMC: possibly delisted; no timezone found
+$MYL: possibly delisted; no timezone found
+$PCP-201601: possibly delisted; no timezone found
+$NYX-201311: possibly delisted; no timezone found
+$PDCO: possibly delisted; no timezone found
+$MXIM: possibly delisted; no timezone found
+$NBL: possibly delisted; no timezone found
+$MWW-201610: possibly delisted; no timezone found
+$NSM-201109: possibly delisted; no timezone found
+$MWV-201507: possibly delisted; no timezone found
+$LLTC-201703: possibly delisted; no timezone found
+$LSI-201405: possibly delisted; no timezone found
+$PBG-201002: possibly delisted; no timezone found
+$MI-201107: possibly delisted; no timezone found
+$PLD-201106: possibly delisted; no timezone found
+$ODP: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$LXK-201611: possibly delisted; no timezone found
+$NVLS-201206: possibly delisted; no timezone found
+$MNK: possibly delisted; no timezone found
+
+40 Failed downloads:
+['PLL-201508', 'MEE-201106', 'MFE-201102', 'PCL-201602', 'LM', 'NLSN', 'MIL-201007', 'MJN-201706', 'MMI-201205', 'NOVL-201104', 'PETM-201503', 'MON-201806', 'LVLT-201710', 'LO-201506', 'MOLX-201312', 'LLL', 'PBCT', 'MRO', 'MDP', 'MHS-201203', 'PGN-201207', 'MMC', 'MYL', 'PCP-201601', 'NYX-201311', 'PDCO', 'MXIM', 'NBL', 'MWW-201610', 'NSM-201109', 'MWV-201507', 'LLTC-201703', 'LSI-201405', 'PBG-201002', 'MI-201107', 'PLD-201106', 'LXK-201611', 'NVLS-201206', 'MNK']: possibly delisted; no timezone found
+['ODP']: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$SWN: possibly delisted; no timezone found
+$SNI-201803: possibly delisted; no timezone found
+$PXD: possibly delisted; no timezone found
+$RSHCQ-201510: possibly delisted; no timezone found
+$TE-201606: possibly delisted; no timezone found
+$STR-201609: possibly delisted; no timezone found
+$PX-201810: possibly delisted; no timezone found
+$SRCL: possibly delisted; no timezone found
+$TGNA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$RTN: possibly delisted; no timezone found
+$SCG: possibly delisted; no timezone found
+$TIF: possibly delisted; no timezone found
+$STJ-201701: possibly delisted; no timezone found
+$SIAL-201511: possibly delisted; no timezone found
+$SIVB: possibly delisted; no timezone found
+$PTV-201011: possibly delisted; no timezone found
+$RX-201002: possibly delisted; no timezone found
+$PX: possibly delisted; no timezone found
+$TLAB-201312: possibly delisted; no timezone found
+$TIE-201301: possibly delisted; no timezone found
+$RHT: possibly delisted; no timezone found
+$SUNEQ-201712: possibly delisted; no timezone found
+$RRD: possibly delisted; no timezone found
+$SUN-201210: possibly delisted; no timezone found
+$QLGC-201608: possibly delisted; no timezone found
+$TSS: possibly delisted; no timezone found
+$SNDK-201605: possibly delisted; no timezone found
+$SCG-201812: possibly delisted; no timezone found
+$QEP: possibly delisted; no timezone found
+$Q-201103: possibly delisted; no timezone found
+$SII-201008: possibly delisted; no timezone found
+$SWY-201501: possibly delisted; no timezone found
+$SPLS-201709: possibly delisted; no timezone found
+$SEE: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$POM-201603: possibly delisted; no timezone found
+$RDC: possibly delisted; no timezone found
+$SE-201702: possibly delisted; no timezone found
+$TEG-201506: possibly delisted; no timezone found
+$RAI-201707: possibly delisted; no timezone found
+$SVU: possibly delisted; no timezone found
+
+40 Failed downloads:
+['SWN', 'SNI-201803', 'PXD', 'RSHCQ-201510', 'TE-201606', 'STR-201609', 'PX-201810', 'SRCL', 'RTN', 'SCG', 'TIF', 'STJ-201701', 'SIAL-201511', 'SIVB', 'PTV-201011', 'RX-201002', 'PX', 'TLAB-201312', 'TIE-201301', 'RHT', 'SUNEQ-201712', 'RRD', 'SUN-201210', 'QLGC-201608', 'TSS', 'SNDK-201605', 'SCG-201812', 'QEP', 'Q-201103', 'SII-201008', 'SWY-201501', 'SPLS-201709', 'POM-201603', 'RDC', 'SE-201702', 'TEG-201506', 'RAI-201707', 'SVU']: possibly delisted; no timezone found
+['TGNA', 'SEE']: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$XEC: possibly delisted; no timezone found
+$XL: possibly delisted; no timezone found
+$XTO-201006: possibly delisted; no timezone found
+$WRK: possibly delisted; no timezone found
+$WBA: possibly delisted; no timezone found
+$XL-201809: possibly delisted; no timezone found
+$VAR: possibly delisted; no timezone found
+$TWTR: possibly delisted; no timezone found
+$X: possibly delisted; no timezone found
+$TWC-201605: possibly delisted; no timezone found
+$WCG: possibly delisted; no timezone found
+$WYND: possibly delisted; no timezone found
+$WIN: possibly delisted; no timezone found
+$XLNX: possibly delisted; no timezone found
+$VIAB: possibly delisted; no timezone found
+$TWX-201806: possibly delisted; no timezone found
+$WFM-201708: possibly delisted; no timezone found
+$WPX: possibly delisted; no timezone found
+
+18 Failed downloads:
+['XEC', 'XL', 'XTO-201006', 'WRK', 'WBA', 'XL-201809', 'VAR', 'TWTR', 'X', 'TWC-201605', 'WCG', 'WYND', 'WIN', 'XLNX', 'VIAB', 'TWX-201806', 'WFM-201708', 'WPX']: possibly delisted; no timezone found
+Retrying 218 tickers (attempt 2)...
+$BDK-201003: possibly delisted; no timezone found
+$AVP: possibly delisted; no timezone found
+$CCE: possibly delisted; no timezone found
+$AET-201811: possibly delisted; no timezone found
+$ABMD: possibly delisted; no timezone found
+$BIG: possibly delisted; no timezone found
+$ATVI: possibly delisted; no timezone found
+$BMC-201309: possibly delisted; no timezone found
+$AABA: possibly delisted; no timezone found
+$ANDV: possibly delisted; no timezone found
+$BRCM-201601: possibly delisted; no timezone found
+$BLL: possibly delisted; no timezone found
+$ATGE: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$CA-201811: possibly delisted; no timezone found
+$ADT-201604: possibly delisted; no timezone found
+$CBS: possibly delisted; no timezone found
+$BEAM-201404: possibly delisted; no timezone found
+$CB-201601: possibly delisted; no timezone found
+$AET: possibly delisted; no timezone found
+$BNI-201002: possibly delisted; no timezone found
+$AKS: possibly delisted; no timezone found
+$BXLT-201606: possibly delisted; no timezone found
+$ANDV-201809: possibly delisted; no timezone found
+$ACS-201002: possibly delisted; no timezone found
+$ALXN: possibly delisted; no timezone found
+$BTUUQ-201704: possibly delisted; no timezone found
+$AGN-201503: possibly delisted; no timezone found
+$AYE-201102: possibly delisted; no timezone found
+$BMS: possibly delisted; no timezone found
+$ALTR-201512: possibly delisted; no timezone found
+$AGN: possibly delisted; no timezone found
+$APOL-201702: possibly delisted; no timezone found
+$ANRZQ-201607: possibly delisted; no timezone found
+$CAM-201604: possibly delisted; no timezone found
+$BJS-201004: possibly delisted; no timezone found
+$ARG-201605: possibly delisted; no timezone found
+$CA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$BK: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$BCR-201712: possibly delisted; no timezone found
+$CBE-201211: possibly delisted; no timezone found
+
+40 Failed downloads:
+['BDK-201003', 'AVP', 'CCE', 'AET-201811', 'ABMD', 'BIG', 'ATVI', 'BMC-201309', 'AABA', 'ANDV', 'BRCM-201601', 'BLL', 'CA-201811', 'ADT-201604', 'CBS', 'BEAM-201404', 'CB-201601', 'AET', 'BNI-201002', 'AKS', 'BXLT-201606', 'ANDV-201809', 'ACS-201002', 'ALXN', 'BTUUQ-201704', 'AGN-201503', 'AYE-201102', 'BMS', 'ALTR-201512', 'AGN', 'APOL-201702', 'ANRZQ-201607', 'CAM-201604', 'BJS-201004', 'ARG-201605', 'BCR-201712', 'CBE-201211']: possibly delisted; no timezone found
+['ATGE', 'CA', 'BK']: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$CMA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$DELL-201310: possibly delisted; no timezone found
+$CXO: possibly delisted; no timezone found
+$CEPH-201110: possibly delisted; no timezone found
+$EKDKQ-201309: possibly delisted; no timezone found
+$CHK: possibly delisted; no timezone found
+$DNR: possibly delisted; no timezone found
+$CVC-201606: possibly delisted; no timezone found
+$DRE: possibly delisted; no timezone found
+$ESRX: possibly delisted; no timezone found
+$CSRA-201804: possibly delisted; no timezone found
+$DF: possibly delisted; no timezone found
+$DD-201708: possibly delisted; no timezone found
+$DOW-201708: possibly delisted; no timezone found
+$CERN: possibly delisted; no timezone found
+$COL: possibly delisted; no timezone found
+$ESV: possibly delisted; no timezone found
+$CTRA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$CTXS: possibly delisted; no timezone found
+$CMCSK-201512: possibly delisted; no timezone found
+$DO: possibly delisted; no timezone found
+$DISCK: possibly delisted; no timezone found
+$ETFC: possibly delisted; no timezone found
+$COV-201501: possibly delisted; no timezone found
+$CELG: possibly delisted; no timezone found
+$EMC-201609: possibly delisted; no timezone found
+$CPGX-201606: possibly delisted; no timezone found
+$EVHC: possibly delisted; no timezone found
+$COL-201811: possibly delisted; no timezone found
+$CEG-201203: possibly delisted; no timezone found
+$CVH-201305: possibly delisted; no timezone found
+$DFS: possibly delisted; no timezone found
+$DNB: possibly delisted; no timezone found
+$DISH: possibly delisted; no timezone found
+$CFN-201503: possibly delisted; no timezone found
+$ESRX-201812: possibly delisted; no timezone found
+$CPWR-201412: possibly delisted; no timezone found
+$DTV-201507: possibly delisted; no timezone found
+$EP-201205: possibly delisted; no timezone found
+$ENDP: possibly delisted; no timezone found
+
+40 Failed downloads:
+['CMA', 'CTRA']: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+['DELL-201310', 'CXO', 'CEPH-201110', 'EKDKQ-201309', 'CHK', 'DNR', 'CVC-201606', 'DRE', 'ESRX', 'CSRA-201804', 'DF', 'DD-201708', 'DOW-201708', 'CERN', 'COL', 'ESV', 'CTXS', 'CMCSK-201512', 'DO', 'DISCK', 'ETFC', 'COV-201501', 'CELG', 'EMC-201609', 'CPGX-201606', 'EVHC', 'COL-201811', 'CEG-201203', 'CVH-201305', 'DFS', 'DNB', 'DISH', 'CFN-201503', 'ESRX-201812', 'CPWR-201412', 'DTV-201507', 'EP-201205', 'ENDP']: possibly delisted; no timezone found
+$GGP: possibly delisted; no timezone found
+$JNPR: possibly delisted; no timezone found
+$JOY-201704: possibly delisted; no timezone found
+$GMCR-201603: possibly delisted; no timezone found
+$KG-201102: possibly delisted; no timezone found
+$FDO-201507: possibly delisted; no timezone found
+$HNZ-201306: possibly delisted; no timezone found
+$GAS-201606: possibly delisted; no timezone found
+$HES: possibly delisted; no timezone found
+$HOLX: possibly delisted; no timezone found
+$HAR-201703: possibly delisted; no timezone found
+$KORS: possibly delisted; no timezone found
+$EVHC-201810: possibly delisted; no timezone found
+$K: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$GGP-201808: possibly delisted; no timezone found
+$JAVA-201001: possibly delisted; no timezone found
+$HSP-201509: possibly delisted; no timezone found
+$FL: possibly delisted; no timezone found
+$HBI: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$LIFE-201402: possibly delisted; no timezone found
+$JCP: possibly delisted; no timezone found
+$JNS-201705: possibly delisted; no timezone found
+$FRX-201406: possibly delisted; no timezone found
+$FTR: possibly delisted; no timezone found
+$JCI-201609: possibly delisted; no timezone found
+$HCBK-201510: possibly delisted; no timezone found
+$GR-201207: possibly delisted; no timezone found
+$JWN: possibly delisted; no timezone found
+$FRC: possibly delisted; no timezone found
+$GAS-201112: possibly delisted; no timezone found
+$IGT-201504: possibly delisted; no timezone found
+$GENZ-201104: possibly delisted; no timezone found
+$HSH-201408: possibly delisted; no timezone found
+$FLIR: possibly delisted; no timezone found
+$KRFT-201507: possibly delisted; no timezone found
+$HOT-201609: possibly delisted; no timezone found
+$HFC: possibly delisted; no timezone found
+$IPG: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$FTI-201701: possibly delisted; no timezone found
+$KSU: possibly delisted; no timezone found
+
+40 Failed downloads:
+['GGP', 'JNPR', 'JOY-201704', 'GMCR-201603', 'KG-201102', 'FDO-201507', 'HNZ-201306', 'GAS-201606', 'HES', 'HOLX', 'HAR-201703', 'KORS', 'EVHC-201810', 'GGP-201808', 'JAVA-201001', 'HSP-201509', 'FL', 'LIFE-201402', 'JCP', 'JNS-201705', 'FRX-201406', 'FTR', 'JCI-201609', 'HCBK-201510', 'GR-201207', 'JWN', 'FRC', 'GAS-201112', 'IGT-201504', 'GENZ-201104', 'HSH-201408', 'FLIR', 'KRFT-201507', 'HOT-201609', 'HFC', 'FTI-201701', 'KSU']: possibly delisted; no timezone found
+['K', 'HBI', 'IPG']: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$MFE-201102: possibly delisted; no timezone found
+$MEE-201106: possibly delisted; no timezone found
+$PLL-201508: possibly delisted; no timezone found
+$PCL-201602: possibly delisted; no timezone found
+$MJN-201706: possibly delisted; no timezone found
+$MIL-201007: possibly delisted; no timezone found
+$LM: possibly delisted; no timezone found
+$NLSN: possibly delisted; no timezone found
+$PETM-201503: possibly delisted; no timezone found
+$NOVL-201104: possibly delisted; no timezone found
+$MON-201806: possibly delisted; no timezone found
+$MMI-201205: possibly delisted; no timezone found
+$LLL: possibly delisted; no timezone found
+$LO-201506: possibly delisted; no timezone found
+$MOLX-201312: possibly delisted; no timezone found
+$LVLT-201710: possibly delisted; no timezone found
+$MHS-201203: possibly delisted; no timezone found
+$PBCT: possibly delisted; no timezone found
+$MRO: possibly delisted; no timezone found
+$MDP: possibly delisted; no timezone found
+$PCP-201601: possibly delisted; no timezone found
+$MMC: possibly delisted; no timezone found
+$MYL: possibly delisted; no timezone found
+$PGN-201207: possibly delisted; no timezone found
+$NYX-201311: possibly delisted; no timezone found
+$PDCO: possibly delisted; no timezone found
+$NBL: possibly delisted; no timezone found
+$MXIM: possibly delisted; no timezone found
+$NSM-201109: possibly delisted; no timezone found
+$LLTC-201703: possibly delisted; no timezone found
+$MWW-201610: possibly delisted; no timezone found
+$MWV-201507: possibly delisted; no timezone found
+$MI-201107: possibly delisted; no timezone found
+$LSI-201405: possibly delisted; no timezone found
+$PBG-201002: possibly delisted; no timezone found
+$PLD-201106: possibly delisted; no timezone found
+$ODP: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$MNK: possibly delisted; no timezone found
+$LXK-201611: possibly delisted; no timezone found
+$NVLS-201206: possibly delisted; no timezone found
+
+40 Failed downloads:
+['MFE-201102', 'MEE-201106', 'PLL-201508', 'PCL-201602', 'MJN-201706', 'MIL-201007', 'LM', 'NLSN', 'PETM-201503', 'NOVL-201104', 'MON-201806', 'MMI-201205', 'LLL', 'LO-201506', 'MOLX-201312', 'LVLT-201710', 'MHS-201203', 'PBCT', 'MRO', 'MDP', 'PCP-201601', 'MMC', 'MYL', 'PGN-201207', 'NYX-201311', 'PDCO', 'NBL', 'MXIM', 'NSM-201109', 'LLTC-201703', 'MWW-201610', 'MWV-201507', 'MI-201107', 'LSI-201405', 'PBG-201002', 'PLD-201106', 'MNK', 'LXK-201611', 'NVLS-201206']: possibly delisted; no timezone found
+['ODP']: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$SNI-201803: possibly delisted; no timezone found
+$RSHCQ-201510: possibly delisted; no timezone found
+$SWN: possibly delisted; no timezone found
+$PXD: possibly delisted; no timezone found
+$TE-201606: possibly delisted; no timezone found
+$PX-201810: possibly delisted; no timezone found
+$STR-201609: possibly delisted; no timezone found
+$SRCL: possibly delisted; no timezone found
+$TGNA: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$SCG: possibly delisted; no timezone found
+$TIF: possibly delisted; no timezone found
+$RTN: possibly delisted; no timezone found
+$STJ-201701: possibly delisted; no timezone found
+$SIAL-201511: possibly delisted; no timezone found
+$PTV-201011: possibly delisted; no timezone found
+$PX: possibly delisted; no timezone found
+$SIVB: possibly delisted; no timezone found
+$RHT: possibly delisted; no timezone found
+$RX-201002: possibly delisted; no timezone found
+$SUN-201210: possibly delisted; no timezone found
+$TIE-201301: possibly delisted; no timezone found
+$SUNEQ-201712: possibly delisted; no timezone found
+$TLAB-201312: possibly delisted; no timezone found
+$QLGC-201608: possibly delisted; no timezone found
+$SNDK-201605: possibly delisted; no timezone found
+$RRD: possibly delisted; no timezone found
+$SCG-201812: possibly delisted; no timezone found
+$TSS: possibly delisted; no timezone found
+$SPLS-201709: possibly delisted; no timezone found
+$Q-201103: possibly delisted; no timezone found
+$QEP: possibly delisted; no timezone found
+$RDC: possibly delisted; no timezone found
+$SE-201702: possibly delisted; no timezone found
+$SWY-201501: possibly delisted; no timezone found
+$SII-201008: possibly delisted; no timezone found
+$SEE: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$RAI-201707: possibly delisted; no timezone found
+$SVU: possibly delisted; no timezone found
+$POM-201603: possibly delisted; no timezone found
+$TEG-201506: possibly delisted; no timezone found
+
+40 Failed downloads:
+['SNI-201803', 'RSHCQ-201510', 'SWN', 'PXD', 'TE-201606', 'PX-201810', 'STR-201609', 'SRCL', 'SCG', 'TIF', 'RTN', 'STJ-201701', 'SIAL-201511', 'PTV-201011', 'PX', 'SIVB', 'RHT', 'RX-201002', 'SUN-201210', 'TIE-201301', 'SUNEQ-201712', 'TLAB-201312', 'QLGC-201608', 'SNDK-201605', 'RRD', 'SCG-201812', 'TSS', 'SPLS-201709', 'Q-201103', 'QEP', 'RDC', 'SE-201702', 'SWY-201501', 'SII-201008', 'RAI-201707', 'SVU', 'POM-201603', 'TEG-201506']: possibly delisted; no timezone found
+['TGNA', 'SEE']: possibly delisted; no price data found  (1d 2010-01-01 -> 2026-12-20)
+$WRK: possibly delisted; no timezone found
+$XL: possibly delisted; no timezone found
+$XEC: possibly delisted; no timezone found
+$XTO-201006: possibly delisted; no timezone found
+$VAR: possibly delisted; no timezone found
+$WBA: possibly delisted; no timezone found
+$XL-201809: possibly delisted; no timezone found
+$TWTR: possibly delisted; no timezone found
+$X: possibly delisted; no timezone found
+$TWC-201605: possibly delisted; no timezone found
+$WCG: possibly delisted; no timezone found
+$WYND: possibly delisted; no timezone found
+$VIAB: possibly delisted; no timezone found
+$WIN: possibly delisted; no timezone found
+$XLNX: possibly delisted; no timezone found
+$TWX-201806: possibly delisted; no timezone found
+$WPX: possibly delisted; no timezone found
+$WFM-201708: possibly delisted; no timezone found
+
+18 Failed downloads:
+['WRK', 'XL', 'XEC', 'XTO-201006', 'VAR', 'WBA', 'XL-201809', 'TWTR', 'X', 'TWC-201605', 'WCG', 'WYND', 'VIAB', 'WIN', 'XLNX', 'TWX-201806', 'WPX', 'WFM-201708']: possibly delisted; no timezone found
+/home/runner/work/ai-quant-trading-lab/ai-quant-trading-lab/quantlab/data.py:63: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  close[old], volume[old] = close[new], volume[new]
+No Yahoo data for 218 of 711 tickers (delisted companies Yahoo no longer carries). Some survivorship bias remains from these.
+513 tickers (about 418 eligible per day), 2010-01-04 to 2026-12-18
 In-sample: before 2019-01-01   Out-of-sample: from 2019-01-01
 
   momentum_12_1      in-sample IC t=  1.0  
-  momentum_6_1       in-sample IC t=  1.0  
+  momentum_6_1       in-sample IC t=  0.9  
   momentum_3_1       in-sample IC t=  0.5  
   momentum_risk_adj  in-sample IC t=  1.0  
-  seasonality        in-sample IC t= -1.4  
-  reversal_1w        in-sample IC t=  1.5  
+  seasonality        in-sample IC t= -1.6  
+  reversal_1w        in-sample IC t=  1.4  
   reversal_1m        in-sample IC t=  1.5  
-  low_volatility     in-sample IC t=  0.4  
-  low_beta           in-sample IC t= -0.0  
-  idio_volatility    in-sample IC t=  0.7  
-  lottery_max        in-sample IC t=  0.3  
+  low_volatility     in-sample IC t=  0.5  
+  low_beta           in-sample IC t=  0.0  
+  idio_volatility    in-sample IC t=  0.8  
+  lottery_max        in-sample IC t=  0.4  
   low_skew           in-sample IC t= -0.4  
-  near_52w_high      in-sample IC t=  0.2  
+  near_52w_high      in-sample IC t=  0.3  
   trend_50_200       in-sample IC t=  0.5  
-  illiquidity        in-sample IC t= -0.0  
+  illiquidity        in-sample IC t= -0.1  
 
 Top 20 stocks, rebalanced W-FRI, costs 10 bps
 
@@ -268,45 +733,45 @@ IN-SAMPLE
 
                                 CAGR    Vol Sharpe   MaxDD Turnover/yr      IC IC t-stat Years IC>0 Pass
 strategy                                                                                                
-momentum_12_1                   9.7%  20.1%   0.56  -31.8%       16.0x   0.011       1.0        88%     
-momentum_6_1                   12.8%  19.3%   0.72  -28.1%       23.8x   0.009       1.0        67%     
-momentum_3_1                    9.1%  20.1%   0.53  -25.8%       37.5x   0.004       0.5        56%     
-momentum_risk_adj              10.8%  17.3%   0.68  -26.6%       19.4x   0.011       1.0        88%     
-seasonality                     4.6%  17.2%   0.35  -28.6%       21.4x  -0.010      -1.4        17%     
-reversal_1w                     4.0%  22.3%   0.29  -37.0%       93.1x   0.011       1.5        78%     
-reversal_1m                     6.0%  22.9%   0.37  -36.4%       47.1x   0.012       1.5        89%     
-low_volatility                 11.5%  10.9%   1.05  -10.4%       15.5x   0.005       0.4        56%     
-low_beta                       10.5%  12.2%   0.88  -19.2%        4.6x  -0.000      -0.0        44%     
-idio_volatility                12.2%  12.7%   0.97  -14.7%       16.7x   0.006       0.7        56%     
-lottery_max                     8.4%  12.3%   0.72  -18.7%       44.7x   0.003       0.3        56%     
-low_skew                       12.3%  16.9%   0.77  -25.7%        9.5x  -0.002      -0.4        22%     
-near_52w_high                   2.4%  13.1%   0.25  -20.5%       72.5x   0.002       0.2        67%     
-trend_50_200                   13.0%  19.6%   0.72  -29.3%        8.2x   0.005       0.5        67%     
-illiquidity                    14.2%  19.3%   0.79  -26.1%        4.9x  -0.000      -0.0        67%     
+momentum_12_1                   9.2%  20.2%   0.53  -32.0%       16.0x   0.010       1.0        88%     
+momentum_6_1                   12.9%  19.3%   0.72  -27.0%       24.1x   0.009       0.9        67%     
+momentum_3_1                    8.6%  20.1%   0.51  -27.5%       37.8x   0.004       0.5        56%     
+momentum_risk_adj               9.7%  17.3%   0.62  -26.3%       19.8x   0.010       1.0        88%     
+seasonality                     5.9%  17.1%   0.42  -27.5%       21.4x  -0.011      -1.6        17%     
+reversal_1w                     4.6%  22.3%   0.31  -35.3%       93.3x   0.010       1.4        78%     
+reversal_1m                     6.0%  22.9%   0.37  -37.3%       47.4x   0.012       1.5        89%     
+low_volatility                 11.8%  11.0%   1.07  -10.0%       15.9x   0.006       0.5        56%     
+low_beta                       10.4%  12.2%   0.87  -19.8%        4.7x   0.000       0.0        44%     
+idio_volatility                12.1%  12.7%   0.96  -14.7%       17.0x   0.007       0.8        56%     
+lottery_max                     8.5%  12.3%   0.72  -19.2%       45.4x   0.003       0.4        56%     
+low_skew                       12.8%  16.8%   0.80  -27.1%        9.3x  -0.002      -0.4        22%     
+near_52w_high                   2.2%  13.1%   0.23  -20.6%       73.0x   0.003       0.3        67%     
+trend_50_200                   12.7%  19.6%   0.71  -29.7%        8.2x   0.005       0.5        67%     
+illiquidity                    14.3%  19.1%   0.79  -25.8%        5.0x  -0.001      -0.1        56%     
 S&P 500 (SPY)                  11.4%  14.9%   0.80  -19.3%                                              
-Equal weight, eligible stocks  12.9%  16.0%   0.84  -22.2%                                              
+Equal weight, eligible stocks  12.8%  16.0%   0.83  -22.2%                                              
 
 OUT-OF-SAMPLE
 
                                 CAGR    Vol Sharpe   MaxDD Turnover/yr      IC IC t-stat Years IC>0 Pass
 strategy                                                                                                
-momentum_12_1                  18.3%  29.2%   0.72  -37.1%       17.2x   0.016       1.3                
-momentum_6_1                   14.5%  27.2%   0.63  -41.8%       24.5x   0.001       0.1                
-momentum_3_1                   12.8%  27.1%   0.58  -40.8%       37.6x  -0.006      -0.6                
-momentum_risk_adj              14.2%  23.8%   0.68  -37.9%       19.6x   0.018       1.5                
-seasonality                     8.4%  26.3%   0.44  -48.5%       22.1x  -0.005      -0.8                
-reversal_1w                    15.0%  34.7%   0.58  -69.4%       94.5x   0.018       1.8                
-reversal_1m                    22.1%  36.4%   0.73  -67.7%       50.7x   0.009       1.0                
-low_volatility                 11.4%  14.6%   0.82  -27.2%       16.0x  -0.007      -0.5                
-low_beta                        7.3%  16.1%   0.52  -29.0%        5.4x  -0.014      -0.8                
-idio_volatility                11.4%  17.9%   0.69  -36.4%       17.2x   0.001       0.1                
-lottery_max                     4.0%  18.4%   0.31  -37.8%       48.5x  -0.008      -0.7                
-low_skew                       10.3%  24.6%   0.52  -52.4%        9.9x  -0.002      -0.3                
-near_52w_high                   0.4%  17.2%   0.11  -32.7%       70.6x  -0.005      -0.4                
-trend_50_200                   15.5%  27.2%   0.67  -35.6%        8.7x   0.003       0.2                
-illiquidity                    14.7%  34.1%   0.57  -52.8%        3.5x  -0.009      -1.1                
+momentum_12_1                  17.7%  29.4%   0.70  -39.2%       17.0x   0.015       1.3                
+momentum_6_1                   15.8%  27.4%   0.67  -41.1%       24.5x   0.001       0.1                
+momentum_3_1                   14.0%  27.2%   0.62  -40.1%       37.5x  -0.006      -0.6                
+momentum_risk_adj              14.4%  24.0%   0.68  -39.1%       19.8x   0.018       1.5                
+seasonality                     9.1%  26.4%   0.46  -49.4%       22.1x  -0.006      -0.9                
+reversal_1w                    15.3%  34.9%   0.58  -69.9%       94.5x   0.017       1.7                
+reversal_1m                    21.7%  36.6%   0.72  -67.5%       50.9x   0.009       1.0                
+low_volatility                 11.2%  14.6%   0.80  -27.0%       16.1x  -0.006      -0.5                
+low_beta                        7.7%  16.1%   0.54  -28.7%        5.4x  -0.013      -0.8                
+idio_volatility                11.6%  18.0%   0.70  -36.9%       17.4x   0.001       0.1                
+lottery_max                     4.0%  18.2%   0.31  -37.6%       49.0x  -0.007      -0.6                
+low_skew                       10.8%  24.8%   0.54  -53.8%       10.0x  -0.002      -0.3                
+near_52w_high                   0.8%  17.2%   0.13  -33.0%       71.1x  -0.005      -0.4                
+trend_50_200                   17.5%  27.3%   0.73  -34.1%        8.6x   0.003       0.2                
+illiquidity                    17.2%  34.7%   0.63  -52.8%        3.6x  -0.009      -1.1                
 S&P 500 (SPY)                  16.1%  19.4%   0.87  -33.7%                                              
-Equal weight, eligible stocks  14.9%  20.4%   0.78  -40.5%                                              
+Equal weight, eligible stocks  15.0%  20.5%   0.79  -40.6%                                              
 
 Passed (0 of 15): none
 Saved results/ (signals_report.csv, ic_by_year.csv, passed_signals.txt, equity_curves.png)
