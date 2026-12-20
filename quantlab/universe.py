@@ -5,6 +5,7 @@ Source: github.com/fja05680/sp500 (MIT license, free). Each row is a date and
 the comma-separated list of index members from that date on.
 """
 import os
+import io
 import urllib.parse
 import urllib.request
 
@@ -73,3 +74,23 @@ def membership_mask(index, columns):
     cols = list(columns)
     rows = [[(c in s) if isinstance(s, set) else False for c in cols] for s in daily]
     return pd.DataFrame(rows, index=index, columns=cols)
+
+
+def sectors(renames=None, refresh=False):
+    """Ticker -> GICS sector for current S&P 500 members (free, from Wikipedia).
+    Stocks no longer in the index get no sector and are not capped."""
+    os.makedirs(config.CACHE_DIR, exist_ok=True)
+    path = os.path.join(config.CACHE_DIR, "sectors.csv")
+    if refresh or not os.path.exists(path):
+        url = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
+        req = urllib.request.Request(url, headers={"User-Agent": "AI Quant Trading Lab (research)"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            html = r.read().decode("utf-8")
+        t = pd.read_html(io.StringIO(html))[0]
+        out = pd.DataFrame({"ticker": t["Symbol"].map(_clean), "sector": t["GICS Sector"]})
+        out.to_csv(path, index=False)
+    s = pd.read_csv(path).set_index("ticker")["sector"].to_dict()
+    for old, new in (renames or {}).items():
+        if new in s and old not in s:
+            s[old] = s[new]
+    return s
