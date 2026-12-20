@@ -9,8 +9,10 @@ ended (companies have 40-90 days to file), so a backtest never uses a number
 before it could have been read. Caveat: the API returns each company's latest
 filing for a period, so later restatements can leak in a little.
 
-SEC asks automated users to identify themselves; set the SEC_USER_AGENT
-environment variable to "Your Name your@email" if you run this often.
+SEC asks automated users to identify themselves with a name and contact email.
+Set the SEC_USER_AGENT environment variable (or a GitHub Actions secret of the
+same name) to your name and contact address. If SEC refuses, the lab carries on with
+price signals only.
 """
 import gzip
 import json
@@ -23,9 +25,8 @@ import pandas as pd
 
 from . import config
 
-USER_AGENT = os.environ.get(
-    "SEC_USER_AGENT",
-    "AI Quant Trading Lab github.com/Yuze-Dong-AI/ai-quant-trading-lab Yuze-Dong-AI@users.noreply.github.com")
+USER_AGENT = os.environ.get("SEC_USER_AGENT") or "AI Quant Trading Lab research (open-source project)"
+LAST_ERROR = None
 LAG_DAYS = 90
 
 # (name, taxonomy, concept, unit, kind) - kind "annual" = full-year flow, "instant" = quarter-end balance
@@ -37,7 +38,8 @@ CONCEPTS = [
 ]
 
 
-def _get(url, tries=4):
+def _get(url, tries=3):
+    global LAST_ERROR
     for i in range(tries):
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"})
         try:
@@ -48,17 +50,21 @@ def _get(url, tries=4):
                 time.sleep(0.15)             # SEC fair access: stay well under 10 requests/second
                 return json.loads(raw)
         except urllib.error.HTTPError as e:
-            if e.code == 404:
+            LAST_ERROR = f"HTTP {e.code}"
+            if e.code in (403, 404):          # 404: no data for that period; 403: access refused, retrying won't help
                 return None
             time.sleep(2 * (i + 1))
-        except Exception:
+        except Exception as e:
+            LAST_ERROR = repr(e)
             time.sleep(2 * (i + 1))
     return None
 
 
 def cik_map():
     """Current ticker -> CIK from SEC (tickers use Yahoo-style dashes, e.g. BRK-B)."""
-    js = _get("https://www.sec.gov/files/company_tickers.json") or {}
+    js = _get("https://www.sec.gov/files/company_tickers.json")
+    if not js:
+        raise RuntimeError(f"SEC ticker list not available ({LAST_ERROR})")
     out = {}
     for row in js.values():
         out.setdefault(row["ticker"].upper().replace(".", "-"), int(row["cik_str"]))
@@ -90,6 +96,8 @@ def download(start_year=None, refresh=False):
             if period_end > pd.Timestamp.today():
                 continue
             js = _get(f"https://data.sec.gov/api/xbrl/frames/{tax}/{concept}/{unit}/{label}.json")
+            if js is None and n == 0 and LAST_ERROR and LAST_ERROR.startswith("HTTP 403"):
+                raise RuntimeError(f"SEC refused the request ({LAST_ERROR})")
             for e in (js or {}).get("data", []):
                 rows.append((name, int(e["cik"]), label, e.get("end"), period_end, float(e["val"])))
                 n += 1
