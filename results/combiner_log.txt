@@ -1,4 +1,5 @@
 No Yahoo data for 218 of 711 tickers (delisted companies Yahoo no longer carries). Some survivorship bias remains from these.
+Sectors: 404 of 513 stocks matched
 SEC EDGAR fundamentals unavailable (SEC ticker list not available (HTTP 403)); continuing with price signals only.
 513 tickers, 2010-01-04 to 2026-12-18
 Panel: 349,233 stock-weeks, 15 signals
@@ -16,7 +17,7 @@ Walk-forward from 2015-01-01 (retrained every January):
   trained on 280,538 rows up to 2023-12-29 (15 signals), scored 2024
   trained on 303,366 rows up to 2024-12-27 (15 signals), scored 2025
   trained on 326,282 rows up to 2025-12-26 (15 signals), scored 2026
-  Gradient boosting  weekly IC 0.017 (t=2.6), positive in 83% of years
+  Gradient boosting  weekly IC 0.017 (t=2.7), positive in 83% of years
   Simple average     weekly IC 0.009 (t=0.9), positive in 50% of years
 
 Top 20 stocks, rebalanced W-FRI, costs 10 bps. All numbers are out-of-sample.
@@ -25,7 +26,8 @@ WALK-FORWARD, ALL
 
                                 CAGR    Vol Sharpe   MaxDD Turnover/yr     IC IC t-stat Years IC>0
 strategy                                                                                          
-Gradient boosting              15.3%  24.7%   0.70  -38.6%       46.2x  0.017       2.6        83%
+Gradient boosting              14.9%  24.8%   0.68  -38.3%       45.6x  0.017       2.7        83%
+Risk-controlled                 5.8%  15.4%   0.44  -22.7%       42.8x                            
 Simple average                  9.3%  16.7%   0.62  -41.5%       16.5x  0.009       0.9        50%
 S&P 500 (SPY)                  13.0%  17.7%   0.78  -33.7%                                        
 Equal weight, eligible stocks  12.1%  18.5%   0.71  -40.6%                                        
@@ -34,7 +36,8 @@ Equal weight, eligible stocks  12.1%  18.5%   0.71  -40.6%
 
                                CAGR    Vol Sharpe   MaxDD Turnover/yr
 strategy                                                             
-Gradient boosting              0.6%  16.3%   0.12  -28.6%       46.9x
+Gradient boosting              1.5%  16.0%   0.17  -23.9%       45.3x
+Risk-controlled                2.6%  13.9%   0.25  -21.4%       46.5x
 Simple average                 8.5%  13.3%   0.68  -11.5%       15.5x
 S&P 500 (SPY)                  7.1%  13.6%   0.57  -19.3%            
 Equal weight, eligible stocks  6.5%  13.7%   0.53  -19.8%            
@@ -43,14 +46,15 @@ Equal weight, eligible stocks  6.5%  13.7%   0.53  -19.8%
 
                                 CAGR    Vol Sharpe   MaxDD Turnover/yr
 strategy                                                              
-Gradient boosting              23.4%  27.9%   0.89  -38.6%       45.9x
+Gradient boosting              22.3%  28.2%   0.85  -38.3%       45.7x
+Risk-controlled                 7.5%  16.1%   0.53  -22.7%       40.9x
 Simple average                  9.7%  18.1%   0.60  -41.5%       17.0x
 S&P 500 (SPY)                  16.1%  19.4%   0.87  -33.7%            
 Equal weight, eligible stocks  15.0%  20.5%   0.79  -40.6%            
 
-Top 20 for the week after 2026-12-18 (research only, not advice):
-NVDA, AMAT, GILD, COTY, BBY, MPC, EBAY, HAS, LRCX, ORCL, AMD, MRK, SWK, EQIX, HOG, GLW, ETN, SJM, XOM, NKTR
+Top 30 for the week after 2026-12-18 (research only, not advice):
+AMAT, NVDA, GILD, MPC, BBY, EBAY, ORCL, HAS, LRCX, COTY, AMD, HOG, MRK, SWK, NWL, EQIX, CSX, XOM, LYB, SJM, GLW, ETN, IPGP, BEN, HST, FDX, JEC, MAS, CVX, CNC
 Paper portfolio for 2026-12-18 already recorded; not changed.
 Paper trading: no completed trading days yet. Results appear after the next week.
-Saved results/dashboard.json (58 KB) for the website
+Saved results/dashboard.json (71 KB) for the website
 Saved results/ (combiner_report.csv, combiner_equity.png, latest_picks.csv)
