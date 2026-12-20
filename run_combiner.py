@@ -30,14 +30,18 @@ CONTROLS = {
     "30 holdings": dict(top_n=config.RISK_TOP_N),
     "Sector cap 25%": dict(sector_cap=config.SECTOR_CAP),
     "Volatility target 15%": dict(vol_target=config.VOL_TARGET),
+    "Momentum-crash guard": dict(panic_guard=True),
 }
 
 
 def choose_controls(d, wide, start, split):
     """Test each risk control on its own, decide on start..split only (rule in config), then
     combine the ones kept. Prints the test so every choice is visible in the log."""
+    full = {}
+
     def early(**kw):
         net, _ = backtest.run(d, wide, **kw)
+        full[len(full)] = net[net.index >= start]
         return metrics.summarize(net[(net.index >= start) & (net.index < split)])
     base = early()
     print(f"\nRisk controls, each tested alone on {start.year}-{split.year - 1} only "
@@ -46,6 +50,10 @@ def choose_controls(d, wide, start, split):
     kept, settings, tests = [], {}, []
     for label, kw in CONTROLS.items():
         m = early(**kw)
+        if label == "Momentum-crash guard":
+            p = backtest.panic_weight(d)
+            days = int((p[(p.index >= start) & (p.index < split)] > 0).sum())
+            print(f"  ({label}: {days} panic days in {start.year}-{split.year - 1})")
         safer = m["Vol"] < base["Vol"] or m["MaxDD"] > base["MaxDD"]
         ok = safer and m["Sharpe"] >= base["Sharpe"] - config.CONTROL_MAX_SHARPE_LOSS
         print(f"  {label:<24} Sharpe {m['Sharpe']:.2f}  vol {m['Vol']:.1%}  worst drop {m['MaxDD']:.1%}  "
@@ -56,7 +64,7 @@ def choose_controls(d, wide, start, split):
             kept.append(label)
             settings.update(kw)
     print(f"  Kept: {', '.join(kept) if kept else 'none (risk-controlled = plain model)'}\n")
-    return {"kept": kept, "settings": settings, "tests": tests,
+    return {"kept": kept, "settings": settings, "tests": tests, "trial_returns": list(full.values()),
             "base": {"sharpe": round(float(base["Sharpe"]), 3), "vol": round(float(base["Vol"]), 4),
                      "maxdd": round(float(base["MaxDD"]), 4)}}
 
@@ -115,6 +123,18 @@ def main():
     add("Equal weight, eligible stocks",
         px[stocks].pct_change(fill_method=None).where(d["member"]).mean(axis=1)[start:].dropna())
 
+    # honesty check: deflated Sharpe ratio of the risk-controlled model's return over the S&P 500
+    spy_r = curves["S&P 500 (SPY)"]
+    def ex(r):
+        return (r - spy_r.reindex(r.index)).dropna()
+    trials = [ex(r) for r in risk.get("trial_returns", [])] + [ex(curves[k]) for k in ("Simple average", "Risk-controlled")]
+    srs = [t.mean() / t.std() for t in trials if len(t) > 50]
+    honesty = metrics.deflated_sharpe(ex(curves["Risk-controlled"]), srs, len(srs) + config.TRIALS_BEFORE)
+    print(f"\nHonesty check (deflated Sharpe ratio, {honesty['trials']} versions counted): return over the S&P 500 "
+          f"has Sharpe {honesty['sharpe_ann']:.2f}/yr; luck alone could explain up to {honesty['hurdle_ann']:.2f}. "
+          f"Chance the edge is real: {honesty['dsr']:.0%} (before counting versions: {honesty['psr']:.0%}).")
+    risk["honesty"] = honesty
+
     report = metrics.table(rows)
     report.index = pd.MultiIndex.from_tuples(report.index, names=["strategy", "period"])
     pd.set_option("display.width", 200)
@@ -133,8 +153,9 @@ def main():
     if not args.demo:
         # forward test: record this week's portfolio before its outcome is known, then score past weeks
         st = risk["settings"]
+        spy_w = float(backtest.panic_weight(d).iloc[-1]) if st.get("panic_guard") else 0.0
         paper.record(last, list(picks.index), top_n=st.get("top_n", config.TOP_N),
-                     sector=d.get("sector"), cap=st.get("sector_cap"))
+                     sector=d.get("sector"), cap=st.get("sector_cap"), spy_weight=spy_w)
         paper.report(px)
 
     pd.DataFrame(rows).T.to_csv("results/combiner_report.csv")
