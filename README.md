@@ -74,10 +74,21 @@ many small, unreliable edges can add up when they are combined carefully.
   that year. Every result from 2015 on is out-of-sample.
 - **Same backtest rules:** top 20 eligible stocks each Friday with the holding buffer, 0.10% cost per trade, compared with SPY.
 
+## Risk controls
+
+The lab stays long-only with no leverage, and runs a risk-controlled version next to the plain model:
+
+- **30 holdings** instead of 20, so no single stock matters much.
+- **Sector cap:** no GICS sector above 25% of the names (free sector list from Wikipedia).
+- **Volatility target:** when the portfolio's last 3 months of volatility run above 15% a year, exposure is cut
+  and the rest sits in cash. It only ever scales down, never up, and uses past returns only.
+
+The paper portfolio follows the risk-controlled rules.
+
 ## Paper trading (`quantlab/paper.py`)
 
 A backtest can always be tuned after the fact; a forward test can't. Every Friday the latest model picks next week's
-20 stocks and the portfolio is committed to [`paper/portfolio_history.csv`](paper/portfolio_history.csv) **before**
+30 stocks (risk-controlled rules) and the portfolio is committed to [`paper/portfolio_history.csv`](paper/portfolio_history.csv) **before**
 the week begins, with git's timestamp as proof. Later runs value those portfolios with real prices (0.10% costs) and
 compare them with the S&P 500: [`paper/summary.md`](paper/summary.md), [`paper/equity.png`](paper/equity.png).
 No broker account or API keys are needed.
@@ -133,7 +144,7 @@ Settings (universe mode, dates, pass rules, number of holdings, rebalance freque
 - Delisted stocks without Yahoo data are missing, so a little survivorship bias remains. Renamed tickers are mapped in `quantlab/data.py`.
 - SEC EDGAR returns each company's latest filing for a period, so later restatements can leak in slightly. Market value uses
   shares from filings, so it is briefly off around stock splits.
-- Long-only, equal weight, no leverage.
+- Long-only, no leverage. Sector data covers today's S&P 500 members; former members are not capped.
 
 ## Roadmap
 
