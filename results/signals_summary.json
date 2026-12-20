@@ -131,7 +131,7 @@
    "ic_t_out": -0.32,
    "years_pos": 0.22,
    "passed": false,
-   "sharpe_in": 0.77,
+   "sharpe_in": 0.76,
    "sharpe_out": 0.59
   },
   {
@@ -142,8 +142,8 @@
    "ic_t_out": -0.35,
    "years_pos": 0.67,
    "passed": false,
-   "sharpe_in": 0.59,
-   "sharpe_out": 0.22
+   "sharpe_in": 0.54,
+   "sharpe_out": 0.17
   },
   {
    "name": "trend_50_200",
@@ -188,6 +188,50 @@
    "passed": false,
    "sharpe_in": 0.85,
    "sharpe_out": 0.52
+  },
+  {
+   "name": "earnings_yield",
+   "family": "Value",
+   "doc": "Value: last full-year net income divided by market value (Basu 1977).",
+   "ic_t_in": -0.07,
+   "ic_t_out": 0.46,
+   "years_pos": 0.44,
+   "passed": false,
+   "sharpe_in": 0.72,
+   "sharpe_out": 0.55
+  },
+  {
+   "name": "book_to_market",
+   "family": "Value",
+   "doc": "Value: shareholders' equity divided by market value (Fama & French 1992).",
+   "ic_t_in": -2.14,
+   "ic_t_out": -1.13,
+   "years_pos": 0.22,
+   "passed": false,
+   "sharpe_in": 0.6,
+   "sharpe_out": 0.56
+  },
+  {
+   "name": "profitability",
+   "family": "Quality",
+   "doc": "Quality: net income over total assets (return on assets; Novy-Marx 2013 uses gross profit).",
+   "ic_t_in": 1.22,
+   "ic_t_out": 0.99,
+   "years_pos": 0.67,
+   "passed": false,
+   "sharpe_in": 0.88,
+   "sharpe_out": 0.87
+  },
+  {
+   "name": "low_asset_growth",
+   "family": "Investment",
+   "doc": "Investment: firms that grow their assets slowly have earned more (Cooper et al. 2008).",
+   "ic_t_in": -1.17,
+   "ic_t_out": -1.8,
+   "years_pos": 0.44,
+   "passed": false,
+   "sharpe_in": 0.91,
+   "sharpe_out": 0.83
   }
  ]
 }
