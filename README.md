@@ -51,7 +51,19 @@ Out-of-sample results (2019 onward) are reported next to them but never used to 
 **Backtest rules** (`quantlab/backtest.py`): every Friday close, hold the top 20 eligible stocks in equal weight;
 positions earn returns from the next trading day; every change in weights costs 0.10%.
 
-## Run it
+## Latest results
+
+The full pipeline runs in the cloud on GitHub Actions every Friday after the US close (free for public repos),
+and commits its output to [`results/`](results/):
+
+- [`run_log.txt`](results/run_log.txt): the printed report, including which signals passed
+- [`signals_report.csv`](results/signals_report.csv), [`ic_by_year.csv`](results/ic_by_year.csv), [`passed_signals.txt`](results/passed_signals.txt)
+
+![Each signal on its own vs the S&P 500](results/equity_curves.png)
+
+To run it now: **Actions > Signal research > Run workflow**.
+
+## Run it locally (optional)
 
 Requires Python 3.10+. Everything is free: no API keys, no paid data.
 
