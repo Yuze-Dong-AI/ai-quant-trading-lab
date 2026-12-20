@@ -10,11 +10,11 @@ Project page: [yuzedong.com/projects/ai-quant-trading-lab](https://www.yuzedong.
 
 | Layer | What it does | Status |
 |---|---|---|
-| 1. Data | Free daily prices and volume from Yahoo Finance, point-in-time S&P 500 membership | Done |
-| 2. Signals | 15 classic quant signals, each tested on its own with pass/fail rules | Done |
-| 3. Combiner | Gradient boosting that blends all signals, retrained every year walk-forward; AI forecasts and news sentiment are added next | Done (price signals) |
-| 4. Backtest | Weekly rebalance, trading costs, in-sample vs out-of-sample, benchmark vs SPY | Done |
-| 5. Paper trading | Daily runs in a free simulated brokerage account | Planned |
+| 1. Data | Free daily prices and volume from Yahoo Finance, point-in-time S&P 500 membership, SEC EDGAR fundamentals | Done |
+| 2. Signals | 19 classic quant signals (price, value, quality, investment), each tested on its own with pass/fail rules | Done |
+| 3. Combiner | Gradient boosting that blends all signals, retrained every year walk-forward | Done |
+| 4. Backtest | Weekly rebalance with a holding buffer, trading costs, in-sample vs out-of-sample, benchmark vs SPY | Done |
+| 5. Paper trading | Forward test: each week's portfolio is committed before the week starts and tracked vs SPY | Running |
 
 ## Universe without (most) survivorship bias
 
@@ -37,6 +37,16 @@ The sign of every signal is fixed in advance from published research and never f
 | Risk | `lottery_max`, `low_skew` | Investors overpay for lottery-like stocks |
 | Trend | `near_52w_high`, `trend_50_200` | Price near its 52-week high; 50-day vs 200-day average |
 | Liquidity | `illiquidity` | Amihud price impact: less liquid stocks earn a premium |
+| Value | `earnings_yield`, `book_to_market` | Cheap stocks relative to earnings or book value |
+| Quality | `profitability` | Net income over total assets |
+| Investment | `low_asset_growth` | Firms that grow assets slowly have earned more |
+
+## Fundamentals (`quantlab/fundamentals.py`)
+
+Company financials come free from the SEC EDGAR XBRL "frames" API (no key): net income, shareholders' equity,
+total assets and shares outstanding for every US-listed company, 2009 to today, in about 250 requests.
+A number counts only from 90 days after its period ended, so the backtest never reads a report before it was filed.
+Market value uses the price actually traded that day (Yahoo prices with later splits undone) times reported shares.
 
 ## How a signal passes
 
@@ -49,6 +59,7 @@ Out-of-sample results (2019 onward) are reported next to them but never used to 
 `results/passed_signals.txt`.
 
 **Backtest rules** (`quantlab/backtest.py`): every Friday close, hold the top 20 eligible stocks in equal weight;
+a stock already held stays while it still ranks in the top 50 (a holding buffer that cuts trading);
 positions earn returns from the next trading day; every change in weights costs 0.10%.
 
 ## Combining weak signals (`quantlab/combiner.py`)
@@ -56,12 +67,20 @@ positions earn returns from the next trading day; every change in weights costs 
 In large US stocks, no single classic signal is strong enough to pass on its own. That is the Simons idea:
 many small, unreliable edges can add up when they are combined carefully.
 
-- **Features:** each week, every eligible stock's percentile rank on each of the 15 signals.
+- **Features:** each week, every eligible stock's percentile rank on each signal.
 - **Target:** the stock's percentile rank on next week's return.
 - **Models:** a simple average of the ranks (no fitting) and gradient boosting (scikit-learn, fixed settings, not tuned).
 - **Walk-forward:** every January the model is retrained only on weeks whose outcome was already known, then scores
   that year. Every result from 2015 on is out-of-sample.
-- **Same backtest rules:** top 20 eligible stocks each Friday, equal weight, 0.10% cost per trade, compared with SPY.
+- **Same backtest rules:** top 20 eligible stocks each Friday with the holding buffer, 0.10% cost per trade, compared with SPY.
+
+## Paper trading (`quantlab/paper.py`)
+
+A backtest can always be tuned after the fact; a forward test can't. Every Friday the latest model picks next week's
+20 stocks and the portfolio is committed to [`paper/portfolio_history.csv`](paper/portfolio_history.csv) **before**
+the week begins, with git's timestamp as proof. Later runs value those portfolios with real prices (0.10% costs) and
+compare them with the S&P 500: [`paper/summary.md`](paper/summary.md), [`paper/equity.png`](paper/equity.png).
+No broker account or API keys are needed.
 
 ## Latest results
 
@@ -112,7 +131,8 @@ Settings (universe mode, dates, pass rules, number of holdings, rebalance freque
 ## Known limitations
 
 - Delisted stocks without Yahoo data are missing, so a little survivorship bias remains. Renamed tickers are mapped in `quantlab/data.py`.
-- Price and volume signals only so far; fundamentals (value, quality) come from free SEC EDGAR data in a later step.
+- SEC EDGAR returns each company's latest filing for a period, so later restatements can leak in slightly. Market value uses
+  shares from filings, so it is briefly off around stock splits.
 - Long-only, equal weight, no leverage.
 
 ## Roadmap
@@ -120,8 +140,9 @@ Settings (universe mode, dates, pass rules, number of holdings, rebalance freque
 1. ~~Backtesting engine~~
 2. ~~Classic signals and point-in-time universe~~
 3. ~~Combiner: walk-forward gradient boosting over all signals~~
-4. Fundamental signals from SEC EDGAR (value, quality, earnings surprise)
-5. AI signals: Chronos-2 / TimesFM forecasts and FinBERT news sentiment as features
-6. Paper trading and published results
+4. ~~Fundamental signals from SEC EDGAR (value, quality, investment)~~
+5. ~~Forward paper trading, recorded in this repo~~
+6. AI signals: Chronos-2 / TimesFM forecasts and FinBERT news sentiment as features
+7. Optional: mirror the paper portfolio in a free Alpaca paper-trading account
 
 Built with Python, pandas, scikit-learn and Claude.
