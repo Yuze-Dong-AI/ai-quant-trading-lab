@@ -203,3 +203,5 @@ Settings (universe mode, dates, pass rules, number of holdings, rebalance freque
 10. Optional: mirror the paper portfolio in a free Alpaca paper-trading account
 
 Built with Python, pandas, scikit-learn and Claude.
+
+© 2027 Yuze Dong. All Rights Reserved.
