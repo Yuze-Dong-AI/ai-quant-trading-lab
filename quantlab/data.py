@@ -1,9 +1,11 @@
 """Free daily data from Yahoo Finance (via yfinance), cached to CSV.
 
 Returns a dict:
-    close   - adjusted close prices (dates x tickers), benchmark included
+    close   - total-return adjusted close prices (dates x tickers), benchmark included
+    price   - actual traded price that day (no split or dividend adjustment), for market cap
     volume  - daily share volume
     member  - True where a ticker was eligible on that date
+    fund    - SEC EDGAR fundamentals (see quantlab/fundamentals.py), if enabled
 """
 import os
 
@@ -28,14 +30,17 @@ def _bulk(tickers, start):
     import logging
     import yfinance as yf  # free, no API key
     logging.getLogger("yfinance").setLevel(logging.CRITICAL)   # delisted tickers are expected; counted below
-    raw = yf.download(tickers, start=start, auto_adjust=True, progress=False,
+    raw = yf.download(tickers, start=start, auto_adjust=False, actions=True, progress=False,
                       group_by="column", threads=True)
     if raw.empty:
-        return pd.DataFrame(), pd.DataFrame()
-    close, volume = raw["Close"], raw["Volume"]
-    if isinstance(close, pd.Series):          # a single ticker comes back as a Series
-        close, volume = close.to_frame(tickers[0]), volume.to_frame(tickers[0])
-    return close, volume
+        return {}
+    out = {}
+    for key, field in [("close", "Adj Close"), ("raw", "Close"), ("splits", "Stock Splits"), ("volume", "Volume")]:
+        x = raw[field] if field in raw.columns.get_level_values(0) else pd.DataFrame(index=raw.index)
+        if isinstance(x, pd.Series):          # a single ticker comes back as a Series
+            x = x.to_frame(tickers[0])
+        out[key] = x
+    return out
 
 
 def _download(tickers, start):
@@ -44,27 +49,35 @@ def _download(tickers, start):
     import time
     yahoo = {t: RENAMES.get(t, t) for t in tickers}
     symbols = sorted(set(yahoo.values()))
-    close, volume = _bulk(symbols, start)
+    f = _bulk(symbols, start)
     for attempt in range(2):
-        missing = [t for t in symbols if t not in close.columns or close[t].isna().all()]
+        missing = [t for t in symbols if t not in f["close"].columns or f["close"][t].isna().all()]
         if not missing:
             break
         print(f"Retrying {len(missing)} tickers (attempt {attempt + 1})...")
         time.sleep(10)
         for i in range(0, len(missing), 40):
-            c, v = _bulk(missing[i:i + 40], start)
-            for t in c.columns:
-                if c[t].notna().any():
-                    close[t], volume[t] = c[t], v[t]
+            g = _bulk(missing[i:i + 40], start)
+            if not g:
+                continue
+            for t in g["close"].columns:
+                if g["close"][t].notna().any():
+                    for k in f:
+                        f[k] = pd.concat([f[k].drop(columns=[t], errors="ignore"), g[k][[t]]], axis=1)
             time.sleep(2)
-    close = close.dropna(how="all").sort_index()
-    volume = volume.reindex(close.index)
+    idx = f["close"].dropna(how="all").index.sort_values()
+    f = {k: v.reindex(idx) for k, v in f.items()}
+    # Yahoo's Close is split-adjusted; undo later splits to get the price actually traded that day
+    ratio = f["splits"].reindex(columns=f["raw"].columns).fillna(0).replace(0, 1.0)
+    after = ratio[::-1].cumprod()[::-1] / ratio          # product of splits strictly after each day
+    f["price"] = f["raw"] * after
+    del f["raw"], f["splits"]
     # copy renamed symbols back to the names used in the membership history
-    pairs = [(old, new) for old, new in yahoo.items() if old != new and new in close.columns]
+    pairs = [(old, new) for old, new in yahoo.items() if old != new and new in f["close"].columns]
     if pairs:
-        close = pd.concat([close, pd.DataFrame({o: close[n] for o, n in pairs})], axis=1)
-        volume = pd.concat([volume, pd.DataFrame({o: volume[n] for o, n in pairs})], axis=1)
-    return close, volume
+        for k in f:
+            f[k] = pd.concat([f[k], pd.DataFrame({o: f[k][n] for o, n in pairs if n in f[k]})], axis=1)
+    return f["close"], f["price"], f["volume"]
 
 
 def load(refresh=False):
@@ -72,6 +85,7 @@ def load(refresh=False):
     mode = config.UNIVERSE_MODE
     p_close = os.path.join(config.CACHE_DIR, f"close_{mode}_{config.START}.csv")
     p_vol = os.path.join(config.CACHE_DIR, f"volume_{mode}_{config.START}.csv")
+    p_px = os.path.join(config.CACHE_DIR, f"price_{mode}_{config.START}.csv")
 
     if mode == "sp500_history":
         from . import universe
@@ -80,17 +94,20 @@ def load(refresh=False):
         tickers = list(config.FIXED_UNIVERSE)
     tickers = sorted(set(tickers) | {config.BENCHMARK})
 
-    if os.path.exists(p_close) and not refresh:
+    if os.path.exists(p_close) and os.path.exists(p_px) and not refresh:
         close = pd.read_csv(p_close, index_col=0, parse_dates=True)
+        price = pd.read_csv(p_px, index_col=0, parse_dates=True)
         volume = pd.read_csv(p_vol, index_col=0, parse_dates=True)
     else:
         print(f"Downloading {len(tickers)} tickers from Yahoo Finance (free, one time)...")
-        close, volume = _download(tickers, config.START)
+        close, price, volume = _download(tickers, config.START)
         close.to_csv(p_close)
+        price.to_csv(p_px)
         volume.to_csv(p_vol)
 
     close = close.dropna(axis=1, how="all")
     volume = volume.reindex(columns=close.columns)
+    price = price.reindex(columns=close.columns)
     stocks = [c for c in close.columns if c != config.BENCHMARK]
     missing = sorted(set(tickers) - set(close.columns))
     if missing:
@@ -103,7 +120,14 @@ def load(refresh=False):
         member = universe.membership_mask(close.index, stocks)
     else:
         member = pd.DataFrame(True, index=close.index, columns=stocks)
-    return {"close": close, "volume": volume, "member": member}
+    d = {"close": close, "price": price, "volume": volume, "member": member}
+    if config.USE_FUNDAMENTALS:
+        try:
+            from . import fundamentals
+            d["fund"] = fundamentals.load(close.index, stocks, RENAMES)
+        except Exception as e:  # fundamentals are optional; price signals still run
+            print(f"SEC EDGAR fundamentals unavailable ({e}); continuing with price signals only.")
+    return d
 
 
 def demo(n_stocks=60, years=12, seed=7):
@@ -130,6 +154,7 @@ def demo(n_stocks=60, years=12, seed=7):
     volume = pd.DataFrame(volume, index=idx)
     stocks = [c for c in close.columns if c != config.BENCHMARK]
     member = pd.DataFrame(True, index=idx, columns=stocks)
+    price = close.copy()
     # some stocks join late or leave early, like real index changes
     for j, c in enumerate(stocks[:12]):
         cut = idx[int(n * (0.2 + 0.05 * j))]
@@ -137,4 +162,17 @@ def demo(n_stocks=60, years=12, seed=7):
             member.loc[:cut, c] = False
         else:
             member.loc[cut:, c] = False
-    return {"close": close, "volume": volume, "member": member}
+    # synthetic fundamentals, published quarterly with a lag, so the fundamental signals run too
+    q = pd.date_range(idx[0], idx[-1], freq="QE")
+    shares = pd.Series(rng.uniform(2e8, 2e9, n_stocks), index=stocks)
+    def quarterly(base, noise):
+        v = pd.DataFrame(base.values * np.exp(np.cumsum(rng.normal(0.01, noise, (len(q), n_stocks)), axis=0)),
+                         index=q + pd.Timedelta(days=90), columns=stocks)
+        return v.reindex(v.index.union(idx)).ffill().reindex(idx)
+    assets = quarterly(shares * rng.uniform(20, 80, n_stocks), 0.03)
+    fund = {"shares": pd.DataFrame(np.tile(shares.values, (n, 1)), index=idx, columns=stocks),
+            "assets": assets,
+            "equity": assets * rng.uniform(0.2, 0.6, n_stocks),
+            "net_income": assets * pd.DataFrame(rng.normal(0.05, 0.03, (n, n_stocks)), index=idx, columns=stocks).rolling(250, min_periods=1).mean(),
+            "asset_growth": assets / assets.shift(252) - 1}
+    return {"close": close, "price": price, "volume": volume, "member": member, "fund": fund}
