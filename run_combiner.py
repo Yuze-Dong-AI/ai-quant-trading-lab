@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker
 import pandas as pd
 
-from quantlab import backtest, combiner, config, data, metrics, paper, signals
+from quantlab import backtest, combiner, config, dashboard, data, metrics, paper, signals
 
 
 def main():
@@ -46,7 +46,7 @@ def main():
     print(f"Walk-forward from {start.date()} (retrained every January):")
     gbm, avg = combiner.walk_forward(panel, names, start)
 
-    curves, rows = {}, {}
+    curves, rows, ic_info = {}, {}, {}
     periods = [("walk-forward, all", start, None),
                (f"{start.year}-{split.year - 1}", start, split),
                (f"{split.year} on", split, None)]
@@ -67,6 +67,7 @@ def main():
             lambda g: g["p"].corr(g["target"], method="spearman")).dropna()
         m, t, pos = backtest.ic_stats(ic)
         rows[(name, "walk-forward, all")].update({"IC": m, "IC t-stat": t, "Years IC>0": pos})
+        ic_info[name] = {"ic": round(float(m), 4), "t": round(float(t), 2), "years_pos": round(float(pos), 2)}
         print(f"  {name:<18} weekly IC {m:.3f} (t={t:.1f}), positive in {pos:.0%} of years")
 
     stocks = [c for c in px.columns if c != config.BENCHMARK]
@@ -94,6 +95,7 @@ def main():
         paper.report(px)
 
     pd.DataFrame(rows).T.to_csv("results/combiner_report.csv")
+    dashboard.write(curves, picks, last, ic_info, start, split, px)
     fig, ax = plt.subplots(figsize=(12, 6))
     style = {"Gradient boosting": dict(color="#0066cc", lw=2.2),
              "Simple average": dict(color="#86868b", lw=1.6),
