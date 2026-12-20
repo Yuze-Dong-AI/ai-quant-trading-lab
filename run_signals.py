@@ -84,7 +84,7 @@ def main():
         print(f"\n{label.upper()}\n")
         print(report.xs(label, level="period").dropna(axis=1, how="all").to_string())
 
-    print(f"\nPassed ({len(passed)} of {len(signals.SIGNALS)}): {', '.join(passed) or 'none'}")
+    print(f"\nPassed ({len(passed)} of {len(rows) // 2 - 2}): {', '.join(passed) or 'none'}")
 
     os.makedirs("results", exist_ok=True)
     pd.DataFrame(rows).T.to_csv("results/signals_report.csv")
