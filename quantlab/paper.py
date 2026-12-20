@@ -12,15 +12,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from . import config, metrics
+from . import backtest, config, metrics
 
 DIR = "paper"
 HISTORY = os.path.join(DIR, "portfolio_history.csv")
 
 
-def record(asof, ranking, top_n=None, buffer=None):
+def record(asof, ranking, top_n=None, buffer=None, sector=None, cap=None):
     """Append the portfolio chosen at `asof` (a ranked list of tickers, best first).
-    Keeps current holdings that still rank in the top `buffer`, like the backtest."""
+    Same selection rules as the backtest (holding buffer, optional sector cap)."""
     top_n = top_n or config.TOP_N
     buffer = max(buffer or config.HOLD_BUFFER, top_n)
     os.makedirs(DIR, exist_ok=True)
@@ -31,10 +31,9 @@ def record(asof, ranking, top_n=None, buffer=None):
         print(f"Paper portfolio for {asof.date()} already recorded; not changed.")
         return hist
     held = list(hist.loc[hist["date"] == hist["date"].max(), "ticker"]) if len(hist) else []
-    rank = {t: i + 1 for i, t in enumerate(ranking)}
-    keep = sorted([t for t in held if rank.get(t, 1e9) <= buffer], key=rank.get)[:top_n]
-    new = keep + [t for t in ranking if t not in keep][:top_n - len(keep)]
-    rows = pd.DataFrame({"date": asof, "ticker": new, "weight": 1.0 / top_n})
+    new = backtest.select(list(ranking), held, top_n, buffer, sector, cap)
+    keep = [t for t in new if t in held]
+    rows = pd.DataFrame({"date": asof, "ticker": new, "weight": 1.0 / len(new)})
     hist = pd.concat([hist, rows], ignore_index=True)
     hist.to_csv(HISTORY, index=False, date_format="%Y-%m-%d")
     print(f"Recorded paper portfolio for the week after {asof.date()}: "
