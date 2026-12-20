@@ -49,3 +49,12 @@ VOL_WINDOW = 63            # look-back for that volatility, in trading days (abo
 # a control is kept if it lowers volatility or the worst drop AND costs at most this much Sharpe
 # versus the plain model. Results from SPLIT on are never used to choose.
 CONTROL_MAX_SHARPE_LOSS = 0.05
+
+# Momentum-crash guard (Daniel & Moskowitz 2016): in a "panic" state, when the S&P 500 is below
+# where it was 2 years ago, move this share of the portfolio into the S&P 500 itself.
+PANIC_LOOKBACK = 504       # trading days (about 2 years)
+PANIC_MIX = 0.5
+
+# Honesty check (Bailey & Lopez de Prado 2014): model versions tried before the current one
+# (no buffer, buffer, first risk-control set, ...). They count as trials in the deflated Sharpe ratio.
+TRIALS_BEFORE = 6
