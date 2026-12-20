@@ -57,11 +57,13 @@ def write(curves, picks, last, ic_stats, start, split, close, path="results/dash
         "updated": pd.Timestamp(close.index[-1]).strftime("%Y-%m-%d"),
         "start": str(pd.Timestamp(start).date()), "split": str(pd.Timestamp(split).date()),
         "top_n": config.TOP_N, "hold_buffer": config.HOLD_BUFFER, "cost_bps": config.COST_BPS,
+        "risk": {"top_n": config.RISK_TOP_N, "sector_cap": config.SECTOR_CAP,
+                 "vol_target": config.VOL_TARGET},
         "strategies": strategies,
         "combined_ic": ic_stats,
         "signals": sig.get("signals", []), "min_t": sig.get("min_t", config.MIN_T),
         "picks": {"asof": pd.Timestamp(last).strftime("%Y-%m-%d"),
-                  "tickers": list(picks.index[:config.TOP_N])},
+                  "tickers": list(picks.index[:config.RISK_TOP_N])},
         "paper": paper,
     }
     with open(path, "w") as f:
