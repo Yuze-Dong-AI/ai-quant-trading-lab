@@ -19,7 +19,37 @@ def _eligible(score, member):
     return score.where(member.reindex(index=score.index, columns=score.columns).fillna(False).astype(bool))
 
 
-def target_weights(score, top_n, rebalance, buffer=None):
+def select(order, held, top_n, buffer, sector=None, cap=None):
+    """Pick top_n names from `order` (best first). Current holdings stay while they
+    rank within `buffer`. With a sector map and cap (e.g. 0.25), no sector may hold
+    more than cap * top_n names; stocks without a known sector are not capped."""
+    rank = {t: i + 1 for i, t in enumerate(order)}
+    limit = max(1, int(cap * top_n)) if (sector and cap) else None
+    count, out = {}, []
+
+    def ok(t):
+        if limit is None:
+            return True
+        s = sector.get(t)
+        return s is None or count.get(s, 0) < limit
+
+    def add(t):
+        out.append(t)
+        if limit is not None and sector.get(t) is not None:
+            count[sector[t]] = count.get(sector[t], 0) + 1
+
+    for t in sorted([t for t in held if rank.get(t, 1e9) <= buffer], key=rank.get):
+        if len(out) < top_n and ok(t):
+            add(t)
+    for t in order:
+        if len(out) >= top_n:
+            break
+        if t not in out and ok(t):
+            add(t)
+    return out
+
+
+def target_weights(score, top_n, rebalance, buffer=None, sector=None, cap=None):
     """Equal-weight top-N portfolio, rebalanced on the last trading day of each period.
 
     Holding buffer: a stock already held is kept as long as it still ranks within
@@ -36,18 +66,20 @@ def target_weights(score, top_n, rebalance, buffer=None):
         s = score.loc[d].dropna()
         if len(s) < top_n:
             continue
-        order = list(s.sort_values(ascending=False).index)
-        rank = {t: i + 1 for i, t in enumerate(order)}
-        keep = sorted([t for t in held if rank.get(t, 1e9) <= buffer], key=rank.get)[:top_n]
-        held = keep + [t for t in order if t not in keep][:top_n - len(keep)]
+        held = select(list(s.sort_values(ascending=False).index), held, top_n, buffer, sector, cap)
         row = pd.Series(0.0, index=score.columns)
-        row[held] = 1.0 / top_n
+        row[held] = 1.0 / len(held)
         w.loc[d] = row
     return w.ffill().fillna(0.0)
 
 
-def run(d, score, top_n=None, rebalance=None, cost_bps=None):
-    """Returns (daily net returns, daily turnover)."""
+def run(d, score, top_n=None, rebalance=None, cost_bps=None, sector_cap=None, vol_target=None):
+    """Returns (daily net returns, daily turnover).
+
+    sector_cap: max share of names per sector (needs d["sector"]).
+    vol_target: scale exposure down (never up, so no leverage) when the portfolio's
+    trailing volatility exceeds this annual level; the rest sits in cash at 0%.
+    Uses only past returns, so it never peeks at the future."""
     top_n = top_n or config.TOP_N
     rebalance = rebalance or config.REBALANCE
     cost_bps = config.COST_BPS if cost_bps is None else cost_bps
@@ -56,7 +88,12 @@ def run(d, score, top_n=None, rebalance=None, cost_bps=None):
     stocks = [c for c in px.columns if c != config.BENCHMARK]
     rets = px[stocks].pct_change(fill_method=None).fillna(0.0)
     s = _eligible(score.reindex(columns=stocks), d.get("member"))
-    w = target_weights(s, top_n, rebalance, config.HOLD_BUFFER)
+    w = target_weights(s, top_n, rebalance, config.HOLD_BUFFER, d.get("sector"), sector_cap)
+    if vol_target:
+        raw = (w.shift(1).fillna(0.0) * rets).sum(axis=1)
+        vol = raw.rolling(config.VOL_WINDOW, min_periods=20).std() * np.sqrt(252)
+        scale = (vol_target / vol).clip(upper=1.0).fillna(1.0)
+        w = w.mul(scale, axis=0)                     # decided at today's close from past returns
     held = w.shift(1).fillna(0.0)                    # trade at close, earn from next day
     gross = (held * rets).sum(axis=1)
     turnover = w.diff().abs().sum(axis=1).fillna(0.0)
