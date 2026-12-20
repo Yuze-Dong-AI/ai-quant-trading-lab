@@ -25,7 +25,9 @@ RENAMES = {
 
 
 def _bulk(tickers, start):
+    import logging
     import yfinance as yf  # free, no API key
+    logging.getLogger("yfinance").setLevel(logging.CRITICAL)   # delisted tickers are expected; counted below
     raw = yf.download(tickers, start=start, auto_adjust=True, progress=False,
                       group_by="column", threads=True)
     if raw.empty:
@@ -58,9 +60,10 @@ def _download(tickers, start):
     close = close.dropna(how="all").sort_index()
     volume = volume.reindex(close.index)
     # copy renamed symbols back to the names used in the membership history
-    for old, new in yahoo.items():
-        if old != new and new in close.columns:
-            close[old], volume[old] = close[new], volume[new]
+    pairs = [(old, new) for old, new in yahoo.items() if old != new and new in close.columns]
+    if pairs:
+        close = pd.concat([close, pd.DataFrame({o: close[n] for o, n in pairs})], axis=1)
+        volume = pd.concat([volume, pd.DataFrame({o: volume[n] for o, n in pairs})], axis=1)
     return close, volume
 
 
