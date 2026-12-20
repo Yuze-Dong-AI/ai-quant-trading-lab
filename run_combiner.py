@@ -11,6 +11,8 @@ Output (in results/):
     combiner_report.csv    performance of each combiner vs the S&P 500, by period
     combiner_equity.png    growth of $1: gradient boosting, simple average, SPY
     latest_picks.csv       this week's ranking from a model trained on all known data
+
+and (real data only) the forward paper-trading record in paper/.
 """
 import argparse
 import os
@@ -21,7 +23,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker
 import pandas as pd
 
-from quantlab import backtest, combiner, config, data, metrics, signals
+from quantlab import backtest, combiner, config, data, metrics, paper, signals
 
 
 def main():
@@ -86,6 +88,10 @@ def main():
     picks.round(4).to_csv("results/latest_picks.csv")
     print(f"\nTop {config.TOP_N} for the week after {last.date()} (research only, not advice):")
     print(", ".join(picks.index[:config.TOP_N]))
+    if not args.demo:
+        # forward test: record this week's portfolio before its outcome is known, then score past weeks
+        paper.record(last, list(picks.index))
+        paper.report(px)
 
     pd.DataFrame(rows).T.to_csv("results/combiner_report.csv")
     fig, ax = plt.subplots(figsize=(12, 6))
