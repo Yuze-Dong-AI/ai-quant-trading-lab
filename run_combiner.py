@@ -129,10 +129,21 @@ def main():
         return (r - spy_r.reindex(r.index)).dropna()
     trials = [ex(r) for r in risk.get("trial_returns", [])] + [ex(curves[k]) for k in ("Simple average", "Risk-controlled")]
     srs = [t.mean() / t.std() for t in trials if len(t) > 50]
-    honesty = metrics.deflated_sharpe(ex(curves["Risk-controlled"]), srs, len(srs) + config.TRIALS_BEFORE)
+    m_all = len(srs) + config.TRIALS_BEFORE
+    honesty = metrics.deflated_sharpe(ex(curves["Risk-controlled"]), srs, m_all)
     print(f"\nHonesty check (deflated Sharpe ratio, {honesty['trials']} versions counted): return over the S&P 500 "
           f"has Sharpe {honesty['sharpe_ann']:.2f}/yr; luck alone could explain up to {honesty['hurdle_ann']:.2f}. "
           f"Chance the edge is real: {honesty['dsr']:.0%} (before counting versions: {honesty['psr']:.0%}).")
+    # same test, counting near-identical versions as one (Bailey & Lopez de Prado 2014, Appendix A.3)
+    n_ind, rho = metrics.implied_trials([t for t in trials if len(t) > 50], m_all)
+    ind = metrics.deflated_sharpe(ex(curves["Risk-controlled"]), srs, n_ind)
+    honesty.update({"dsr_indep": ind["dsr"], "trials_indep": round(n_ind, 1), "avg_corr": round(rho, 2)})
+    print(f"  Versions are similar (average correlation {rho:.2f}), worth about {n_ind:.1f} independent tries: "
+          f"chance the edge is real {ind['dsr']:.0%}.")
+    # Hansen (2005) SPA test: does any version beat the S&P 500 after data snooping?
+    honesty["spa_p"] = metrics.spa_test([t for t in trials if len(t) > 50])
+    print(f"  Hansen SPA test, null 'no version beats the S&P 500': p-value {honesty['spa_p']:.2f} "
+          f"({'rejected' if honesty['spa_p'] < 0.05 else 'not rejected'} at 5%).")
     risk["honesty"] = honesty
 
     report = metrics.table(rows)
