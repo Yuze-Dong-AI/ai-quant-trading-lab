@@ -199,6 +199,18 @@ SIGNALS = {
 }
 
 
+FAMILY = {
+    "momentum_12_1": "Momentum", "momentum_6_1": "Momentum", "momentum_3_1": "Momentum",
+    "momentum_risk_adj": "Momentum", "seasonality": "Momentum",
+    "reversal_1w": "Reversal", "reversal_1m": "Reversal",
+    "low_volatility": "Risk", "low_beta": "Risk", "idio_volatility": "Risk",
+    "lottery_max": "Risk", "low_skew": "Risk",
+    "near_52w_high": "Trend", "trend_50_200": "Trend", "illiquidity": "Liquidity",
+    "earnings_yield": "Value", "book_to_market": "Value",
+    "profitability": "Quality", "low_asset_growth": "Investment",
+}
+
+
 def compute_all(d, names=None):
     """Dict of signal name -> DataFrame of scores (dates x stocks)."""
     names = names or list(SIGNALS)
