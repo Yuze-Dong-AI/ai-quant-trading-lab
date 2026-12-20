@@ -69,6 +69,11 @@ def main():
         rows[(name, "walk-forward, all")].update({"IC": m, "IC t-stat": t, "Years IC>0": pos})
         ic_info[name] = {"ic": round(float(m), 4), "t": round(float(t), 2), "years_pos": round(float(pos), 2)}
         print(f"  {name:<18} weekly IC {m:.3f} (t={t:.1f}), positive in {pos:.0%} of years")
+        if name == "Gradient boosting":
+            # same predictions, with the risk controls: more holdings, sector cap, volatility target
+            net_r, turn_r = backtest.run(d, wide, top_n=config.RISK_TOP_N,
+                                         sector_cap=config.SECTOR_CAP, vol_target=config.VOL_TARGET)
+            add("Risk-controlled", net_r[net_r.index >= start], turn_r[turn_r.index >= start])
 
     stocks = [c for c in px.columns if c != config.BENCHMARK]
     add("S&P 500 (SPY)", px[config.BENCHMARK].pct_change(fill_method=None)[start:].dropna())
@@ -87,17 +92,19 @@ def main():
     last, picks = combiner.fit_latest(panel, names)
     os.makedirs("results", exist_ok=True)
     picks.round(4).to_csv("results/latest_picks.csv")
-    print(f"\nTop {config.TOP_N} for the week after {last.date()} (research only, not advice):")
-    print(", ".join(picks.index[:config.TOP_N]))
+    print(f"\nTop {config.RISK_TOP_N} for the week after {last.date()} (research only, not advice):")
+    print(", ".join(picks.index[:config.RISK_TOP_N]))
     if not args.demo:
         # forward test: record this week's portfolio before its outcome is known, then score past weeks
-        paper.record(last, list(picks.index))
+        paper.record(last, list(picks.index), top_n=config.RISK_TOP_N,
+                     sector=d.get("sector"), cap=config.SECTOR_CAP)
         paper.report(px)
 
     pd.DataFrame(rows).T.to_csv("results/combiner_report.csv")
     dashboard.write(curves, picks, last, ic_info, start, split, px)
     fig, ax = plt.subplots(figsize=(12, 6))
-    style = {"Gradient boosting": dict(color="#0066cc", lw=2.2),
+    style = {"Risk-controlled": dict(color="#0066cc", lw=2.4),
+             "Gradient boosting": dict(color="#6ea8e0", lw=1.6),
              "Simple average": dict(color="#86868b", lw=1.6),
              "S&P 500 (SPY)": dict(color="#1d1d1f", lw=2.4),
              "Equal weight, eligible stocks": dict(color="#c7c7cc", lw=1.2, ls="--")}
