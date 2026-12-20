@@ -26,6 +26,41 @@ import pandas as pd
 from quantlab import backtest, combiner, config, dashboard, data, metrics, paper, signals
 
 
+CONTROLS = {
+    "30 holdings": dict(top_n=config.RISK_TOP_N),
+    "Sector cap 25%": dict(sector_cap=config.SECTOR_CAP),
+    "Volatility target 15%": dict(vol_target=config.VOL_TARGET),
+}
+
+
+def choose_controls(d, wide, start, split):
+    """Test each risk control on its own, decide on start..split only (rule in config), then
+    combine the ones kept. Prints the test so every choice is visible in the log."""
+    def early(**kw):
+        net, _ = backtest.run(d, wide, **kw)
+        return metrics.summarize(net[(net.index >= start) & (net.index < split)])
+    base = early()
+    print(f"\nRisk controls, each tested alone on {start.year}-{split.year - 1} only "
+          f"(kept if it lowers risk and costs at most {config.CONTROL_MAX_SHARPE_LOSS:.2f} Sharpe):")
+    print(f"  {'Plain model':<24} Sharpe {base['Sharpe']:.2f}  vol {base['Vol']:.1%}  worst drop {base['MaxDD']:.1%}")
+    kept, settings, tests = [], {}, []
+    for label, kw in CONTROLS.items():
+        m = early(**kw)
+        safer = m["Vol"] < base["Vol"] or m["MaxDD"] > base["MaxDD"]
+        ok = safer and m["Sharpe"] >= base["Sharpe"] - config.CONTROL_MAX_SHARPE_LOSS
+        print(f"  {label:<24} Sharpe {m['Sharpe']:.2f}  vol {m['Vol']:.1%}  worst drop {m['MaxDD']:.1%}  "
+              f"-> {'KEEP' if ok else 'drop'}")
+        tests.append({"control": label, "sharpe": round(float(m["Sharpe"]), 3), "vol": round(float(m["Vol"]), 4),
+                      "maxdd": round(float(m["MaxDD"]), 4), "kept": bool(ok)})
+        if ok:
+            kept.append(label)
+            settings.update(kw)
+    print(f"  Kept: {', '.join(kept) if kept else 'none (risk-controlled = plain model)'}\n")
+    return {"kept": kept, "settings": settings, "tests": tests,
+            "base": {"sharpe": round(float(base["Sharpe"]), 3), "vol": round(float(base["Vol"]), 4),
+                     "maxdd": round(float(base["MaxDD"]), 4)}}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--demo", action="store_true", help="use synthetic data (offline test)")
@@ -47,6 +82,7 @@ def main():
     gbm, avg = combiner.walk_forward(panel, names, start)
 
     curves, rows, ic_info = {}, {}, {}
+    risk = {"kept": [], "settings": {}, "tests": []}
     periods = [("walk-forward, all", start, None),
                (f"{start.year}-{split.year - 1}", start, split),
                (f"{split.year} on", split, None)]
@@ -70,9 +106,8 @@ def main():
         ic_info[name] = {"ic": round(float(m), 4), "t": round(float(t), 2), "years_pos": round(float(pos), 2)}
         print(f"  {name:<18} weekly IC {m:.3f} (t={t:.1f}), positive in {pos:.0%} of years")
         if name == "Gradient boosting":
-            # same predictions, with the risk controls: more holdings, sector cap, volatility target
-            net_r, turn_r = backtest.run(d, wide, top_n=config.RISK_TOP_N,
-                                         sector_cap=config.SECTOR_CAP, vol_target=config.VOL_TARGET)
+            risk = choose_controls(d, wide, start, split)
+            net_r, turn_r = backtest.run(d, wide, **risk["settings"])
             add("Risk-controlled", net_r[net_r.index >= start], turn_r[turn_r.index >= start])
 
     stocks = [c for c in px.columns if c != config.BENCHMARK]
@@ -92,16 +127,18 @@ def main():
     last, picks = combiner.fit_latest(panel, names)
     os.makedirs("results", exist_ok=True)
     picks.round(4).to_csv("results/latest_picks.csv")
-    print(f"\nTop {config.RISK_TOP_N} for the week after {last.date()} (research only, not advice):")
-    print(", ".join(picks.index[:config.RISK_TOP_N]))
+    n_hold = risk["settings"].get("top_n", config.TOP_N)
+    print(f"\nTop {n_hold} for the week after {last.date()} (research only, not advice):")
+    print(", ".join(picks.index[:n_hold]))
     if not args.demo:
         # forward test: record this week's portfolio before its outcome is known, then score past weeks
-        paper.record(last, list(picks.index), top_n=config.RISK_TOP_N,
-                     sector=d.get("sector"), cap=config.SECTOR_CAP)
+        st = risk["settings"]
+        paper.record(last, list(picks.index), top_n=st.get("top_n", config.TOP_N),
+                     sector=d.get("sector"), cap=st.get("sector_cap"))
         paper.report(px)
 
     pd.DataFrame(rows).T.to_csv("results/combiner_report.csv")
-    dashboard.write(curves, picks, last, ic_info, start, split, px)
+    dashboard.write(curves, picks, last, ic_info, start, split, px, risk)
     fig, ax = plt.subplots(figsize=(12, 6))
     style = {"Risk-controlled": dict(color="#0066cc", lw=2.4),
              "Gradient boosting": dict(color="#6ea8e0", lw=1.6),
