@@ -13,7 +13,7 @@ but they are never used to choose.
 Output (in results/):
     signals_report.csv   every metric, per signal and period
     ic_by_year.csv       yearly mean IC per signal (stability)
-    passed_signals.txt   the signals that passed, used by the next layer
+    passed_signals.txt   the signals that passed on their own (the combiner uses all of them anyway)
     equity_curves.png    each signal on its own vs the S&P 500
 """
 import argparse
@@ -99,7 +99,9 @@ def main():
     pd.DataFrame(rows).T.to_csv("results/signals_report.csv")
     pd.DataFrame(yearly).round(4).to_csv("results/ic_by_year.csv")
     with open("results/passed_signals.txt", "w") as f:
-        f.write("\n".join(passed) + "\n")
+        f.write("# Signals that passed alone (in-sample IC t >= %s, positive in >= %d%% of years)\n"
+                % (config.MIN_T, round(config.MIN_POSITIVE_YEARS * 100)))
+        f.write("\n".join(passed) + "\n" if passed else "none\n")
     with open("results/signals_summary.json", "w") as f:
         json.dump({"min_t": config.MIN_T, "split": config.SPLIT, "signals": summary}, f, indent=1)
 
