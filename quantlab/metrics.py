@@ -37,6 +37,43 @@ def deflated_sharpe(excess, trial_sharpes, n_trials):
             "sharpe_ann": float(sr * np.sqrt(252)), "hurdle_ann": float(sr0 * np.sqrt(252)), "trials": n}
 
 
+def implied_trials(returns, m):
+    """Bailey & Lopez de Prado (2014), Appendix A.3: similar versions are not independent tries.
+    Implied number of independent trials from the average pairwise correlation of the versions'
+    returns: N = rho + (1 - rho) * M."""
+    df = pd.concat(returns, axis=1).dropna()
+    c = df.corr().values
+    k = c.shape[0]
+    rho = (c.sum() - k) / (k * (k - 1)) if k > 1 else 0.0
+    return max(rho + (1 - rho) * m, 2.0), float(rho)
+
+
+def spa_test(diffs, n_boot=1000, block=20, seed=0):
+    """Hansen (2005) test for superior predictive ability. `diffs`: list of daily return
+    differences (strategy minus benchmark), one per version tried. Null: no version beats the
+    benchmark. Studentized statistic, consistent sample-dependent null, stationary bootstrap
+    (Politis & Romano) with mean block length `block` days. Returns the p-value."""
+    x = pd.concat(diffs, axis=1).dropna().values
+    n, k = x.shape
+    rng = np.random.default_rng(seed)
+    dbar = x.mean(axis=0)
+    idx = rng.integers(0, n, size=n_boot)
+    means = np.zeros((n_boot, k))
+    sums = x[idx].copy()
+    for t in range(1, n):
+        new = rng.random(n_boot) < 1.0 / block
+        idx = np.where(new, rng.integers(0, n, size=n_boot), (idx + 1) % n)
+        sums += x[idx]
+    means = sums / n
+    omega = np.sqrt(n) * (means - dbar).std(axis=0)
+    omega[omega == 0] = np.nan
+    stat = max(np.nanmax(np.sqrt(n) * dbar / omega), 0.0)
+    clearly_worse = np.sqrt(n) * dbar / omega <= -np.sqrt(2 * np.log(np.log(n)))
+    mu_c = np.where(clearly_worse, dbar, 0.0)          # Hansen's consistent null
+    boot = np.maximum(np.nanmax(np.sqrt(n) * (means - dbar + mu_c) / omega, axis=1), 0.0)
+    return float((boot >= stat).mean())
+
+
 def table(rows):
     df = pd.DataFrame(rows).T
     fmt = {"CAGR": "{:.1%}", "Vol": "{:.1%}", "MaxDD": "{:.1%}",
