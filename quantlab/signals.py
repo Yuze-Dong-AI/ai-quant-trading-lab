@@ -1,59 +1,158 @@
-"""Signal library. Each signal maps prices -> a score per stock per day.
+"""Signal library. Each signal maps data -> a score per stock per day.
 
-Rule: a score on day t may only use prices up to and including day t.
-Higher score = more attractive. Signals are compared across stocks
-(cross-sectionally), so only the ranking on each day matters.
+Rules:
+  * A score on day t may only use data up to and including day t.
+  * Higher score = more attractive. The sign of each signal is fixed in advance
+    from published research, never flipped after looking at results.
+  * Signals are compared across stocks on each day, so only the ranking matters.
+
+`d` is the dict from quantlab.data: d["close"], d["volume"] (benchmark included).
 """
 import numpy as np
 import pandas as pd
 
+from . import config
 
-def momentum_12_1(px):
-    """12-month return, skipping the most recent month (classic momentum)."""
+
+def _px(d):
+    return d["close"].drop(columns=[config.BENCHMARK], errors="ignore")
+
+
+def _ret(d):
+    return _px(d).pct_change(fill_method=None)
+
+
+# ---------- Momentum: winners keep winning (Jegadeesh & Titman 1993) ----------
+
+def momentum_12_1(d):
+    """12-month return, skipping the most recent month."""
+    px = _px(d)
     return px.shift(21) / px.shift(252) - 1
 
 
-def momentum_6_1(px):
+def momentum_6_1(d):
     """6-month return, skipping the most recent month."""
+    px = _px(d)
     return px.shift(21) / px.shift(126) - 1
 
 
-def reversal_1w(px):
-    """Short-term mean reversion: last week's losers tend to bounce."""
+def momentum_3_1(d):
+    """3-month return, skipping the most recent month."""
+    px = _px(d)
+    return px.shift(21) / px.shift(63) - 1
+
+
+def momentum_risk_adj(d):
+    """12-1 momentum divided by volatility: steadier winners score higher."""
+    vol = _ret(d).rolling(252, min_periods=200).std()
+    return momentum_12_1(d) / vol
+
+
+def seasonality(d):
+    """Same calendar month's average return over the past 10 years (Heston & Sadka 2008)."""
+    px = _px(d)
+    m = px.resample("ME").last().pct_change(fill_method=None)
+    # value at month-end t predicts month t+1, so use lags 11, 23, ... (same month, past years)
+    lags = [m.shift(12 * k - 1) for k in range(1, 11)]
+    seas = pd.concat(lags).groupby(level=0).mean()
+    seas = seas.where(pd.concat(lags).groupby(level=0).count() >= 3)
+    return seas.reindex(seas.index.union(px.index)).ffill().reindex(px.index)
+
+
+# ---------- Reversal: short-term overreaction fades ----------
+
+def reversal_1w(d):
+    """Last week's losers tend to bounce."""
+    px = _px(d)
     return -(px / px.shift(5) - 1)
 
 
-def reversal_1m(px):
-    """One-month mean reversion."""
+def reversal_1m(d):
+    """Last month's losers tend to bounce (Jegadeesh 1990)."""
+    px = _px(d)
     return -(px / px.shift(21) - 1)
 
 
-def low_volatility(px):
-    """Low-volatility anomaly: calmer stocks have had better risk-adjusted returns."""
-    return -np.log(px).diff().rolling(63).std()
+# ---------- Risk: calmer stocks have had better risk-adjusted returns ----------
+
+def low_volatility(d):
+    """Low 3-month volatility (Ang et al. 2006; Baker et al. 2011)."""
+    return -_ret(d).rolling(63, min_periods=50).std()
 
 
-def near_52w_high(px):
-    """How close the price is to its 52-week high."""
-    return px / px.rolling(252).max()
+def low_beta(d):
+    """Low 1-year beta to the S&P 500 (Frazzini & Pedersen 2014, betting against beta)."""
+    r = _ret(d)
+    m = d["close"][config.BENCHMARK].pct_change(fill_method=None)
+    cov = r.rolling(252, min_periods=200).cov(m)
+    var = m.rolling(252, min_periods=200).var()
+    return -cov.div(var, axis=0)
 
 
-def trend_50_200(px):
-    """Distance between the 50-day and 200-day moving averages."""
+def idio_volatility(d):
+    """Low idiosyncratic volatility: stock risk not explained by the market (Ang et al. 2006)."""
+    r = _ret(d)
+    m = d["close"][config.BENCHMARK].pct_change(fill_method=None)
+    beta = r.rolling(252, min_periods=200).cov(m).div(m.rolling(252, min_periods=200).var(), axis=0)
+    resid = r - beta.mul(m, axis=0)
+    return -resid.rolling(63, min_periods=50).std()
+
+
+def lottery_max(d):
+    """Avoid 'lottery' stocks: low maximum daily return in the past month (Bali et al. 2011)."""
+    return -_ret(d).rolling(21, min_periods=15).max()
+
+
+def low_skew(d):
+    """Avoid positively skewed returns over 6 months (investors overpay for lottery-like payoffs)."""
+    return -_ret(d).rolling(126, min_periods=100).skew()
+
+
+# ---------- Trend and price level ----------
+
+def near_52w_high(d):
+    """Price close to its 52-week high (George & Hwang 2004)."""
+    px = _px(d)
+    return px / px.rolling(252, min_periods=200).max()
+
+
+def trend_50_200(d):
+    """50-day vs 200-day moving average."""
+    px = _px(d)
     return px.rolling(50).mean() / px.rolling(200).mean() - 1
+
+
+# ---------- Liquidity ----------
+
+def illiquidity(d):
+    """Amihud (2002) illiquidity: price impact per dollar traded. Less liquid stocks
+    have earned a premium (weak among large caps)."""
+    px = _px(d)
+    vol = d["volume"].reindex(columns=px.columns)
+    dollar = (px * vol).replace(0, np.nan)
+    return (_ret(d).abs() / dollar).rolling(63, min_periods=50).mean() * 1e9
 
 
 SIGNALS = {
     "momentum_12_1": momentum_12_1,
     "momentum_6_1": momentum_6_1,
+    "momentum_3_1": momentum_3_1,
+    "momentum_risk_adj": momentum_risk_adj,
+    "seasonality": seasonality,
     "reversal_1w": reversal_1w,
     "reversal_1m": reversal_1m,
     "low_volatility": low_volatility,
+    "low_beta": low_beta,
+    "idio_volatility": idio_volatility,
+    "lottery_max": lottery_max,
+    "low_skew": low_skew,
     "near_52w_high": near_52w_high,
     "trend_50_200": trend_50_200,
+    "illiquidity": illiquidity,
 }
 
 
-def compute_all(px):
+def compute_all(d, names=None):
     """Dict of signal name -> DataFrame of scores (dates x stocks)."""
-    return {name: f(px) for name, f in SIGNALS.items()}
+    names = names or list(SIGNALS)
+    return {n: SIGNALS[n](d) for n in names}
