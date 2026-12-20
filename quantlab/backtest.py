@@ -73,7 +73,16 @@ def target_weights(score, top_n, rebalance, buffer=None, sector=None, cap=None):
     return w.ffill().fillna(0.0)
 
 
-def run(d, score, top_n=None, rebalance=None, cost_bps=None, sector_cap=None, vol_target=None):
+def panic_weight(d, mix=None):
+    """Share of the portfolio to hold in the S&P 500, decided at each close from past prices:
+    `mix` when the S&P 500 is below its level PANIC_LOOKBACK days ago, else 0."""
+    mix = config.PANIC_MIX if mix is None else mix
+    spy = d["close"][config.BENCHMARK]
+    return ((spy / spy.shift(config.PANIC_LOOKBACK) - 1) < 0).astype(float) * mix
+
+
+def run(d, score, top_n=None, rebalance=None, cost_bps=None, sector_cap=None, vol_target=None,
+        panic_guard=False):
     """Returns (daily net returns, daily turnover).
 
     sector_cap: max share of names per sector (needs d["sector"]).
@@ -95,12 +104,17 @@ def run(d, score, top_n=None, rebalance=None, cost_bps=None, sector_cap=None, vo
         vol = raw.rolling(config.VOL_WINDOW, min_periods=20).std() * np.sqrt(252)
         scale = (vol_target / vol).clip(upper=1.0).fillna(1.0)
         w = w.mul(scale, axis=0)                     # decided at today's close from past returns
+    spy_w = panic_weight(d).reindex(w.index).fillna(0.0) if panic_guard else pd.Series(0.0, index=w.index)
+    w = w.mul(1 - spy_w, axis=0)                     # in a panic state, part of the book moves to SPY
     held = w.shift(1).fillna(0.0)                    # trade at close, earn from next day
-    gross = (held * rets).sum(axis=1)
+    held_spy = spy_w.shift(1).fillna(0.0)
+    spy_ret = px[config.BENCHMARK].pct_change(fill_method=None).fillna(0.0)
+    gross = (held * rets).sum(axis=1) + held_spy * spy_ret
     rf = d.get("rf")
     if rf is not None:                               # uninvested cash earns the 13-week T-bill rate
-        gross = gross + (1 - held.sum(axis=1)).clip(lower=0) * rf.reindex(gross.index).fillna(0.0)
-    turnover = w.diff().abs().sum(axis=1).fillna(0.0)
+        cash = (1 - held.sum(axis=1) - held_spy).clip(lower=0)
+        gross = gross + cash * rf.reindex(gross.index).fillna(0.0)
+    turnover = w.diff().abs().sum(axis=1).fillna(0.0) + spy_w.diff().abs().fillna(0.0)
     net = gross - turnover.shift(1).fillna(0.0) * cost_bps / 1e4
     start = held.sum(axis=1).gt(0).idxmax()          # first day with positions 
     return net.loc[start:], turnover.loc[start:]
