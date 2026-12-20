@@ -22,6 +22,8 @@ In-sample: before 2019-01-01   Out-of-sample: from 2019-01-01
   low_skew           in-sample IC t= -0.4  
   near_52w_high      in-sample IC t=  0.3  
   trend_50_200       in-sample IC t=  0.5  
+  trend_vol_scaled   in-sample IC t= -0.1  
+  low_volatility_3y  in-sample IC t= -0.1  
   illiquidity        in-sample IC t= -0.1  
 
 Top 20 stocks, rebalanced W-FRI, costs 10 bps
@@ -42,8 +44,10 @@ low_beta                       10.6%  12.0%   0.90  -16.8%        0.8x   0.000  
 idio_volatility                12.9%  12.7%   1.02  -14.5%        4.6x   0.007       0.8        56%     
 lottery_max                    11.0%  11.8%   0.94  -15.6%       26.0x   0.003       0.4        56%     
 low_skew                       12.3%  16.9%   0.77  -25.5%        4.7x  -0.002      -0.4        22%     
-near_52w_high                   6.2%  12.7%   0.53  -19.5%       46.9x   0.003       0.3        67%     
+near_52w_high                   6.9%  12.8%   0.59  -19.0%       47.0x   0.003       0.3        67%     
 trend_50_200                   13.3%  19.9%   0.73  -31.8%        5.0x   0.005       0.5        67%     
+trend_vol_scaled               11.4%  14.5%   0.82  -17.6%       15.0x  -0.001      -0.1        56%     
+low_volatility_3y              11.4%  10.5%   1.08  -10.9%        0.2x  -0.001      -0.1        43%     
 illiquidity                    14.8%  18.2%   0.85  -24.4%        0.6x  -0.001      -0.1        56%     
 S&P 500 (SPY)                  11.4%  14.9%   0.80  -19.3%                                              
 Equal weight, eligible stocks  12.8%  16.0%   0.83  -22.2%                                              
@@ -64,11 +68,13 @@ low_beta                        5.9%  16.3%   0.43  -32.5%        0.9x  -0.013  
 idio_volatility                12.5%  18.0%   0.74  -37.1%        5.7x   0.001       0.1                
 lottery_max                     6.8%  17.8%   0.46  -37.9%       30.0x  -0.007      -0.6                
 low_skew                       12.1%  24.6%   0.59  -53.2%        5.2x  -0.002      -0.3                
-near_52w_high                   1.4%  16.9%   0.17  -31.4%       46.8x  -0.005      -0.4                
+near_52w_high                   2.3%  16.8%   0.22  -29.5%       45.9x  -0.005      -0.4                
 trend_50_200                   17.0%  27.9%   0.70  -37.4%        5.3x   0.003       0.2                
+trend_vol_scaled                8.0%  18.8%   0.50  -29.3%       17.3x  -0.003      -0.3                
+low_volatility_3y               9.7%  17.1%   0.63  -35.9%        0.4x   0.006       0.4                
 illiquidity                    12.4%  32.5%   0.52  -52.7%        0.3x  -0.009      -1.1                
 S&P 500 (SPY)                  16.1%  19.4%   0.87  -33.7%                                              
 Equal weight, eligible stocks  15.0%  20.5%   0.79  -40.6%                                              
 
-Passed (0 of 15): none
+Passed (0 of 17): none
 Saved results/ (signals_report.csv, ic_by_year.csv, passed_signals.txt, equity_curves.png)

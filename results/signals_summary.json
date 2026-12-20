@@ -142,8 +142,8 @@
    "ic_t_out": -0.35,
    "years_pos": 0.67,
    "passed": false,
-   "sharpe_in": 0.53,
-   "sharpe_out": 0.17
+   "sharpe_in": 0.59,
+   "sharpe_out": 0.22
   },
   {
    "name": "trend_50_200",
@@ -155,6 +155,28 @@
    "passed": false,
    "sharpe_in": 0.73,
    "sharpe_out": 0.7
+  },
+  {
+   "name": "trend_vol_scaled",
+   "family": "Trend",
+   "doc": "Trend scaled by typical price moves (Lemperiere, Bouchaud et al. 2014, CFM): distance of the",
+   "ic_t_in": -0.06,
+   "ic_t_out": -0.28,
+   "years_pos": 0.56,
+   "passed": false,
+   "sharpe_in": 0.82,
+   "sharpe_out": 0.5
+  },
+  {
+   "name": "low_volatility_3y",
+   "family": "Risk",
+   "doc": "Low 3-year volatility of weekly returns (Blitz & van Vliet 2007, Robeco): a slower,",
+   "ic_t_in": -0.06,
+   "ic_t_out": 0.42,
+   "years_pos": 0.43,
+   "passed": false,
+   "sharpe_in": 1.08,
+   "sharpe_out": 0.63
   },
   {
    "name": "illiquidity",

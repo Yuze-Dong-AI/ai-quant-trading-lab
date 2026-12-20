@@ -3,31 +3,35 @@ Sectors: 404 of 513 stocks matched
 Cash earns the 13-week T-bill rate (latest 4.29%/yr)
 SEC EDGAR fundamentals unavailable (SEC ticker list not available (HTTP 403)); continuing with price signals only.
 513 tickers, 2010-01-04 to 2026-12-18
-Panel: 349,233 stock-weeks, 15 signals
+Panel: 349,233 stock-weeks, 17 signals
 
 Walk-forward from 2015-01-01 (retrained every January):
-  trained on  81,559 rows up to 2014-12-26 (15 signals), scored 2015
-  trained on 101,563 rows up to 2015-12-31 (15 signals), scored 2016
-  trained on 122,254 rows up to 2016-12-30 (15 signals), scored 2017
-  trained on 143,928 rows up to 2017-12-29 (15 signals), scored 2018
-  trained on 166,249 rows up to 2018-12-28 (15 signals), scored 2019
-  trained on 188,951 rows up to 2019-12-27 (15 signals), scored 2020
-  trained on 212,165 rows up to 2020-12-31 (15 signals), scored 2021
-  trained on 234,941 rows up to 2021-12-31 (15 signals), scored 2022
-  trained on 257,717 rows up to 2022-12-30 (15 signals), scored 2023
-  trained on 280,538 rows up to 2023-12-29 (15 signals), scored 2024
-  trained on 303,366 rows up to 2024-12-27 (15 signals), scored 2025
-  trained on 326,282 rows up to 2025-12-26 (15 signals), scored 2026
+  trained on  81,559 rows up to 2014-12-26 (17 signals), scored 2015
+  trained on 101,563 rows up to 2015-12-31 (17 signals), scored 2016
+  trained on 122,254 rows up to 2016-12-30 (17 signals), scored 2017
+  trained on 143,928 rows up to 2017-12-29 (17 signals), scored 2018
+  trained on 166,249 rows up to 2018-12-28 (17 signals), scored 2019
+  trained on 188,951 rows up to 2019-12-27 (17 signals), scored 2020
+  trained on 212,165 rows up to 2020-12-31 (17 signals), scored 2021
+  trained on 234,941 rows up to 2021-12-31 (17 signals), scored 2022
+  trained on 257,717 rows up to 2022-12-30 (17 signals), scored 2023
+  trained on 280,538 rows up to 2023-12-29 (17 signals), scored 2024
+  trained on 303,366 rows up to 2024-12-27 (17 signals), scored 2025
+  trained on 326,282 rows up to 2025-12-26 (17 signals), scored 2026
   Gradient boosting  weekly IC 0.017 (t=2.7), positive in 83% of years
 
 Risk controls, each tested alone on 2015-2018 only (kept if it lowers risk and costs at most 0.05 Sharpe):
-  Plain model              Sharpe 0.10  vol 16.0%  worst drop -27.4%
-  30 holdings              Sharpe 0.24  vol 15.5%  worst drop -22.8%  -> KEEP
-  Sector cap 25%           Sharpe 0.15  vol 15.8%  worst drop -27.1%  -> KEEP
-  Volatility target 15%    Sharpe 0.04  vol 14.5%  worst drop -27.2%  -> drop
-  Kept: 30 holdings, Sector cap 25%
+  Plain model              Sharpe 0.14  vol 16.1%  worst drop -23.3%
+  30 holdings              Sharpe 0.18  vol 15.4%  worst drop -19.9%  -> KEEP
+  Sector cap 25%           Sharpe 0.06  vol 15.8%  worst drop -25.8%  -> drop
+  Volatility target 15%    Sharpe 0.07  vol 14.5%  worst drop -23.7%  -> drop
+  (Momentum-crash guard: 0 panic days in 2015-2018)
+  Momentum-crash guard     Sharpe 0.14  vol 16.1%  worst drop -23.3%  -> drop
+  Kept: 30 holdings
 
-  Simple average     weekly IC 0.009 (t=0.9), positive in 50% of years
+  Simple average     weekly IC 0.008 (t=0.8), positive in 50% of years
+
+Honesty check (deflated Sharpe ratio, 13 versions counted): return over the S&P 500 has Sharpe 0.18/yr; luck alone could explain up to 0.56. Chance the edge is real: 10% (before counting versions: 74%).
 
 Top 20 stocks, rebalanced W-FRI, costs 10 bps. All numbers are out-of-sample.
 
@@ -35,9 +39,9 @@ WALK-FORWARD, ALL
 
                                 CAGR    Vol Sharpe   MaxDD Turnover/yr     IC IC t-stat Years IC>0
 strategy                                                                                          
-Gradient boosting              15.2%  24.6%   0.70  -40.8%       45.5x  0.017       2.7        83%
-Risk-controlled                13.9%  22.4%   0.70  -40.0%       51.6x                            
-Simple average                  9.3%  16.7%   0.62  -41.5%       16.5x  0.009       0.9        50%
+Gradient boosting              16.9%  24.9%   0.75  -40.5%       46.8x  0.017       2.7        83%
+Risk-controlled                14.3%  22.9%   0.70  -38.9%       52.0x                            
+Simple average                  8.4%  16.2%   0.58  -39.6%       11.0x  0.008       0.8        50%
 S&P 500 (SPY)                  13.0%  17.7%   0.78  -33.7%                                        
 Equal weight, eligible stocks  12.1%  18.5%   0.71  -40.6%                                        
 
@@ -45,9 +49,9 @@ Equal weight, eligible stocks  12.1%  18.5%   0.71  -40.6%
 
                                CAGR    Vol Sharpe   MaxDD Turnover/yr
 strategy                                                             
-Gradient boosting              0.3%  16.0%   0.10  -27.4%       45.6x
-Risk-controlled                3.0%  15.3%   0.27  -22.6%       50.3x
-Simple average                 8.5%  13.3%   0.68  -11.5%       15.5x
+Gradient boosting              1.0%  16.1%   0.14  -23.3%       47.7x
+Risk-controlled                1.6%  15.4%   0.18  -19.9%       51.3x
+Simple average                 7.1%  13.1%   0.59  -13.2%       10.1x
 S&P 500 (SPY)                  7.1%  13.6%   0.57  -19.3%            
 Equal weight, eligible stocks  6.5%  13.7%   0.53  -19.8%            
 
@@ -55,14 +59,14 @@ Equal weight, eligible stocks  6.5%  13.7%   0.53  -19.8%
 
                                 CAGR    Vol Sharpe   MaxDD Turnover/yr
 strategy                                                              
-Gradient boosting              23.5%  27.9%   0.89  -40.8%       45.5x
-Risk-controlled                19.9%  25.2%   0.85  -40.0%       52.2x
-Simple average                  9.7%  18.1%   0.60  -41.5%       17.0x
+Gradient boosting              25.8%  28.3%   0.95  -40.5%       46.4x
+Risk-controlled                21.2%  25.9%   0.87  -38.9%       52.3x
+Simple average                  9.0%  17.5%   0.58  -39.6%       11.5x
 S&P 500 (SPY)                  16.1%  19.4%   0.87  -33.7%            
 Equal weight, eligible stocks  15.0%  20.5%   0.79  -40.6%            
 
 Top 30 for the week after 2026-12-18 (research only, not advice):
-NVDA, AMAT, COTY, GILD, BBY, MPC, ORCL, EBAY, HAS, LRCX, AMD, EQIX, MRK, HOG, GLW, SWK, NKTR, SJM, IPGP, ETN, CSX, NWL, XOM, FDX, BEN, LYB, ADM, HST, JEC, CVX
+NVDA, GILD, AMAT, HAS, EBAY, BBY, MRK, SWK, HST, SJM, CSX, MAR, MPC, ETN, XOM, GLW, NWL, LYB, FDX, CVX, COTY, JEC, HOG, BEN, AMG, BDX, UAL, LRCX, CNC, CAH
 Paper portfolio for 2026-12-18 already recorded; not changed.
 Paper trading: no completed trading days yet. Results appear after the next week.
 Saved results/dashboard.json (72 KB) for the website
