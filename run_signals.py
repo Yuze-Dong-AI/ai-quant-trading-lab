@@ -17,6 +17,7 @@ Output (in results/):
     equity_curves.png    each signal on its own vs the S&P 500
 """
 import argparse
+import json
 import os
 
 import matplotlib
@@ -43,7 +44,7 @@ def main():
           + ("  [SYNTHETIC DEMO DATA]" if args.demo else ""))
     print(f"In-sample: before {split.date()}   Out-of-sample: from {split.date()}\n")
 
-    rows, curves, yearly, passed = {}, {}, {}, []
+    rows, curves, yearly, passed, summary = {}, {}, {}, [], []
     for name, score in signals.compute_all(d).items():
         net, turn = backtest.run(d, score)
         ic = backtest.ic_series(d, score)
@@ -63,6 +64,14 @@ def main():
                 row.update({"IC": m_out, "IC t-stat": t_out})
             rows[(name, label)] = row
         curves[name] = net
+        r_in = metrics.summarize(net[net.index < split])
+        r_out = metrics.summarize(net[net.index >= split])
+        summary.append({"name": name, "family": signals.FAMILY.get(name, "Other"),
+                        "doc": (signals.SIGNALS[name].__doc__ or "").strip().split("\n")[0],
+                        "ic_t_in": round(float(t_in), 2), "ic_t_out": round(float(t_out), 2),
+                        "years_pos": round(float(pos_in), 2), "passed": bool(ok),
+                        "sharpe_in": round(float(r_in.get("Sharpe", 0)), 2),
+                        "sharpe_out": round(float(r_out.get("Sharpe", 0)), 2)})
         print(f"  {name:<18} in-sample IC t={t_in:5.1f}  {'PASS' if ok else ''}")
 
     start = min(c.index[0] for c in curves.values())
@@ -91,6 +100,8 @@ def main():
     pd.DataFrame(yearly).round(4).to_csv("results/ic_by_year.csv")
     with open("results/passed_signals.txt", "w") as f:
         f.write("\n".join(passed) + "\n")
+    with open("results/signals_summary.json", "w") as f:
+        json.dump({"min_t": config.MIN_T, "split": config.SPLIT, "signals": summary}, f, indent=1)
 
     fig, ax = plt.subplots(figsize=(12, 6.5))
     for name, r in curves.items():
