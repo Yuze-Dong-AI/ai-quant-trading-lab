@@ -121,6 +121,12 @@ def load(refresh=False):
     else:
         member = pd.DataFrame(True, index=close.index, columns=stocks)
     d = {"close": close, "price": price, "volume": volume, "member": member}
+    try:
+        from . import universe as _u
+        d["sector"] = _u.sectors(RENAMES)
+        print(f"Sectors: {sum(t in d['sector'] for t in stocks)} of {len(stocks)} stocks matched")
+    except Exception as e:  # sector cap is optional
+        print(f"Sector data unavailable ({e}); sector cap is skipped.")
     if config.USE_FUNDAMENTALS:
         try:
             from . import fundamentals
@@ -175,4 +181,5 @@ def demo(n_stocks=60, years=12, seed=7):
             "equity": assets * rng.uniform(0.2, 0.6, n_stocks),
             "net_income": assets * pd.DataFrame(rng.normal(0.05, 0.03, (n, n_stocks)), index=idx, columns=stocks).rolling(250, min_periods=1).mean(),
             "asset_growth": assets / assets.shift(252) - 1}
-    return {"close": close, "price": price, "volume": volume, "member": member, "fund": fund}
+    sector = {t: ["Tech", "Health", "Finance", "Energy", "Consumer", "Industrial"][i % 6] for i, t in enumerate(stocks)}
+    return {"close": close, "price": price, "volume": volume, "member": member, "fund": fund, "sector": sector}
