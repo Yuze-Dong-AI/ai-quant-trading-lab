@@ -2,6 +2,7 @@ Downloading 711 tickers from Yahoo Finance (free, one time)...
 Retrying 218 tickers (attempt 1)...
 Retrying 218 tickers (attempt 2)...
 No Yahoo data for 218 of 711 tickers (delisted companies Yahoo no longer carries). Some survivorship bias remains from these.
+SEC EDGAR fundamentals unavailable (SEC ticker list not available (HTTP 403)); continuing with price signals only.
 513 tickers (about 418 eligible per day), 2010-01-04 to 2026-12-18
 In-sample: before 2019-01-01   Out-of-sample: from 2019-01-01
 
@@ -27,21 +28,21 @@ IN-SAMPLE
 
                                 CAGR    Vol Sharpe   MaxDD Turnover/yr      IC IC t-stat Years IC>0 Pass
 strategy                                                                                                
-momentum_12_1                   9.2%  20.2%   0.53  -32.0%       16.0x   0.010       1.0        88%     
-momentum_6_1                   12.9%  19.3%   0.72  -27.0%       24.1x   0.009       0.9        67%     
-momentum_3_1                    8.6%  20.1%   0.51  -27.5%       37.8x   0.004       0.5        56%     
-momentum_risk_adj               9.7%  17.3%   0.62  -26.3%       19.8x   0.010       1.0        88%     
-seasonality                     5.9%  17.1%   0.42  -27.5%       21.4x  -0.011      -1.6        17%     
-reversal_1w                     4.6%  22.3%   0.31  -35.3%       93.3x   0.010       1.4        78%     
-reversal_1m                     6.0%  22.9%   0.37  -37.3%       47.4x   0.012       1.5        89%     
-low_volatility                 11.8%  11.0%   1.07  -10.0%       15.8x   0.006       0.5        56%     
-low_beta                       10.4%  12.2%   0.87  -19.8%        4.7x   0.000       0.0        44%     
-idio_volatility                12.1%  12.7%   0.96  -14.7%       17.0x   0.007       0.8        56%     
-lottery_max                     8.5%  12.3%   0.72  -19.2%       45.4x   0.003       0.4        56%     
-low_skew                       12.8%  16.8%   0.80  -27.1%        9.3x  -0.002      -0.4        22%     
-near_52w_high                   2.2%  13.1%   0.23  -20.6%       73.0x   0.003       0.3        67%     
-trend_50_200                   12.7%  19.6%   0.71  -29.7%        8.2x   0.005       0.5        67%     
-illiquidity                    14.3%  19.1%   0.79  -25.8%        5.0x  -0.001      -0.1        56%     
+momentum_12_1                   9.3%  20.2%   0.54  -32.4%        4.2x   0.010       1.0        88%     
+momentum_6_1                   14.6%  19.6%   0.79  -28.0%        8.9x   0.009       0.9        67%     
+momentum_3_1                   13.0%  20.0%   0.71  -27.0%       19.8x   0.004       0.5        56%     
+momentum_risk_adj              10.8%  17.2%   0.68  -27.2%        5.7x   0.010       1.0        88%     
+seasonality                     5.7%  17.4%   0.41  -28.0%       19.1x  -0.011      -1.6        17%     
+reversal_1w                     6.2%  22.4%   0.38  -33.7%       81.7x   0.010       1.4        78%     
+reversal_1m                     8.1%  22.9%   0.45  -37.7%       30.4x   0.012       1.5        89%     
+low_volatility                 12.9%  10.9%   1.17  -10.6%        4.3x   0.006       0.5        56%     
+low_beta                       10.6%  12.0%   0.90  -16.8%        0.8x   0.000       0.0        44%     
+idio_volatility                12.9%  12.7%   1.02  -14.5%        4.6x   0.007       0.8        56%     
+lottery_max                    11.0%  11.8%   0.94  -15.6%       26.0x   0.003       0.4        56%     
+low_skew                       12.1%  16.9%   0.76  -25.5%        4.7x  -0.002      -0.4        22%     
+near_52w_high                   6.8%  12.8%   0.58  -19.0%       47.0x   0.003       0.3        67%     
+trend_50_200                   13.3%  19.9%   0.73  -31.8%        5.0x   0.005       0.5        67%     
+illiquidity                    14.8%  18.2%   0.85  -24.4%        0.6x  -0.001      -0.1        56%     
 S&P 500 (SPY)                  11.4%  14.9%   0.80  -19.3%                                              
 Equal weight, eligible stocks  12.8%  16.0%   0.83  -22.2%                                              
 
@@ -49,21 +50,21 @@ OUT-OF-SAMPLE
 
                                 CAGR    Vol Sharpe   MaxDD Turnover/yr      IC IC t-stat Years IC>0 Pass
 strategy                                                                                                
-momentum_12_1                  17.7%  29.4%   0.70  -39.2%       17.0x   0.015       1.3                
-momentum_6_1                   15.8%  27.4%   0.67  -41.1%       24.5x   0.001       0.1                
-momentum_3_1                   14.0%  27.2%   0.62  -40.1%       37.5x  -0.006      -0.6                
-momentum_risk_adj              14.4%  24.0%   0.68  -39.1%       19.8x   0.018       1.5                
-seasonality                     9.1%  26.4%   0.46  -49.4%       22.1x  -0.006      -0.9                
-reversal_1w                    15.3%  34.9%   0.58  -69.9%       94.5x   0.017       1.7                
-reversal_1m                    21.7%  36.6%   0.72  -67.5%       50.9x   0.009       1.0                
-low_volatility                 11.2%  14.6%   0.80  -27.0%       16.1x  -0.006      -0.5                
-low_beta                        7.7%  16.1%   0.54  -28.7%        5.4x  -0.013      -0.8                
-idio_volatility                11.6%  18.0%   0.70  -36.9%       17.4x   0.001       0.1                
-lottery_max                     3.9%  18.2%   0.30  -37.6%       49.0x  -0.007      -0.6                
-low_skew                       10.8%  24.8%   0.54  -53.8%       10.0x  -0.002      -0.3                
-near_52w_high                   0.8%  17.2%   0.13  -33.0%       71.1x  -0.005      -0.4                
-trend_50_200                   17.5%  27.3%   0.73  -34.1%        8.6x   0.003       0.2                
-illiquidity                    17.2%  34.7%   0.63  -52.8%        3.6x  -0.009      -1.1                
+momentum_12_1                  16.7%  29.5%   0.67  -40.2%        4.9x   0.015       1.3                
+momentum_6_1                   12.7%  27.8%   0.57  -41.2%        9.4x   0.001       0.1                
+momentum_3_1                   13.8%  27.3%   0.61  -43.0%       20.1x  -0.006      -0.6                
+momentum_risk_adj              15.8%  24.2%   0.73  -37.1%        5.4x   0.018       1.5                
+seasonality                     8.6%  26.7%   0.44  -49.0%       20.2x  -0.006      -0.9                
+reversal_1w                    15.4%  35.1%   0.59  -68.8%       84.4x   0.017       1.7                
+reversal_1m                    19.9%  35.6%   0.69  -67.9%       33.2x   0.009       1.0                
+low_volatility                 11.2%  14.9%   0.79  -29.1%        4.4x  -0.006      -0.5                
+low_beta                        5.9%  16.3%   0.43  -32.5%        0.9x  -0.013      -0.8                
+idio_volatility                12.5%  18.0%   0.74  -37.1%        5.7x   0.001       0.1                
+lottery_max                     6.8%  17.8%   0.46  -37.9%       30.0x  -0.007      -0.6                
+low_skew                       12.1%  24.6%   0.59  -53.2%        5.2x  -0.002      -0.3                
+near_52w_high                   2.3%  16.8%   0.22  -29.5%       45.9x  -0.005      -0.4                
+trend_50_200                   17.0%  27.9%   0.70  -37.4%        5.3x   0.003       0.2                
+illiquidity                    12.4%  32.5%   0.52  -52.7%        0.3x  -0.009      -1.1                
 S&P 500 (SPY)                  16.1%  19.4%   0.87  -33.7%                                              
 Equal weight, eligible stocks  15.0%  20.5%   0.79  -40.6%                                              
 
