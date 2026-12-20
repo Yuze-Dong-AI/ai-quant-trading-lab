@@ -13,12 +13,54 @@ import pandas as pd
 from . import config
 
 
-def _download(tickers, start):
+# Tickers that changed symbol but are the same company (same price history on Yahoo).
+# Old symbol -> current Yahoo symbol. Prices are downloaded under the new symbol and
+# copied to the old one, so point-in-time membership still matches.
+RENAMES = {
+    "ANTM": "ELV", "WLTW": "WTW", "JEC": "J", "FBHS": "FBIN", "RE": "EG", "CTL": "LUMN",
+    "COG": "CTRA", "HRS": "LHX", "TMK": "GL", "ABC": "COR", "PKI": "RVTY", "DISCA": "WBD",
+    "SYMC": "GEN", "NLOK": "GEN", "BHGE": "BKR", "ARNC": "HWM", "DWDP": "DD", "ADS": "BFH",
+    "GPS": "GAP", "FLT": "CPAY", "FB": "META", "UTX": "RTX", "HCP": "DOC", "PEAK": "DOC",
+}
+
+
+def _bulk(tickers, start):
     import yfinance as yf  # free, no API key
-    raw = yf.download(tickers, start=start, auto_adjust=True, progress=True,
+    raw = yf.download(tickers, start=start, auto_adjust=True, progress=False,
                       group_by="column", threads=True)
-    close = raw["Close"].dropna(how="all").sort_index()
-    volume = raw["Volume"].reindex(close.index)
+    if raw.empty:
+        return pd.DataFrame(), pd.DataFrame()
+    close, volume = raw["Close"], raw["Volume"]
+    if isinstance(close, pd.Series):          # a single ticker comes back as a Series
+        close, volume = close.to_frame(tickers[0]), volume.to_frame(tickers[0])
+    return close, volume
+
+
+def _download(tickers, start):
+    """Download in one go, then retry anything that failed in small batches
+    (Yahoo sometimes rate-limits large requests)."""
+    import time
+    yahoo = {t: RENAMES.get(t, t) for t in tickers}
+    symbols = sorted(set(yahoo.values()))
+    close, volume = _bulk(symbols, start)
+    for attempt in range(2):
+        missing = [t for t in symbols if t not in close.columns or close[t].isna().all()]
+        if not missing:
+            break
+        print(f"Retrying {len(missing)} tickers (attempt {attempt + 1})...")
+        time.sleep(10)
+        for i in range(0, len(missing), 40):
+            c, v = _bulk(missing[i:i + 40], start)
+            for t in c.columns:
+                if c[t].notna().any():
+                    close[t], volume[t] = c[t], v[t]
+            time.sleep(2)
+    close = close.dropna(how="all").sort_index()
+    volume = volume.reindex(close.index)
+    # copy renamed symbols back to the names used in the membership history
+    for old, new in yahoo.items():
+        if old != new and new in close.columns:
+            close[old], volume[old] = close[new], volume[new]
     return close, volume
 
 
@@ -49,8 +91,10 @@ def load(refresh=False):
     stocks = [c for c in close.columns if c != config.BENCHMARK]
     missing = sorted(set(tickers) - set(close.columns))
     if missing:
-        print(f"No Yahoo data for {len(missing)} tickers (mostly delisted or renamed). "
-              "Some survivorship bias remains from these.")
+        print(f"No Yahoo data for {len(missing)} of {len(tickers)} tickers (delisted companies "
+              "Yahoo no longer carries). Some survivorship bias remains from these.")
+        with open(os.path.join(config.CACHE_DIR, "missing_tickers.txt"), "w") as f:
+            f.write("\n".join(missing) + "\n")
 
     if mode == "sp500_history":
         member = universe.membership_mask(close.index, stocks)
