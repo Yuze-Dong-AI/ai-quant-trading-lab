@@ -123,6 +123,20 @@ def trend_50_200(d):
     return px.rolling(50).mean() / px.rolling(200).mean() - 1
 
 
+def trend_vol_scaled(d):
+    """Trend scaled by typical price moves (Lemperiere, Bouchaud et al. 2014, CFM): distance of the
+    price from its 5-month exponential average, divided by the average absolute daily move."""
+    px = _px(d)
+    n = 105
+    return (px - px.ewm(span=n, min_periods=n).mean()) / px.diff().abs().ewm(span=n, min_periods=n).mean()
+
+
+def low_volatility_3y(d):
+    """Low 3-year volatility of weekly returns (Blitz & van Vliet 2007, Robeco): a slower,
+    lower-turnover version of the low-volatility effect."""
+    return -_px(d).pct_change(5, fill_method=None).rolling(756, min_periods=504).std()
+
+
 # ---------- Liquidity ----------
 
 def illiquidity(d):
@@ -191,6 +205,8 @@ SIGNALS = {
     "low_skew": low_skew,
     "near_52w_high": near_52w_high,
     "trend_50_200": trend_50_200,
+    "trend_vol_scaled": trend_vol_scaled,
+    "low_volatility_3y": low_volatility_3y,
     "illiquidity": illiquidity,
     "earnings_yield": earnings_yield,
     "book_to_market": book_to_market,
@@ -205,7 +221,8 @@ FAMILY = {
     "reversal_1w": "Reversal", "reversal_1m": "Reversal",
     "low_volatility": "Risk", "low_beta": "Risk", "idio_volatility": "Risk",
     "lottery_max": "Risk", "low_skew": "Risk",
-    "near_52w_high": "Trend", "trend_50_200": "Trend", "illiquidity": "Liquidity",
+    "near_52w_high": "Trend", "trend_50_200": "Trend", "trend_vol_scaled": "Trend",
+    "low_volatility_3y": "Risk", "illiquidity": "Liquidity",
     "earnings_yield": "Value", "book_to_market": "Value",
     "profitability": "Quality", "low_asset_growth": "Investment",
 }
