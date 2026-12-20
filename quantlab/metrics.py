@@ -22,9 +22,9 @@ def summarize(r, turnover=None):
 def table(rows):
     df = pd.DataFrame(rows).T
     fmt = {"CAGR": "{:.1%}", "Vol": "{:.1%}", "MaxDD": "{:.1%}",
-           "Sharpe": "{:.2f}", "Turnover/yr": "{:.1f}x", "IC": "{:.3f}", "IC t-stat": "{:.1f}"}
+           "Sharpe": "{:.2f}", "Turnover/yr": "{:.1f}x", "IC": "{:.3f}", "IC t-stat": "{:.1f}", "Years IC>0": "{:.0%}"}
     show = df.copy().astype(object)
     for c in show.columns:
         if c in fmt:
-            show[c] = df[c].map(lambda v, f=fmt[c]: "" if pd.isna(v) else f.format(v))
-    return show
+            show[c] = pd.to_numeric(df[c], errors="coerce").map(lambda v, f=fmt[c]: "" if pd.isna(v) else f.format(v))
+    return show.fillna("")
