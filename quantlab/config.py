@@ -24,6 +24,9 @@ CACHE_DIR = "data_cache"   # downloaded data is saved here
 # The out-of-sample period is reported but never used to choose anything.
 SPLIT = "2019-01-01"
 
+# The combiner is scored walk-forward from this date (it needs a few years of history to learn from).
+COMBINER_START = "2015-01-01"
+
 # A signal passes if, in-sample, its IC t-stat >= MIN_T and its IC is
 # positive in at least MIN_POSITIVE_YEARS of the years.
 MIN_T = 2.0
