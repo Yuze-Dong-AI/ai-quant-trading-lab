@@ -76,19 +76,22 @@ many small, unreliable edges can add up when they are combined carefully.
 
 ## Risk controls
 
-The lab stays long-only with no leverage, and runs a risk-controlled version next to the plain model:
+The lab stays long-only with no leverage. Three risk controls are tested, each on its own:
 
 - **30 holdings** instead of 20, so no single stock matters much.
 - **Sector cap:** no GICS sector above 25% of the names (free sector list from Wikipedia).
 - **Volatility target:** when the portfolio's last 3 months of volatility run above 15% a year, exposure is cut
-  and the rest sits in cash. It only ever scales down, never up, and uses past returns only.
+  and the rest sits in cash, earning the 13-week Treasury bill rate (Yahoo `^IRX`). It only scales down, never up.
 
-The paper portfolio follows the risk-controlled rules.
+Which controls to keep is decided on 2015-2018 only, by a rule fixed in advance: a control stays if it lowers
+volatility or the worst drop and costs at most 0.05 Sharpe versus the plain model. The kept controls form the
+**risk-controlled** model; its results from 2019 on were never used to choose. The test is printed in
+`results/combiner_log.txt`, and the paper portfolio follows the risk-controlled rules.
 
 ## Paper trading (`quantlab/paper.py`)
 
 A backtest can always be tuned after the fact; a forward test can't. Every Friday the latest model picks next week's
-30 stocks (risk-controlled rules) and the portfolio is committed to [`paper/portfolio_history.csv`](paper/portfolio_history.csv) **before**
+stocks (risk-controlled rules) and the portfolio is committed to [`paper/portfolio_history.csv`](paper/portfolio_history.csv) **before**
 the week begins, with git's timestamp as proof. Later runs value those portfolios with real prices (0.10% costs) and
 compare them with the S&P 500: [`paper/summary.md`](paper/summary.md), [`paper/equity.png`](paper/equity.png).
 No broker account or API keys are needed.
