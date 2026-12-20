@@ -6,7 +6,8 @@ Rules:
     from published research, never flipped after looking at results.
   * Signals are compared across stocks on each day, so only the ranking matters.
 
-`d` is the dict from quantlab.data: d["close"], d["volume"] (benchmark included).
+`d` is the dict from quantlab.data: d["close"], d["price"], d["volume"] (benchmark
+included) and d["fund"] (SEC EDGAR fundamentals, optional).
 """
 import numpy as np
 import pandas as pd
@@ -133,6 +134,48 @@ def illiquidity(d):
     return (_ret(d).abs() / dollar).rolling(63, min_periods=50).mean() * 1e9
 
 
+# ---------- Fundamentals (free SEC EDGAR data, public 90 days after each period) ----------
+
+def _fund(d, key):
+    f = d.get("fund") or {}
+    x = f.get(key)
+    if x is None:
+        return None
+    return x.reindex(index=d["close"].index, columns=_px(d).columns)
+
+
+def _market_cap(d):
+    shares = _fund(d, "shares")
+    if shares is None or "price" not in d:
+        return None
+    cap = d["price"].reindex(columns=shares.columns) * shares
+    return cap.where(cap > 0)
+
+
+def earnings_yield(d):
+    """Value: last full-year net income divided by market value (Basu 1977)."""
+    ni, cap = _fund(d, "net_income"), _market_cap(d)
+    return None if ni is None or cap is None else ni / cap
+
+
+def book_to_market(d):
+    """Value: shareholders' equity divided by market value (Fama & French 1992)."""
+    eq, cap = _fund(d, "equity"), _market_cap(d)
+    return None if eq is None or cap is None else (eq / cap).where(eq > 0)
+
+
+def profitability(d):
+    """Quality: net income over total assets (return on assets; Novy-Marx 2013 uses gross profit)."""
+    ni, a = _fund(d, "net_income"), _fund(d, "assets")
+    return None if ni is None or a is None else ni / a.where(a > 0)
+
+
+def low_asset_growth(d):
+    """Investment: firms that grow their assets slowly have earned more (Cooper et al. 2008)."""
+    g = _fund(d, "asset_growth")
+    return None if g is None else -g
+
+
 SIGNALS = {
     "momentum_12_1": momentum_12_1,
     "momentum_6_1": momentum_6_1,
@@ -149,10 +192,16 @@ SIGNALS = {
     "near_52w_high": near_52w_high,
     "trend_50_200": trend_50_200,
     "illiquidity": illiquidity,
+    "earnings_yield": earnings_yield,
+    "book_to_market": book_to_market,
+    "profitability": profitability,
+    "low_asset_growth": low_asset_growth,
 }
 
 
 def compute_all(d, names=None):
     """Dict of signal name -> DataFrame of scores (dates x stocks)."""
     names = names or list(SIGNALS)
-    return {n: SIGNALS[n](d) for n in names}
+    out = {n: SIGNALS[n](d) for n in names}
+    # skip signals with no data (e.g. fundamentals when SEC EDGAR is unreachable)
+    return {n: s for n, s in out.items() if s is not None and s.notna().to_numpy().any()}
