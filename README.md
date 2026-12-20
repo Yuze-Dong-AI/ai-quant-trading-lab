@@ -12,7 +12,7 @@ Project page: [yuzedong.com/projects/ai-quant-trading-lab](https://www.yuzedong.
 |---|---|---|
 | 1. Data | Free daily prices and volume from Yahoo Finance, point-in-time S&P 500 membership | Done |
 | 2. Signals | 15 classic quant signals, each tested on its own with pass/fail rules | Done |
-| 3. Combiner | Gradient boosting model that blends passing signals, AI forecasts (Chronos-2 / TimesFM) and news sentiment (FinBERT) | Next |
+| 3. Combiner | Gradient boosting that blends all signals, retrained every year walk-forward; AI forecasts and news sentiment are added next | Done (price signals) |
 | 4. Backtest | Weekly rebalance, trading costs, in-sample vs out-of-sample, benchmark vs SPY | Done |
 | 5. Paper trading | Daily runs in a free simulated brokerage account | Planned |
 
@@ -46,18 +46,35 @@ Signals are judged on the in-sample period (before 2019) only:
 - **Positive IC in at least 60% of years**, so one lucky year can't carry it.
 
 Out-of-sample results (2019 onward) are reported next to them but never used to choose. Passing signals are written to
-`results/passed_signals.txt` for the combiner.
+`results/passed_signals.txt`.
 
 **Backtest rules** (`quantlab/backtest.py`): every Friday close, hold the top 20 eligible stocks in equal weight;
 positions earn returns from the next trading day; every change in weights costs 0.10%.
+
+## Combining weak signals (`quantlab/combiner.py`)
+
+In large US stocks, no single classic signal is strong enough to pass on its own. That is the Simons idea:
+many small, unreliable edges can add up when they are combined carefully.
+
+- **Features:** each week, every eligible stock's percentile rank on each of the 15 signals.
+- **Target:** the stock's percentile rank on next week's return.
+- **Models:** a simple average of the ranks (no fitting) and gradient boosting (scikit-learn, fixed settings, not tuned).
+- **Walk-forward:** every January the model is retrained only on weeks whose outcome was already known, then scores
+  that year. Every result from 2015 on is out-of-sample.
+- **Same backtest rules:** top 20 eligible stocks each Friday, equal weight, 0.10% cost per trade, compared with SPY.
 
 ## Latest results
 
 The full pipeline runs in the cloud on GitHub Actions every Friday after the US close (free for public repos),
 and commits its output to [`results/`](results/):
 
-- [`run_log.txt`](results/run_log.txt): the printed report, including which signals passed
-- [`signals_report.csv`](results/signals_report.csv), [`ic_by_year.csv`](results/ic_by_year.csv), [`passed_signals.txt`](results/passed_signals.txt)
+**Combined signals, walk-forward out-of-sample**: [`combiner_log.txt`](results/combiner_log.txt),
+[`combiner_report.csv`](results/combiner_report.csv), [`latest_picks.csv`](results/latest_picks.csv)
+
+![Combined signals vs the S&P 500](results/combiner_equity.png)
+
+**Each signal on its own**: [`run_log.txt`](results/run_log.txt), [`signals_report.csv`](results/signals_report.csv),
+[`ic_by_year.csv`](results/ic_by_year.csv), [`passed_signals.txt`](results/passed_signals.txt)
 
 ![Each signal on its own vs the S&P 500](results/equity_curves.png)
 
@@ -71,6 +88,7 @@ Requires Python 3.10+. Everything is free: no API keys, no paid data.
 pip install -r requirements.txt
 python run_signals.py --demo   # synthetic data, runs offline, checks the code works
 python run_signals.py          # real data, 2010 to today
+python run_combiner.py         # combine all signals, walk-forward
 ```
 
 The first real run downloads about 15 years of data for every stock that was in the S&P 500 (a few minutes, one time).
@@ -80,6 +98,7 @@ Results are saved to `results/`:
 - `ic_by_year.csv`: yearly IC per signal, to check stability
 - `passed_signals.txt`: signals that passed
 - `equity_curves.png`: each signal on its own vs the S&P 500
+- `combiner_report.csv`, `combiner_equity.png`, `latest_picks.csv`: the combined model
 
 Settings (universe mode, dates, pass rules, number of holdings, rebalance frequency, costs) live in `quantlab/config.py`.
 
@@ -92,8 +111,7 @@ Settings (universe mode, dates, pass rules, number of holdings, rebalance freque
 
 ## Known limitations
 
-- Delisted stocks without Yahoo data are missing, so a little survivorship bias remains.
-- Ticker renames can break membership matching for a few stocks.
+- Delisted stocks without Yahoo data are missing, so a little survivorship bias remains. Renamed tickers are mapped in `quantlab/data.py`.
 - Price and volume signals only so far; fundamentals (value, quality) come from free SEC EDGAR data in a later step.
 - Long-only, equal weight, no leverage.
 
@@ -101,9 +119,9 @@ Settings (universe mode, dates, pass rules, number of holdings, rebalance freque
 
 1. ~~Backtesting engine~~
 2. ~~Classic signals and point-in-time universe~~
-3. Fundamental signals from SEC EDGAR (value, quality, earnings surprise)
-4. AI signals: Chronos-2 / TimesFM forecasts and FinBERT news sentiment as features
-5. Combiner: walk-forward gradient boosting over all signals
+3. ~~Combiner: walk-forward gradient boosting over all signals~~
+4. Fundamental signals from SEC EDGAR (value, quality, earnings surprise)
+5. AI signals: Chronos-2 / TimesFM forecasts and FinBERT news sentiment as features
 6. Paper trading and published results
 
-Built with Python, pandas and Claude.
+Built with Python, pandas, scikit-learn and Claude.
