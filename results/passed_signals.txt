@@ -1,2 +1,0 @@
-# Signals that passed alone (in-sample IC t >= 2.0, positive in >= 60% of years)
-none
