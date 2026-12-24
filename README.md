@@ -13,9 +13,9 @@ Project page: [yuzedong.com/projects/ai-quant-trading-lab](https://www.yuzedong.
 | 1. Data | Free daily prices and volume from Yahoo Finance, point-in-time S&P 500 membership, SEC EDGAR fundamentals | Done |
 | 2. Signals | 21 classic quant signals (price, value, quality, investment), each tested on its own with pass/fail rules | Done |
 | 3. Combiner | Gradient boosting that blends all signals, retrained every year walk-forward | Done |
-| 4. Backtest | Weekly rebalance with a holding buffer, trading costs, risk controls, in-sample vs out-of-sample, benchmark vs SPY | Done |
-| 5. Honesty check | Deflated Sharpe ratio: how likely the edge over SPY is real after counting every version tried | Done |
-| 6. Paper trading | Forward test: each week's portfolio is committed before the week starts and tracked vs SPY | Running |
+| 4. Backtest | Weekly rebalance with a holding buffer, trading costs, risk controls, in-sample vs out-of-sample, benchmark vs FXAIX (S&P 500) | Done |
+| 5. Honesty check | Deflated Sharpe ratio: how likely the edge over the S&P 500 is real after counting every version tried | Done |
+| 6. Paper trading | Forward test: each week's portfolio is committed before the week starts and tracked vs FXAIX (S&P 500) | Running |
 
 ## Universe without (most) survivorship bias
 
@@ -79,7 +79,7 @@ many small, unreliable edges can add up when they are combined carefully.
 - **Models:** a simple average of the ranks (no fitting) and gradient boosting (scikit-learn, fixed settings, not tuned).
 - **Walk-forward:** every January the model is retrained only on weeks whose outcome was already known, then scores
   that year. Every result from 2015 on is out-of-sample.
-- **Same backtest rules:** top 20 eligible stocks each Friday with the holding buffer, 0.10% cost per trade, compared with SPY.
+- **Same backtest rules:** top 20 eligible stocks each Friday with the holding buffer, 0.10% cost per trade, compared with FXAIX (Fidelity 500 Index Fund, dividends reinvested). SPY is still used inside the model, because FXAIX prices only start in May 2011.
 
 ## Risk controls
 
