@@ -15,7 +15,10 @@ from . import config
 
 FILES = ["S&P 500 Historical Components & Changes.csv",
          "S&P 500 Historical Components & Changes (Updated).csv"]
-BRANCHES = ["master", "main"]
+# The source renamed its files on 2026-12-24. Pinned to the last commit with the file used so far, so
+# results stay comparable. NOTE: that file ends in January 2019; the source's current
+# "S&P 500 Historical Components.csv" is up to date, and switching to it changes the model's results.
+BRANCHES = ["e1f433878bc21dd5ab9850e7c215d06b3bd45f15"]
 
 
 def _download():
