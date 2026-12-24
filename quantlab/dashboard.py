@@ -8,6 +8,8 @@ import pandas as pd
 
 from . import config, metrics
 
+BENCH_KEY = "S&P 500 (SPY)"   # fixed id the website looks up; the fund actually used is in "benchmark"
+
 
 def _curve(r):
     """Daily returns -> weekly growth of $1, as [date, value] pairs."""
@@ -28,7 +30,10 @@ def write(curves, picks, last, ic_stats, start, split, close, risk=None, path="r
                "early": (pd.Timestamp(start), pd.Timestamp(split)),
                "recent": (pd.Timestamp(split), None)}
     strategies = []
+    benchmark = None
     for name, r in curves.items():
+        if name.startswith("S&P 500 ("):
+            benchmark, name = name, BENCH_KEY
         r = r.dropna()
         per = {}
         for key, (lo, hi) in periods.items():
@@ -64,6 +69,7 @@ def write(curves, picks, last, ic_stats, start, split, close, risk=None, path="r
                  "vol_target": risk["settings"].get("vol_target"),
                  "max_sharpe_loss": config.CONTROL_MAX_SHARPE_LOSS,
                  "honesty": risk.get("honesty")},
+        "benchmark": benchmark,
         "strategies": strategies,
         "combined_ic": ic_stats,
         "signals": sig.get("signals", []), "min_t": sig.get("min_t", config.MIN_T),

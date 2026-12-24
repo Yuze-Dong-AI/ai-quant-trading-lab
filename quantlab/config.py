@@ -16,7 +16,8 @@ FIXED_UNIVERSE = [
     "CAT", "GS", "MS", "BA", "GE", "MMM", "LMT", "DE", "BLK", "AXP",
     "T", "MDT", "BMY", "GILD", "CVS", "MO", "PM", "SPGI", "ISRG", "BKNG",
 ]
-BENCHMARK = "SPY"          # S&P 500 ETF
+BENCHMARK = "SPY"          # S&P 500 ETF, used inside the model (beta signals, crash guard)
+REPORT_BENCHMARK = "FXAIX" # what results are compared with: Fidelity 500 Index Fund (data from May 2011)
 START = "2010-01-01"
 CACHE_DIR = "data_cache"   # downloaded data is saved here
 USE_FUNDAMENTALS = True    # add value and quality signals from free SEC EDGAR data

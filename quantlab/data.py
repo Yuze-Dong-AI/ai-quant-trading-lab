@@ -6,6 +6,7 @@ Returns a dict:
     volume  - daily share volume
     member  - True where a ticker was eligible on that date
     fund    - SEC EDGAR fundamentals (see quantlab/fundamentals.py), if enabled
+    bench   - daily total return of the reporting benchmark (config.REPORT_BENCHMARK)
 """
 import os
 
@@ -97,6 +98,39 @@ def _tbill(index, refresh=False):
     return (y.reindex(index).ffill().fillna(0.0) / 100 / 252).rename("rf")
 
 
+def bench_returns(close, refresh=False):
+    """Daily total return (dividends reinvested) of the fund that results are compared with.
+
+    Kept out of `close` so it is never treated as a stock. Days the fund has no price are filled
+    with config.BENCHMARK's return: before May 2011, and on the latest day when the run starts
+    before the fund's evening NAV is out (the next run replaces it with the real value)."""
+    spy = close[config.BENCHMARK].pct_change(fill_method=None)
+    ticker = config.REPORT_BENCHMARK
+    if ticker == config.BENCHMARK:
+        return spy.rename(f"S&P 500 ({ticker})")
+    path = os.path.join(config.CACHE_DIR, f"bench_{ticker}_{config.START}.csv")
+    try:
+        if os.path.exists(path) and not refresh:
+            px = pd.read_csv(path, index_col=0, parse_dates=True).iloc[:, 0]
+        else:
+            import yfinance as yf
+            px = yf.download(ticker, start=config.START, auto_adjust=False, progress=False)["Adj Close"]
+            if isinstance(px, pd.DataFrame):
+                px = px.iloc[:, 0]
+            px = px.dropna()
+            if px.empty:
+                raise ValueError("no data")
+            px.to_frame(ticker).to_csv(path)
+    except Exception as e:
+        print(f"{ticker} unavailable ({e}); results are compared with {config.BENCHMARK} instead.")
+        return spy.rename(f"S&P 500 ({config.BENCHMARK})")
+    r = px.reindex(close.index).pct_change(fill_method=None)
+    recent = int(r[r.index > px.index[0]].isna().sum())
+    print(f"Results are compared with {ticker} (from {px.index[0].date()}); "
+          f"{recent} later days without a fund price use {config.BENCHMARK}.")
+    return r.fillna(spy).rename(f"S&P 500 ({ticker})")
+
+
 def load(refresh=False):
     os.makedirs(config.CACHE_DIR, exist_ok=True)
     mode = config.UNIVERSE_MODE
@@ -137,7 +171,8 @@ def load(refresh=False):
         member = universe.membership_mask(close.index, stocks)
     else:
         member = pd.DataFrame(True, index=close.index, columns=stocks)
-    d = {"close": close, "price": price, "volume": volume, "member": member}
+    d = {"close": close, "price": price, "volume": volume, "member": member,
+         "bench": bench_returns(close, refresh)}
     try:
         from . import universe as _u
         d["sector"] = _u.sectors(RENAMES)
@@ -205,4 +240,5 @@ def demo(n_stocks=60, years=12, seed=7):
             "asset_growth": assets / assets.shift(252) - 1}
     rf = pd.Series(0.02 / 252, index=idx, name="rf")
     sector = {t: ["Tech", "Health", "Finance", "Energy", "Consumer", "Industrial"][i % 6] for i, t in enumerate(stocks)}
-    return {"close": close, "price": price, "volume": volume, "member": member, "fund": fund, "sector": sector, "rf": rf}
+    return {"close": close, "price": price, "volume": volume, "member": member, "fund": fund, "sector": sector, "rf": rf,
+            "bench": close[config.BENCHMARK].pct_change(fill_method=None).rename("S&P 500 (synthetic)")}

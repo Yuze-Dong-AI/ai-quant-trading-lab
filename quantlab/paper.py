@@ -45,7 +45,7 @@ def record(asof, ranking, top_n=None, buffer=None, sector=None, cap=None, spy_we
     return hist
 
 
-def performance(close):
+def performance(close, bench):
     """Daily returns of the recorded portfolios (from the next trading day), costs included."""
     if not os.path.exists(HISTORY):
         return None
@@ -61,12 +61,12 @@ def performance(close):
     turnover = wd.diff().abs().sum(axis=1)
     turnover.iloc[0] = wd.iloc[0].abs().sum()                     # initial purchase
     port = (held * rets).sum(axis=1) - turnover.shift(1).fillna(0) * config.COST_BPS / 1e4
-    spy = close[config.BENCHMARK].reindex(days).pct_change(fill_method=None).fillna(0.0)
+    spy = bench.reindex(days).fillna(0.0)   # column stays "spy": the website data reads it
     return pd.DataFrame({"portfolio": port, "spy": spy}).iloc[1:]
 
 
-def report(close):
-    perf = performance(close)
+def report(close, bench):
+    perf = performance(close, bench)
     os.makedirs(DIR, exist_ok=True)
     if perf is None or perf.empty:
         print("Paper trading: no completed trading days yet. Results appear after the next week.")
@@ -82,12 +82,12 @@ def report(close):
                 f"last update {perf.index[-1].date()}, {len(perf)} trading days.\n\n"
                 f"| | Total return | Max drawdown |\n|---|---|---|\n"
                 f"| Model portfolio | {total_p:+.1%} | {p.get('MaxDD', 0):.1%} |\n"
-                f"| S&P 500 (SPY) | {total_s:+.1%} | {s.get('MaxDD', 0):.1%} |\n\n"
+                f"| {bench.name} | {total_s:+.1%} | {s.get('MaxDD', 0):.1%} |\n\n"
                 "Each portfolio was committed to this repo before the week it covers. "
                 "Research only, not investment advice.\n")
     fig, ax = plt.subplots(figsize=(10, 4.5))
     ax.plot(eq["portfolio"], color="#0066cc", lw=2, label="Model portfolio (paper)")
-    ax.plot(eq["spy"], color="#1d1d1f", lw=2, label="S&P 500 (SPY)")
+    ax.plot(eq["spy"], color="#1d1d1f", lw=2, label=bench.name)
     ax.set_title("Forward paper trading: growth of $1 since the first recorded portfolio", fontsize=10)
     ax.legend(frameon=False)
     ax.grid(alpha=.25)
