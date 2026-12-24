@@ -1,40 +1,40 @@
-No Yahoo data for 218 of 711 tickers (delisted companies Yahoo no longer carries). Some survivorship bias remains from these.
+No Yahoo data for 210 of 897 tickers (delisted companies Yahoo no longer carries). Some survivorship bias remains from these.
 Results are compared with FXAIX (from 2011-05-04); 0 later days without a fund price use SPY.
-Sectors: 402 of 513 stocks matched
+Sectors: 521 of 688 stocks matched
 Cash earns the 13-week T-bill rate (latest 4.34%/yr)
-SEC EDGAR: matched 499 of 513 tickers to a company
-513 tickers, 2010-01-04 to 2026-12-23
-Panel: 348,597 stock-weeks, 21 signals
+SEC EDGAR: matched 657 of 688 tickers to a company
+688 tickers, 2010-01-04 to 2026-12-23
+Panel: 356,328 stock-weeks, 21 signals
 
 Walk-forward from 2015-01-01 (retrained every January):
-  trained on  80,557 rows up to 2014-12-26 (21 signals), scored 2015
-  trained on 100,564 rows up to 2015-12-31 (21 signals), scored 2016
-  trained on 121,257 rows up to 2016-12-30 (21 signals), scored 2017
-  trained on 142,941 rows up to 2017-12-29 (21 signals), scored 2018
-  trained on 165,251 rows up to 2018-12-28 (21 signals), scored 2019
-  trained on 187,923 rows up to 2019-12-27 (21 signals), scored 2020
-  trained on 211,137 rows up to 2020-12-31 (21 signals), scored 2021
-  trained on 233,913 rows up to 2021-12-31 (21 signals), scored 2022
-  trained on 256,689 rows up to 2022-12-30 (21 signals), scored 2023
-  trained on 279,504 rows up to 2023-12-29 (21 signals), scored 2024
-  trained on 302,332 rows up to 2024-12-27 (21 signals), scored 2025
-  trained on 325,219 rows up to 2025-12-26 (21 signals), scored 2026
-  Gradient boosting  weekly IC 0.017 (t=2.6), positive in 92% of years
+  trained on  77,694 rows up to 2014-12-26 (21 signals), scored 2015
+  trained on  97,246 rows up to 2015-12-31 (21 signals), scored 2016
+  trained on 117,533 rows up to 2016-12-30 (21 signals), scored 2017
+  trained on 138,812 rows up to 2017-12-29 (21 signals), scored 2018
+  trained on 160,999 rows up to 2018-12-28 (21 signals), scored 2019
+  trained on 183,809 rows up to 2019-12-27 (21 signals), scored 2020
+  trained on 207,630 rows up to 2020-12-31 (21 signals), scored 2021
+  trained on 231,428 rows up to 2021-12-31 (21 signals), scored 2022
+  trained on 255,629 rows up to 2022-12-30 (21 signals), scored 2023
+  trained on 280,207 rows up to 2023-12-29 (21 signals), scored 2024
+  trained on 304,978 rows up to 2024-12-27 (21 signals), scored 2025
+  trained on 330,149 rows up to 2025-12-26 (21 signals), scored 2026
+  Gradient boosting  weekly IC 0.017 (t=2.7), positive in 92% of years
 
 Risk controls, each tested alone on 2015-2018 only (kept if it lowers risk and costs at most 0.05 Sharpe):
-  Plain model              Sharpe 0.19  vol 16.5%  worst drop -21.9%
-  30 holdings              Sharpe 0.28  vol 15.7%  worst drop -20.3%  -> KEEP
-  Sector cap 25%           Sharpe 0.20  vol 16.2%  worst drop -21.6%  -> KEEP
-  Volatility target 15%    Sharpe 0.12  vol 14.5%  worst drop -19.8%  -> drop
+  Plain model              Sharpe 0.35  vol 17.1%  worst drop -23.9%
+  30 holdings              Sharpe 0.44  vol 16.2%  worst drop -20.3%  -> KEEP
+  Sector cap 25%           Sharpe 0.30  vol 16.8%  worst drop -23.5%  -> KEEP
+  Volatility target 15%    Sharpe 0.31  vol 14.9%  worst drop -21.0%  -> KEEP
   (Momentum-crash guard: 0 panic days in 2015-2018)
-  Momentum-crash guard     Sharpe 0.19  vol 16.5%  worst drop -21.9%  -> drop
-  Kept: 30 holdings, Sector cap 25%
+  Momentum-crash guard     Sharpe 0.35  vol 17.1%  worst drop -23.9%  -> drop
+  Kept: 30 holdings, Sector cap 25%, Volatility target 15%
 
-  Simple average     weekly IC 0.007 (t=0.8), positive in 58% of years
+  Simple average     weekly IC 0.008 (t=0.8), positive in 58% of years
 
-Honesty check (deflated Sharpe ratio, 16 versions counted): return over the S&P 500 has Sharpe 0.11/yr; luck alone could explain up to 0.45. Chance the edge is real: 12% (before counting versions: 65%).
-  Versions are similar (average correlation 0.62), worth about 6.7 independent tries: chance the edge is real 23%.
-  Hansen SPA test, null 'no version beats the S&P 500': p-value 0.50 (not rejected at 5%).
+Honesty check (deflated Sharpe ratio, 17 versions counted): return over the S&P 500 has Sharpe -0.65/yr; luck alone could explain up to 0.58. Chance the edge is real: 0% (before counting versions: 1%).
+  Versions are similar (average correlation 0.52), worth about 8.8 independent tries: chance the edge is real 0%.
+  Hansen SPA test, null 'no version beats the S&P 500': p-value 0.54 (not rejected at 5%).
 
 Top 20 stocks, rebalanced W-FRI, costs 10 bps. All numbers are out-of-sample.
 
@@ -42,34 +42,34 @@ WALK-FORWARD, ALL
 
                                 CAGR    Vol Sharpe   MaxDD Turnover/yr     IC IC t-stat Years IC>0
 strategy                                                                                          
-Gradient boosting              14.9%  23.1%   0.72  -31.4%       37.8x  0.017       2.6        92%
-Risk-controlled                13.7%  21.3%   0.71  -34.7%       45.1x                            
-Simple average                  9.8%  16.0%   0.66  -39.7%       10.6x  0.007       0.8        58%
+Gradient boosting              13.7%  24.0%   0.66  -37.3%       39.6x  0.017       2.7        92%
+Risk-controlled                 6.7%  15.3%   0.50  -24.5%       39.6x                            
+Simple average                  9.9%  16.1%   0.67  -40.0%       10.9x  0.008       0.8        58%
 S&P 500 (FXAIX)                13.2%  17.8%   0.79  -33.8%                                        
-Equal weight, eligible stocks  12.2%  18.5%   0.72  -40.6%                                        
+Equal weight, eligible stocks  11.7%  18.3%   0.70  -40.1%                                        
 
 2015-2018
 
                                CAGR    Vol Sharpe   MaxDD Turnover/yr
 strategy                                                             
-Gradient boosting              1.9%  16.5%   0.19  -21.9%       46.1x
-Risk-controlled                3.8%  15.5%   0.32  -20.1%       53.1x
-Simple average                 9.4%  12.9%   0.76  -13.0%       10.0x
+Gradient boosting              4.6%  17.1%   0.35  -23.9%       42.9x
+Risk-controlled                3.8%  14.2%   0.34  -20.5%       45.1x
+Simple average                 9.0%  12.9%   0.73  -13.0%       10.1x
 S&P 500 (FXAIX)                7.2%  13.7%   0.58  -19.4%            
-Equal weight, eligible stocks  6.5%  13.7%   0.53  -19.8%            
+Equal weight, eligible stocks  6.4%  13.7%   0.52  -19.7%            
 
 2019 ON
 
                                 CAGR    Vol Sharpe   MaxDD Turnover/yr
 strategy                                                              
-Gradient boosting              22.1%  25.8%   0.90  -31.4%       33.7x
-Risk-controlled                19.0%  23.7%   0.85  -34.7%       41.1x
-Simple average                  9.9%  17.3%   0.63  -39.7%       11.0x
+Gradient boosting              18.6%  26.7%   0.77  -37.3%       37.9x
+Risk-controlled                 8.1%  15.8%   0.57  -24.5%       36.8x
+Simple average                 10.4%  17.5%   0.65  -40.0%       11.4x
 S&P 500 (FXAIX)                16.3%  19.5%   0.87  -33.8%            
-Equal weight, eligible stocks  15.2%  20.5%   0.79  -40.6%            
+Equal weight, eligible stocks  14.5%  20.2%   0.77  -40.1%            
 
 Top 30 for the week after 2026-12-23 (research only, not advice):
-AMAT, LRCX, KLAC, BBY, NKTR, TGT, NVDA, EBAY, HAS, GILD, ADM, FAST, ORCL, MAS, MTD, AAPL, ROST, LH, GLW, SHW, IPGP, AMD, CDNS, CRM, CTAS, AMGN, PKG, INTC, UAA, ALLE
+AMAT, Q, KLAC, LRCX, TER, VRT, TGT, FAST, BBY, WST, GILD, HAS, BG, EBAY, FIX, SNDK, MRNA, BEN, AMGN, WSM, CDNS, ADM, MSI, MAS, LH, NVDA, MPC, NDSN, NOW, ROST
 Week ending 2026-12-25 is not over; paper portfolio not recorded in this mid-week run.
 Paper trading since 2026-12-21 (3 trading days): portfolio -1.2% vs S&P 500 +1.1%
 Saved results/dashboard.json (74 KB) for the website

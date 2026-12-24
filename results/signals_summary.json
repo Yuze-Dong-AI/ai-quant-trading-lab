@@ -6,232 +6,232 @@
    "name": "momentum_12_1",
    "family": "Momentum",
    "doc": "12-month return, skipping the most recent month.",
-   "ic_t_in": 1.0,
-   "ic_t_out": 1.29,
+   "ic_t_in": 1.04,
+   "ic_t_out": 1.3,
    "years_pos": 0.88,
    "passed": false,
-   "sharpe_in": 0.54,
-   "sharpe_out": 0.67
+   "sharpe_in": 0.57,
+   "sharpe_out": 0.55
   },
   {
    "name": "momentum_6_1",
    "family": "Momentum",
    "doc": "6-month return, skipping the most recent month.",
-   "ic_t_in": 0.93,
-   "ic_t_out": 0.14,
+   "ic_t_in": 0.92,
+   "ic_t_out": 0.19,
    "years_pos": 0.67,
    "passed": false,
-   "sharpe_in": 0.79,
-   "sharpe_out": 0.57
+   "sharpe_in": 0.84,
+   "sharpe_out": 0.65
   },
   {
    "name": "momentum_3_1",
    "family": "Momentum",
    "doc": "3-month return, skipping the most recent month.",
-   "ic_t_in": 0.5,
-   "ic_t_out": -0.67,
+   "ic_t_in": 0.57,
+   "ic_t_out": -0.73,
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 0.71,
-   "sharpe_out": 0.6
+   "sharpe_out": 0.55
   },
   {
    "name": "momentum_risk_adj",
    "family": "Momentum",
    "doc": "12-1 momentum divided by volatility: steadier winners score higher.",
-   "ic_t_in": 1.0,
-   "ic_t_out": 1.5,
+   "ic_t_in": 1.02,
+   "ic_t_out": 1.47,
    "years_pos": 0.88,
    "passed": false,
    "sharpe_in": 0.68,
-   "sharpe_out": 0.73
+   "sharpe_out": 0.63
   },
   {
    "name": "seasonality",
    "family": "Momentum",
    "doc": "Same calendar month's average return over the past 10 years (Heston & Sadka 2008).",
-   "ic_t_in": -1.58,
-   "ic_t_out": -0.89,
+   "ic_t_in": -1.69,
+   "ic_t_out": -1.0,
    "years_pos": 0.17,
    "passed": false,
-   "sharpe_in": 0.41,
-   "sharpe_out": 0.44
+   "sharpe_in": 0.28,
+   "sharpe_out": 0.27
   },
   {
    "name": "reversal_1w",
    "family": "Reversal",
    "doc": "Last week's losers tend to bounce.",
    "ic_t_in": 1.45,
-   "ic_t_out": 1.72,
+   "ic_t_out": 1.76,
    "years_pos": 0.78,
    "passed": false,
-   "sharpe_in": 0.38,
-   "sharpe_out": 0.59
+   "sharpe_in": 0.55,
+   "sharpe_out": 0.53
   },
   {
    "name": "reversal_1m",
    "family": "Reversal",
    "doc": "Last month's losers tend to bounce (Jegadeesh 1990).",
-   "ic_t_in": 1.52,
-   "ic_t_out": 0.98,
-   "years_pos": 0.89,
+   "ic_t_in": 1.58,
+   "ic_t_out": 0.96,
+   "years_pos": 0.78,
    "passed": false,
-   "sharpe_in": 0.45,
-   "sharpe_out": 0.69
+   "sharpe_in": 0.55,
+   "sharpe_out": 0.57
   },
   {
    "name": "low_volatility",
    "family": "Risk",
    "doc": "Low 3-month volatility (Ang et al. 2006; Baker et al. 2011).",
-   "ic_t_in": 0.48,
-   "ic_t_out": -0.45,
+   "ic_t_in": 0.51,
+   "ic_t_out": -0.52,
    "years_pos": 0.56,
    "passed": false,
-   "sharpe_in": 1.17,
-   "sharpe_out": 0.8
+   "sharpe_in": 1.14,
+   "sharpe_out": 0.79
   },
   {
    "name": "low_beta",
    "family": "Risk",
    "doc": "Low beta to the S&P 500, estimated as in Frazzini & Pedersen (2014, betting against beta):",
-   "ic_t_in": 0.22,
-   "ic_t_out": -0.39,
+   "ic_t_in": 0.21,
+   "ic_t_out": -0.48,
    "years_pos": 0.57,
    "passed": false,
    "sharpe_in": 1.05,
-   "sharpe_out": 0.41
+   "sharpe_out": 0.36
   },
   {
    "name": "idio_volatility",
    "family": "Risk",
    "doc": "Low idiosyncratic volatility: stock risk not explained by the market (Ang et al. 2006).",
-   "ic_t_in": 0.79,
-   "ic_t_out": 0.07,
+   "ic_t_in": 0.81,
+   "ic_t_out": 0.05,
    "years_pos": 0.56,
    "passed": false,
-   "sharpe_in": 1.02,
-   "sharpe_out": 0.75
+   "sharpe_in": 1.04,
+   "sharpe_out": 0.81
   },
   {
    "name": "lottery_max",
    "family": "Risk",
    "doc": "Avoid 'lottery' stocks: low maximum daily return in the past month (Bali et al. 2011).",
-   "ic_t_in": 0.36,
-   "ic_t_out": -0.65,
+   "ic_t_in": 0.41,
+   "ic_t_out": -0.66,
    "years_pos": 0.56,
    "passed": false,
-   "sharpe_in": 0.94,
-   "sharpe_out": 0.47
+   "sharpe_in": 0.92,
+   "sharpe_out": 0.51
   },
   {
    "name": "low_skew",
    "family": "Risk",
    "doc": "Avoid positively skewed returns over 6 months (investors overpay for lottery-like payoffs).",
-   "ic_t_in": -0.38,
-   "ic_t_out": -0.32,
+   "ic_t_in": -0.27,
+   "ic_t_out": -0.01,
    "years_pos": 0.22,
    "passed": false,
-   "sharpe_in": 0.76,
-   "sharpe_out": 0.6
+   "sharpe_in": 0.8,
+   "sharpe_out": 0.73
   },
   {
    "name": "near_52w_high",
    "family": "Trend",
    "doc": "Price close to its 52-week high (George & Hwang 2004).",
-   "ic_t_in": 0.25,
-   "ic_t_out": -0.4,
-   "years_pos": 0.67,
+   "ic_t_in": 0.22,
+   "ic_t_out": -0.37,
+   "years_pos": 0.56,
    "passed": false,
-   "sharpe_in": 0.59,
-   "sharpe_out": 0.24
+   "sharpe_in": 0.61,
+   "sharpe_out": 0.14
   },
   {
    "name": "trend_50_200",
    "family": "Trend",
    "doc": "50-day vs 200-day moving average.",
    "ic_t_in": 0.48,
-   "ic_t_out": 0.2,
+   "ic_t_out": 0.21,
    "years_pos": 0.67,
    "passed": false,
-   "sharpe_in": 0.73,
-   "sharpe_out": 0.7
+   "sharpe_in": 0.77,
+   "sharpe_out": 0.76
   },
   {
    "name": "trend_vol_scaled",
    "family": "Trend",
    "doc": "Trend scaled by typical price moves (Lemperiere, Bouchaud et al. 2014, CFM): distance of the",
-   "ic_t_in": -0.06,
-   "ic_t_out": -0.28,
+   "ic_t_in": -0.04,
+   "ic_t_out": -0.23,
    "years_pos": 0.56,
    "passed": false,
-   "sharpe_in": 0.82,
-   "sharpe_out": 0.51
+   "sharpe_in": 0.83,
+   "sharpe_out": 0.55
   },
   {
    "name": "low_volatility_3y",
    "family": "Risk",
    "doc": "Low 3-year volatility of weekly returns (Blitz & van Vliet 2007, Robeco): a slower,",
-   "ic_t_in": -0.06,
-   "ic_t_out": 0.38,
+   "ic_t_in": -0.05,
+   "ic_t_out": 0.35,
    "years_pos": 0.43,
    "passed": false,
-   "sharpe_in": 1.08,
-   "sharpe_out": 0.63
+   "sharpe_in": 1.11,
+   "sharpe_out": 0.52
   },
   {
    "name": "illiquidity",
    "family": "Liquidity",
    "doc": "Amihud (2002) illiquidity: price impact per dollar traded. Less liquid stocks",
-   "ic_t_in": -0.11,
-   "ic_t_out": -1.12,
+   "ic_t_in": 0.07,
+   "ic_t_out": -0.71,
    "years_pos": 0.56,
    "passed": false,
-   "sharpe_in": 0.85,
-   "sharpe_out": 0.53
+   "sharpe_in": 0.79,
+   "sharpe_out": 0.54
   },
   {
    "name": "earnings_yield",
    "family": "Value",
    "doc": "Value: last full-year net income divided by market value (Basu 1977).",
-   "ic_t_in": -0.07,
-   "ic_t_out": 0.46,
-   "years_pos": 0.44,
+   "ic_t_in": -0.22,
+   "ic_t_out": 0.55,
+   "years_pos": 0.56,
    "passed": false,
-   "sharpe_in": 0.72,
-   "sharpe_out": 0.56
+   "sharpe_in": 0.71,
+   "sharpe_out": 0.61
   },
   {
    "name": "book_to_market",
    "family": "Value",
    "doc": "Value: shareholders' equity divided by market value (Fama & French 1992).",
-   "ic_t_in": -2.14,
-   "ic_t_out": -1.13,
+   "ic_t_in": -2.04,
+   "ic_t_out": -0.91,
    "years_pos": 0.22,
    "passed": false,
    "sharpe_in": 0.6,
-   "sharpe_out": 0.57
+   "sharpe_out": 0.64
   },
   {
    "name": "profitability",
    "family": "Quality",
    "doc": "Quality: net income over total assets (return on assets; Novy-Marx 2013 uses gross profit).",
-   "ic_t_in": 1.22,
-   "ic_t_out": 0.99,
+   "ic_t_in": 1.12,
+   "ic_t_out": 0.64,
    "years_pos": 0.67,
    "passed": false,
-   "sharpe_in": 0.88,
-   "sharpe_out": 0.86
+   "sharpe_in": 0.9,
+   "sharpe_out": 0.7
   },
   {
    "name": "low_asset_growth",
    "family": "Investment",
    "doc": "Investment: firms that grow their assets slowly have earned more (Cooper et al. 2008).",
-   "ic_t_in": -1.17,
-   "ic_t_out": -1.88,
+   "ic_t_in": -1.22,
+   "ic_t_out": -1.23,
    "years_pos": 0.44,
    "passed": false,
-   "sharpe_in": 0.91,
-   "sharpe_out": 0.83
+   "sharpe_in": 0.89,
+   "sharpe_out": 0.73
   }
  ]
 }

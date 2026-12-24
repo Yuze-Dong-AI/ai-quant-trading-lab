@@ -1,38 +1,38 @@
-Downloading 711 tickers from Yahoo Finance (free, one time)...
-Retrying 219 tickers (attempt 1)...
-Retrying 218 tickers (attempt 2)...
-No Yahoo data for 218 of 711 tickers (delisted companies Yahoo no longer carries). Some survivorship bias remains from these.
+Downloading 897 tickers from Yahoo Finance (free, one time)...
+Retrying 209 tickers (attempt 1)...
+Retrying 209 tickers (attempt 2)...
+No Yahoo data for 210 of 897 tickers (delisted companies Yahoo no longer carries). Some survivorship bias remains from these.
 Results are compared with FXAIX (from 2011-05-04); 0 later days without a fund price use SPY.
-Sectors: 402 of 513 stocks matched
+Sectors: 521 of 688 stocks matched
 Cash earns the 13-week T-bill rate (latest 4.34%/yr)
-SEC EDGAR: matched 499 of 513 tickers to a company
+SEC EDGAR: matched 657 of 688 tickers to a company
   SEC EDGAR NetIncomeLoss: 111,622 company-periods
   SEC EDGAR StockholdersEquity: 410,398 company-periods
   SEC EDGAR Assets: 420,561 company-periods
   SEC EDGAR CommonStockSharesOutstanding: 309,253 company-periods
-513 tickers (about 418 eligible per day), 2010-01-04 to 2026-12-23
+688 tickers (about 433 eligible per day), 2010-01-04 to 2026-12-23
 In-sample: before 2019-01-01   Out-of-sample: from 2019-01-01
 
   momentum_12_1      in-sample IC t=  1.0  
   momentum_6_1       in-sample IC t=  0.9  
-  momentum_3_1       in-sample IC t=  0.5  
+  momentum_3_1       in-sample IC t=  0.6  
   momentum_risk_adj  in-sample IC t=  1.0  
-  seasonality        in-sample IC t= -1.6  
-  reversal_1w        in-sample IC t=  1.4  
-  reversal_1m        in-sample IC t=  1.5  
+  seasonality        in-sample IC t= -1.7  
+  reversal_1w        in-sample IC t=  1.5  
+  reversal_1m        in-sample IC t=  1.6  
   low_volatility     in-sample IC t=  0.5  
   low_beta           in-sample IC t=  0.2  
   idio_volatility    in-sample IC t=  0.8  
   lottery_max        in-sample IC t=  0.4  
-  low_skew           in-sample IC t= -0.4  
-  near_52w_high      in-sample IC t=  0.3  
+  low_skew           in-sample IC t= -0.3  
+  near_52w_high      in-sample IC t=  0.2  
   trend_50_200       in-sample IC t=  0.5  
-  trend_vol_scaled   in-sample IC t= -0.1  
-  low_volatility_3y  in-sample IC t= -0.1  
-  illiquidity        in-sample IC t= -0.1  
-  earnings_yield     in-sample IC t= -0.1  
-  book_to_market     in-sample IC t= -2.1  
-  profitability      in-sample IC t=  1.2  
+  trend_vol_scaled   in-sample IC t= -0.0  
+  low_volatility_3y  in-sample IC t= -0.0  
+  illiquidity        in-sample IC t=  0.1  
+  earnings_yield     in-sample IC t= -0.2  
+  book_to_market     in-sample IC t= -2.0  
+  profitability      in-sample IC t=  1.1  
   low_asset_growth   in-sample IC t= -1.2  
 
 Top 20 stocks, rebalanced W-FRI, costs 10 bps
@@ -41,57 +41,57 @@ IN-SAMPLE
 
                                 CAGR    Vol Sharpe   MaxDD Turnover/yr      IC IC t-stat Years IC>0 Pass
 strategy                                                                                                
-momentum_12_1                   9.3%  20.2%   0.54  -32.4%        4.2x   0.010       1.0        88%     
-momentum_6_1                   14.6%  19.6%   0.79  -28.0%        8.9x   0.009       0.9        67%     
-momentum_3_1                   13.0%  20.0%   0.71  -27.0%       19.8x   0.004       0.5        56%     
-momentum_risk_adj              10.8%  17.2%   0.68  -27.2%        5.7x   0.010       1.0        88%     
-seasonality                     5.7%  17.4%   0.41  -28.0%       19.1x  -0.011      -1.6        17%     
-reversal_1w                     6.2%  22.4%   0.38  -33.7%       81.7x   0.010       1.4        78%     
-reversal_1m                     8.1%  22.9%   0.45  -37.7%       30.4x   0.012       1.5        89%     
-low_volatility                 12.9%  10.9%   1.17  -10.6%        4.3x   0.006       0.5        56%     
-low_beta                       12.4%  11.8%   1.05  -14.7%        0.4x   0.004       0.2        57%     
-idio_volatility                12.9%  12.7%   1.02  -14.5%        4.6x   0.007       0.8        56%     
-lottery_max                    11.0%  11.8%   0.94  -15.6%       26.0x   0.003       0.4        56%     
-low_skew                       12.1%  16.9%   0.76  -25.5%        4.7x  -0.002      -0.4        22%     
-near_52w_high                   6.9%  12.8%   0.59  -19.1%       47.1x   0.003       0.3        67%     
-trend_50_200                   13.3%  19.9%   0.73  -31.8%        5.0x   0.005       0.5        67%     
-trend_vol_scaled               11.4%  14.5%   0.82  -17.6%       15.0x  -0.001      -0.1        56%     
-low_volatility_3y              11.4%  10.5%   1.08  -10.9%        0.2x  -0.001      -0.1        43%     
-illiquidity                    14.8%  18.2%   0.85  -24.4%        0.6x  -0.001      -0.1        56%     
-earnings_yield                 12.0%  17.8%   0.72  -25.7%        1.2x  -0.000      -0.1        44%     
-book_to_market                 10.6%  20.2%   0.60  -30.6%        0.5x  -0.015      -2.1        22%     
-profitability                  13.4%  15.7%   0.88  -20.5%        0.5x   0.008       1.2        67%     
-low_asset_growth               16.4%  18.6%   0.91  -31.7%        2.0x  -0.006      -1.2        44%     
+momentum_12_1                   9.9%  20.1%   0.57  -32.0%        4.2x   0.011       1.0        88%     
+momentum_6_1                   15.7%  19.5%   0.84  -25.0%        8.9x   0.009       0.9        67%     
+momentum_3_1                   13.1%  20.0%   0.71  -27.0%       19.7x   0.005       0.6        56%     
+momentum_risk_adj              10.9%  17.3%   0.68  -27.3%        5.6x   0.011       1.0        88%     
+seasonality                     3.3%  17.4%   0.28  -30.7%       19.2x  -0.012      -1.7        17%     
+reversal_1w                    10.3%  22.6%   0.55  -35.8%       81.2x   0.010       1.5        78%     
+reversal_1m                    10.6%  23.2%   0.55  -39.8%       30.4x   0.013       1.6        78%     
+low_volatility                 12.6%  10.9%   1.14  -10.9%        4.2x   0.006       0.5        56%     
+low_beta                       12.3%  11.8%   1.05  -14.7%        0.4x   0.003       0.2        57%     
+idio_volatility                13.2%  12.6%   1.04  -14.5%        4.5x   0.007       0.8        56%     
+lottery_max                    10.7%  11.8%   0.92  -16.0%       25.6x   0.004       0.4        56%     
+low_skew                       12.8%  16.9%   0.80  -25.4%        4.7x  -0.001      -0.3        22%     
+near_52w_high                   7.2%  12.8%   0.61  -20.2%       45.8x   0.002       0.2        56%     
+trend_50_200                   14.3%  19.9%   0.77  -30.3%        4.9x   0.005       0.5        67%     
+trend_vol_scaled               11.6%  14.5%   0.83  -18.3%       14.8x  -0.000      -0.0        56%     
+low_volatility_3y              11.7%  10.5%   1.11  -10.7%        0.2x  -0.001      -0.0        43%     
+illiquidity                    14.1%  19.1%   0.79  -26.0%        0.7x   0.000       0.1        56%     
+earnings_yield                 11.6%  17.6%   0.71  -25.7%        1.2x  -0.002      -0.2        56%     
+book_to_market                 10.7%  20.4%   0.60  -31.0%        0.4x  -0.015      -2.0        22%     
+profitability                  13.6%  15.5%   0.90  -18.9%        0.5x   0.007       1.1        67%     
+low_asset_growth               16.3%  18.9%   0.89  -31.8%        2.0x  -0.006      -1.2        44%     
 S&P 500 (FXAIX)                11.3%  15.0%   0.79  -19.4%                                              
-Equal weight, eligible stocks  12.7%  16.0%   0.83  -22.2%                                              
+Equal weight, eligible stocks  12.7%  16.0%   0.83  -22.1%                                              
 
 OUT-OF-SAMPLE
 
                                 CAGR    Vol Sharpe   MaxDD Turnover/yr      IC IC t-stat Years IC>0 Pass
 strategy                                                                                                
-momentum_12_1                  16.7%  29.5%   0.67  -40.2%        4.9x   0.016       1.3                
-momentum_6_1                   12.6%  27.8%   0.57  -41.2%        9.5x   0.001       0.1                
-momentum_3_1                   13.5%  27.3%   0.60  -43.0%       20.1x  -0.007      -0.7                
-momentum_risk_adj              15.9%  24.2%   0.73  -37.1%        5.4x   0.018       1.5                
-seasonality                     8.6%  26.7%   0.44  -49.0%       20.1x  -0.006      -0.9                
-reversal_1w                    15.5%  35.1%   0.59  -68.8%       84.4x   0.017       1.7                
-reversal_1m                    20.1%  35.6%   0.69  -67.9%       33.2x   0.009       1.0                
-low_volatility                 11.4%  14.9%   0.80  -29.1%        4.4x  -0.006      -0.5                
-low_beta                        5.8%  17.4%   0.41  -36.0%        0.3x  -0.006      -0.4                
-idio_volatility                12.7%  18.0%   0.75  -37.1%        5.7x   0.001       0.1                
-lottery_max                     6.9%  17.8%   0.47  -37.9%       30.0x  -0.007      -0.6                
-low_skew                       12.3%  24.6%   0.60  -53.2%        5.2x  -0.002      -0.3                
-near_52w_high                   2.6%  16.9%   0.24  -29.8%       46.2x  -0.005      -0.4                
-trend_50_200                   17.0%  27.8%   0.70  -37.4%        5.3x   0.003       0.2                
-trend_vol_scaled                8.1%  18.8%   0.51  -29.3%       17.3x  -0.003      -0.3                
-low_volatility_3y               9.8%  17.0%   0.63  -35.9%        0.4x   0.005       0.4                
-illiquidity                    12.8%  32.5%   0.53  -52.7%        0.3x  -0.009      -1.1                
-earnings_yield                 13.0%  29.9%   0.56  -52.8%        1.1x   0.004       0.5                
-book_to_market                 14.1%  32.2%   0.57  -54.7%        0.4x  -0.012      -1.1                
-profitability                  18.1%  22.1%   0.86  -34.9%        0.7x   0.008       1.0                
-low_asset_growth               21.7%  28.4%   0.83  -41.7%        1.7x  -0.010      -1.9                
+momentum_12_1                  13.7%  33.5%   0.55  -47.2%        4.8x   0.016       1.3                
+momentum_6_1                   16.3%  30.5%   0.65  -38.7%       10.0x   0.002       0.2                
+momentum_3_1                   12.1%  28.2%   0.55  -41.7%       20.8x  -0.008      -0.7                
+momentum_risk_adj              14.4%  27.0%   0.63  -36.1%        5.4x   0.018       1.5                
+seasonality                     3.7%  28.3%   0.27  -49.3%       19.3x  -0.007      -1.0                
+reversal_1w                    12.9%  34.7%   0.53  -68.6%       85.4x   0.017       1.8                
+reversal_1m                    15.1%  36.0%   0.57  -67.7%       33.7x   0.009       1.0                
+low_volatility                 11.3%  15.1%   0.79  -28.8%        4.8x  -0.007      -0.5                
+low_beta                        5.0%  17.5%   0.36  -34.7%        0.4x  -0.008      -0.5                
+idio_volatility                13.7%  18.0%   0.81  -37.3%        6.2x   0.000       0.0                
+lottery_max                     7.9%  18.1%   0.51  -38.3%       31.1x  -0.007      -0.7                
+low_skew                       15.7%  24.1%   0.73  -53.3%        5.3x  -0.000      -0.0                
+near_52w_high                   1.0%  17.1%   0.14  -33.7%       49.1x  -0.005      -0.4                
+trend_50_200                   21.0%  31.5%   0.76  -37.8%        5.4x   0.003       0.2                
+trend_vol_scaled                9.3%  19.5%   0.55  -29.9%       17.7x  -0.003      -0.2                
+low_volatility_3y               7.7%  17.2%   0.52  -34.8%        0.4x   0.005       0.4                
+illiquidity                    11.7%  27.5%   0.54  -51.2%        1.4x  -0.005      -0.7                
+earnings_yield                 14.3%  28.2%   0.61  -52.1%        1.4x   0.005       0.6                
+book_to_market                 16.1%  30.6%   0.64  -54.3%        0.7x  -0.009      -0.9                
+profitability                  13.9%  22.1%   0.70  -35.6%        0.7x   0.005       0.6                
+low_asset_growth               16.1%  24.4%   0.73  -41.5%        1.9x  -0.007      -1.2                
 S&P 500 (FXAIX)                16.3%  19.5%   0.87  -33.8%                                              
-Equal weight, eligible stocks  15.2%  20.5%   0.79  -40.6%                                              
+Equal weight, eligible stocks  14.5%  20.2%   0.77  -40.1%                                              
 
 Passed (0 of 21): none
 Saved results/ (signals_report.csv, ic_by_year.csv, passed_signals.txt, equity_curves.png)
