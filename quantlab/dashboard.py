@@ -15,7 +15,8 @@ def _curve(r):
     """Daily returns -> weekly growth of $1, as [date, value] pairs."""
     eq = (1 + r.fillna(0)).cumprod()
     wk = eq.resample("W-FRI").last().dropna()
-    return [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in wk.items()]
+    end = eq.index[-1]           # a week still in progress is dated by its last trading day
+    return [[min(d, end).strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in wk.items()]
 
 
 def _m(r):
@@ -52,6 +53,7 @@ def write(curves, picks, last, ic_stats, start, split, close, risk=None, path="r
         h = pd.read_csv(hist_path, parse_dates=["date"])
         if len(h):
             paper["started"] = h["date"].min().strftime("%Y-%m-%d")
+            paper["asof"] = h["date"].max().strftime("%Y-%m-%d")
             paper["weeks"] = int(h["date"].nunique())
             paper["holdings"] = list(h.loc[h["date"] == h["date"].max(), "ticker"])
     eq_path = os.path.join("paper", "equity.csv")

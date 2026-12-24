@@ -27,6 +27,10 @@ def record(asof, ranking, top_n=None, buffer=None, sector=None, cap=None, spy_we
     hist = pd.read_csv(HISTORY, parse_dates=["date"]) if os.path.exists(HISTORY) else \
         pd.DataFrame(columns=["date", "ticker", "weight"])
     asof = pd.Timestamp(asof)
+    week_end = asof.to_period("W-FRI").end_time.date()
+    if pd.Timestamp.now(tz="America/New_York").date() < week_end:
+        print(f"Week ending {week_end} is not over; paper portfolio not recorded in this mid-week run.")
+        return hist
     if len(hist) and hist["date"].max() >= asof:
         print(f"Paper portfolio for {asof.date()} already recorded; not changed.")
         return hist
