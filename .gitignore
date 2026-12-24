@@ -1,2 +1,7 @@
 data_cache/
 __pycache__/
+# extra tables and charts: made by every run, not needed by the website
+results/*.png
+results/*.csv
+results/passed_signals.txt
+paper/*.png
