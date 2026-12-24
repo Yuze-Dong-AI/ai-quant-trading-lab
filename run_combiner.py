@@ -9,7 +9,7 @@ year on past data only, then scores that year.
 
 Output (in results/):
     combiner_report.csv    performance of each combiner vs the S&P 500, by period
-    combiner_equity.png    growth of $1: gradient boosting, simple average, SPY
+    combiner_equity.png    growth of $1: gradient boosting, simple average, S&P 500
     latest_picks.csv       this week's ranking from a model trained on all known data
 
 and (real data only) the forward paper-trading record in paper/.
@@ -119,14 +119,14 @@ def main():
             add("Risk-controlled", net_r[net_r.index >= start], turn_r[turn_r.index >= start])
 
     stocks = [c for c in px.columns if c != config.BENCHMARK]
-    add("S&P 500 (SPY)", px[config.BENCHMARK].pct_change(fill_method=None)[start:].dropna())
+    add(d["bench"].name, d["bench"][start:].dropna())
     add("Equal weight, eligible stocks",
         px[stocks].pct_change(fill_method=None).where(d["member"]).mean(axis=1)[start:].dropna())
 
     # honesty check: deflated Sharpe ratio of the risk-controlled model's return over the S&P 500
-    spy_r = curves["S&P 500 (SPY)"]
+    bench_r = curves[d["bench"].name]
     def ex(r):
-        return (r - spy_r.reindex(r.index)).dropna()
+        return (r - bench_r.reindex(r.index)).dropna()
     trials = [ex(r) for r in risk.get("trial_returns", [])] + [ex(curves[k]) for k in ("Simple average", "Risk-controlled")]
     srs = [t.mean() / t.std() for t in trials if len(t) > 50]
     m_all = len(srs) + config.TRIALS_BEFORE
@@ -167,7 +167,7 @@ def main():
         spy_w = float(backtest.panic_weight(d).iloc[-1]) if st.get("panic_guard") else 0.0
         paper.record(last, list(picks.index), top_n=st.get("top_n", config.TOP_N),
                      sector=d.get("sector"), cap=st.get("sector_cap"), spy_weight=spy_w)
-        paper.report(px)
+        paper.report(px, d["bench"])
 
     pd.DataFrame(rows).T.to_csv("results/combiner_report.csv")
     dashboard.write(curves, picks, last, ic_info, start, split, px, risk)
@@ -175,7 +175,7 @@ def main():
     style = {"Risk-controlled": dict(color="#0066cc", lw=2.4),
              "Gradient boosting": dict(color="#6ea8e0", lw=1.6),
              "Simple average": dict(color="#86868b", lw=1.6),
-             "S&P 500 (SPY)": dict(color="#1d1d1f", lw=2.4),
+             d["bench"].name: dict(color="#1d1d1f", lw=2.4),
              "Equal weight, eligible stocks": dict(color="#c7c7cc", lw=1.2, ls="--")}
     for name, r in curves.items():
         ax.plot((1 + r.fillna(0)).cumprod(), label=name, **style.get(name, {}))

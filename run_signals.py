@@ -77,7 +77,7 @@ def main():
     start = min(c.index[0] for c in curves.values())
     stocks = [c for c in px.columns if c != config.BENCHMARK]
     rets = px[stocks].pct_change(fill_method=None).where(d["member"])
-    baselines = {"S&P 500 (SPY)": px[config.BENCHMARK].pct_change(fill_method=None),
+    baselines = {d["bench"].name: d["bench"],
                  "Equal weight, eligible stocks": rets.mean(axis=1)}
     for name, r in baselines.items():
         r = r[start:].dropna()
