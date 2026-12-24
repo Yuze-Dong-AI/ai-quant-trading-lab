@@ -7,7 +7,7 @@
    "family": "Momentum",
    "doc": "12-month return, skipping the most recent month.",
    "ic_t_in": 1.0,
-   "ic_t_out": 1.26,
+   "ic_t_out": 1.29,
    "years_pos": 0.88,
    "passed": false,
    "sharpe_in": 0.54,
@@ -29,18 +29,18 @@
    "family": "Momentum",
    "doc": "3-month return, skipping the most recent month.",
    "ic_t_in": 0.5,
-   "ic_t_out": -0.59,
+   "ic_t_out": -0.67,
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 0.71,
-   "sharpe_out": 0.61
+   "sharpe_out": 0.6
   },
   {
    "name": "momentum_risk_adj",
    "family": "Momentum",
    "doc": "12-1 momentum divided by volatility: steadier winners score higher.",
    "ic_t_in": 1.0,
-   "ic_t_out": 1.48,
+   "ic_t_out": 1.5,
    "years_pos": 0.88,
    "passed": false,
    "sharpe_in": 0.68,
@@ -51,7 +51,7 @@
    "family": "Momentum",
    "doc": "Same calendar month's average return over the past 10 years (Heston & Sadka 2008).",
    "ic_t_in": -1.58,
-   "ic_t_out": -0.88,
+   "ic_t_out": -0.89,
    "years_pos": 0.17,
    "passed": false,
    "sharpe_in": 0.41,
@@ -88,29 +88,29 @@
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 1.17,
-   "sharpe_out": 0.79
+   "sharpe_out": 0.8
   },
   {
    "name": "low_beta",
    "family": "Risk",
    "doc": "Low beta to the S&P 500, estimated as in Frazzini & Pedersen (2014, betting against beta):",
    "ic_t_in": 0.22,
-   "ic_t_out": -0.33,
+   "ic_t_out": -0.39,
    "years_pos": 0.57,
    "passed": false,
    "sharpe_in": 1.05,
-   "sharpe_out": 0.4
+   "sharpe_out": 0.41
   },
   {
    "name": "idio_volatility",
    "family": "Risk",
    "doc": "Low idiosyncratic volatility: stock risk not explained by the market (Ang et al. 2006).",
    "ic_t_in": 0.79,
-   "ic_t_out": 0.09,
+   "ic_t_out": 0.07,
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 1.02,
-   "sharpe_out": 0.74
+   "sharpe_out": 0.75
   },
   {
    "name": "lottery_max",
@@ -121,7 +121,7 @@
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 0.94,
-   "sharpe_out": 0.46
+   "sharpe_out": 0.47
   },
   {
    "name": "low_skew",
@@ -132,25 +132,25 @@
    "years_pos": 0.22,
    "passed": false,
    "sharpe_in": 0.76,
-   "sharpe_out": 0.59
+   "sharpe_out": 0.6
   },
   {
    "name": "near_52w_high",
    "family": "Trend",
    "doc": "Price close to its 52-week high (George & Hwang 2004).",
    "ic_t_in": 0.25,
-   "ic_t_out": -0.35,
+   "ic_t_out": -0.4,
    "years_pos": 0.67,
    "passed": false,
-   "sharpe_in": 0.54,
-   "sharpe_out": 0.17
+   "sharpe_in": 0.59,
+   "sharpe_out": 0.24
   },
   {
    "name": "trend_50_200",
    "family": "Trend",
    "doc": "50-day vs 200-day moving average.",
    "ic_t_in": 0.48,
-   "ic_t_out": 0.24,
+   "ic_t_out": 0.2,
    "years_pos": 0.67,
    "passed": false,
    "sharpe_in": 0.73,
@@ -165,14 +165,14 @@
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 0.82,
-   "sharpe_out": 0.5
+   "sharpe_out": 0.51
   },
   {
    "name": "low_volatility_3y",
    "family": "Risk",
    "doc": "Low 3-year volatility of weekly returns (Blitz & van Vliet 2007, Robeco): a slower,",
    "ic_t_in": -0.06,
-   "ic_t_out": 0.42,
+   "ic_t_out": 0.38,
    "years_pos": 0.43,
    "passed": false,
    "sharpe_in": 1.08,
@@ -187,7 +187,7 @@
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 0.85,
-   "sharpe_out": 0.52
+   "sharpe_out": 0.53
   },
   {
    "name": "earnings_yield",
@@ -198,7 +198,7 @@
    "years_pos": 0.44,
    "passed": false,
    "sharpe_in": 0.72,
-   "sharpe_out": 0.55
+   "sharpe_out": 0.56
   },
   {
    "name": "book_to_market",
@@ -209,7 +209,7 @@
    "years_pos": 0.22,
    "passed": false,
    "sharpe_in": 0.6,
-   "sharpe_out": 0.56
+   "sharpe_out": 0.57
   },
   {
    "name": "profitability",
@@ -220,14 +220,14 @@
    "years_pos": 0.67,
    "passed": false,
    "sharpe_in": 0.88,
-   "sharpe_out": 0.87
+   "sharpe_out": 0.86
   },
   {
    "name": "low_asset_growth",
    "family": "Investment",
    "doc": "Investment: firms that grow their assets slowly have earned more (Cooper et al. 2008).",
    "ic_t_in": -1.17,
-   "ic_t_out": -1.8,
+   "ic_t_out": -1.88,
    "years_pos": 0.44,
    "passed": false,
    "sharpe_in": 0.91,
