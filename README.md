@@ -62,8 +62,8 @@ Signals are judged on the in-sample period (before 2019) only:
 - **IC t-statistic of at least 2.** IC is the rank correlation between the signal and the next 5-day return across eligible stocks.
 - **Positive IC in at least 60% of years**, so one lucky year can't carry it.
 
-Out-of-sample results (2019 onward) are reported next to them but never used to choose. Passing signals are written to
-`results/passed_signals.txt`.
+Out-of-sample results (2019 onward) are reported next to them but never used to choose. Passing signals are listed in
+[`results/run_log.txt`](results/run_log.txt).
 
 **Backtest rules** (`quantlab/backtest.py`): every Friday close, hold the top 20 eligible stocks in equal weight;
 a stock already held stays while it still ranks in the top 50 (a holding buffer that cuts trading);
@@ -109,7 +109,7 @@ The result is printed in `results/combiner_log.txt` and shown on the project pag
 A backtest can always be tuned after the fact; a forward test can't. Every Friday the latest model picks next week's
 stocks (risk-controlled rules) and the portfolio is committed to [`paper/portfolio_history.csv`](paper/portfolio_history.csv) **before**
 the week begins, with git's timestamp as proof. Later runs value those portfolios with real prices (0.10% costs) and
-compare them with the S&P 500: [`paper/summary.md`](paper/summary.md), [`paper/equity.png`](paper/equity.png).
+compare them with the S&P 500: [`paper/summary.md`](paper/summary.md).
 No broker account or API keys are needed.
 
 ## Latest results
@@ -117,15 +117,9 @@ No broker account or API keys are needed.
 The full pipeline runs in the cloud on GitHub Actions every Friday after the US close (free for public repos),
 and commits its output to [`results/`](results/):
 
-**Combined signals, walk-forward out-of-sample**: [`combiner_log.txt`](results/combiner_log.txt),
-[`combiner_report.csv`](results/combiner_report.csv), [`latest_picks.csv`](results/latest_picks.csv)
-
-![Combined signals vs the S&P 500](results/combiner_equity.png)
-
-**Each signal on its own**: [`run_log.txt`](results/run_log.txt), [`signals_report.csv`](results/signals_report.csv),
-[`ic_by_year.csv`](results/ic_by_year.csv), [`passed_signals.txt`](results/passed_signals.txt)
-
-![Each signal on its own vs the S&P 500](results/equity_curves.png)
+- [`combiner_log.txt`](results/combiner_log.txt): the combined model, walk-forward out-of-sample
+- [`run_log.txt`](results/run_log.txt): each signal on its own
+- [`dashboard.json`](results/dashboard.json), [`signals_summary.json`](results/signals_summary.json): data for the project page, with interactive charts
 
 To run it now: **Actions > Signal research > Run workflow**.
 
@@ -164,7 +158,7 @@ python run_combiner.py         # combine all signals, walk-forward
 ```
 
 The first real run downloads about 15 years of data for every stock that was in the S&P 500 (a few minutes, one time).
-Results are saved to `results/`:
+Results are saved to `results/`. These extra tables and charts stay on your computer (they are in `.gitignore`):
 
 - `signals_report.csv`: return, volatility, Sharpe ratio, max drawdown, turnover and IC per signal and period
 - `ic_by_year.csv`: yearly IC per signal, to check stability
