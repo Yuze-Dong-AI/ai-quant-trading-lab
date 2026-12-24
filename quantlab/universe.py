@@ -13,12 +13,13 @@ import pandas as pd
 
 from . import config
 
-FILES = ["S&P 500 Historical Components & Changes.csv",
-         "S&P 500 Historical Components & Changes (Updated).csv"]
-# The source renamed its files on 2026-12-24. Pinned to the last commit with the file used so far, so
-# results stay comparable. NOTE: that file ends in January 2019; the source's current
-# "S&P 500 Historical Components.csv" is up to date, and switching to it changes the model's results.
-BRANCHES = ["e1f433878bc21dd5ab9850e7c215d06b3bd45f15"]
+# Up to date and maintained by the source (until 2026-12-24 the lab read an older file that ended in January 2019).
+FILES = ["S&P 500 Historical Components.csv"]
+BRANCHES = ["master", "main"]
+MAX_AGE_DAYS = 200   # the index changes at least quarterly, so an older list means the source has stopped updating
+
+# Old members whose ticker now belongs to a different company on Yahoo, so its prices are wrong here.
+REUSED_TICKERS = {"CPWR"}
 
 
 def _download():
@@ -52,7 +53,11 @@ def membership_history(refresh=False):
         "date": pd.to_datetime(raw[date_col]),
         "tickers": raw[tick_col].astype(str).map(lambda s: {_clean(t) for t in s.split(",") if t.strip()}),
     })
-    return df.sort_values("date").reset_index(drop=True)
+    df = df.sort_values("date").reset_index(drop=True)
+    age = (pd.Timestamp.now() - df["date"].iloc[-1]).days
+    if age > MAX_AGE_DAYS:
+        raise RuntimeError(f"S&P 500 membership list is {age} days old (last change {df['date'].iloc[-1].date()}).")
+    return df
 
 
 def all_tickers(start=None):
@@ -65,7 +70,7 @@ def all_tickers(start=None):
     out = set()
     for s in pd.concat([first, later]).tickers:
         out |= s
-    return sorted(out)
+    return sorted(out - REUSED_TICKERS)
 
 
 def membership_mask(index, columns):

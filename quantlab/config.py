@@ -58,4 +58,4 @@ PANIC_MIX = 0.5
 
 # Honesty check (Bailey & Lopez de Prado 2014): model versions tried before the current one
 # (no buffer, buffer, first risk-control set, ...). They count as trials in the deflated Sharpe ratio.
-TRIALS_BEFORE = 9          # +3: new trend/low-vol signals, crash guard, new beta estimate
+TRIALS_BEFORE = 10         # +3: new trend/low-vol signals, crash guard, new beta estimate; +1: current membership list
