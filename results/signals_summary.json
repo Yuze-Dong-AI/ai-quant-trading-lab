@@ -62,7 +62,7 @@
    "family": "Reversal",
    "doc": "Last week's losers tend to bounce.",
    "ic_t_in": 1.45,
-   "ic_t_out": 1.76,
+   "ic_t_out": 1.81,
    "years_pos": 0.78,
    "passed": false,
    "sharpe_in": 0.55,
@@ -84,11 +84,11 @@
    "family": "Risk",
    "doc": "Low 3-month volatility (Ang et al. 2006; Baker et al. 2011).",
    "ic_t_in": 0.51,
-   "ic_t_out": -0.52,
+   "ic_t_out": -0.51,
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 1.14,
-   "sharpe_out": 0.79
+   "sharpe_out": 0.8
   },
   {
    "name": "low_beta",
@@ -99,7 +99,7 @@
    "years_pos": 0.57,
    "passed": false,
    "sharpe_in": 1.05,
-   "sharpe_out": 0.36
+   "sharpe_out": 0.37
   },
   {
    "name": "idio_volatility",
@@ -110,25 +110,25 @@
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 1.04,
-   "sharpe_out": 0.81
+   "sharpe_out": 0.8
   },
   {
    "name": "lottery_max",
    "family": "Risk",
    "doc": "Avoid 'lottery' stocks: low maximum daily return in the past month (Bali et al. 2011).",
    "ic_t_in": 0.41,
-   "ic_t_out": -0.66,
+   "ic_t_out": -0.64,
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 0.92,
-   "sharpe_out": 0.51
+   "sharpe_out": 0.52
   },
   {
    "name": "low_skew",
    "family": "Risk",
    "doc": "Avoid positively skewed returns over 6 months (investors overpay for lottery-like payoffs).",
    "ic_t_in": -0.27,
-   "ic_t_out": -0.01,
+   "ic_t_out": 0.01,
    "years_pos": 0.22,
    "passed": false,
    "sharpe_in": 0.8,
@@ -142,8 +142,8 @@
    "ic_t_out": -0.37,
    "years_pos": 0.56,
    "passed": false,
-   "sharpe_in": 0.61,
-   "sharpe_out": 0.14
+   "sharpe_in": 0.6,
+   "sharpe_out": 0.15
   },
   {
    "name": "trend_50_200",
@@ -154,7 +154,7 @@
    "years_pos": 0.67,
    "passed": false,
    "sharpe_in": 0.77,
-   "sharpe_out": 0.76
+   "sharpe_out": 0.77
   },
   {
    "name": "trend_vol_scaled",
@@ -165,7 +165,7 @@
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 0.83,
-   "sharpe_out": 0.55
+   "sharpe_out": 0.56
   },
   {
    "name": "low_volatility_3y",
@@ -183,40 +183,40 @@
    "family": "Liquidity",
    "doc": "Amihud (2002) illiquidity: price impact per dollar traded. Less liquid stocks",
    "ic_t_in": 0.07,
-   "ic_t_out": -0.71,
+   "ic_t_out": -0.72,
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 0.79,
-   "sharpe_out": 0.54
+   "sharpe_out": 0.55
   },
   {
    "name": "earnings_yield",
    "family": "Value",
    "doc": "Value: last full-year net income divided by market value (Basu 1977).",
    "ic_t_in": -0.22,
-   "ic_t_out": 0.55,
+   "ic_t_out": 0.6,
    "years_pos": 0.56,
    "passed": false,
    "sharpe_in": 0.71,
-   "sharpe_out": 0.61
+   "sharpe_out": 0.62
   },
   {
    "name": "book_to_market",
    "family": "Value",
    "doc": "Value: shareholders' equity divided by market value (Fama & French 1992).",
    "ic_t_in": -2.04,
-   "ic_t_out": -0.91,
+   "ic_t_out": -0.88,
    "years_pos": 0.22,
    "passed": false,
    "sharpe_in": 0.6,
-   "sharpe_out": 0.64
+   "sharpe_out": 0.65
   },
   {
    "name": "profitability",
    "family": "Quality",
    "doc": "Quality: net income over total assets (return on assets; Novy-Marx 2013 uses gross profit).",
    "ic_t_in": 1.12,
-   "ic_t_out": 0.64,
+   "ic_t_out": 0.62,
    "years_pos": 0.67,
    "passed": false,
    "sharpe_in": 0.9,
@@ -231,7 +231,7 @@
    "years_pos": 0.44,
    "passed": false,
    "sharpe_in": 0.89,
-   "sharpe_out": 0.73
+   "sharpe_out": 0.74
   }
  ]
 }
